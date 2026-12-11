@@ -10,7 +10,7 @@ Tải về lúc: 2026-12-11 khoảng 17:5x UTC (bản snapshot đầu tiên: 17:
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `source/` | Mã nguồn đã giải nén, **đúng đường dẫn** mà `shadcn add` sẽ ghi vào dự án (`components/evangelion/…`, `wgsl-env.d.ts`) |
+| `source/` (nay là `../registry/`) | Mã nguồn đã giải nén, **đúng đường dẫn** mà `shadcn add` sẽ ghi vào dự án (`components/evangelion/…`, `wgsl-env.d.ts`) |
 | `registry-raw/` | 49 file JSON gốc tải về từ `https://www.ff.bio/r/` (bản hiện tại) |
 | `REGISTRY.md` | Bảng từng registry item: npm dependency, registry dependency, file nó ghi |
 | `usage/` | Ví dụ cách dùng lấy từ trang docs của từng component |
