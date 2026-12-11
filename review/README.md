@@ -1,8 +1,10 @@
-# EVA-UI: mã nguồn tách từ shadcn registry của ff.bio
+# Review: snapshot EVA-UI từ ff.bio
+
+> Thư mục này giữ bản gốc tải từ ff.bio và ghi chú rà soát. Mã nguồn nay nằm ở `../registry/evangelion/`; hướng dẫn dùng ở `../README.md` và `../docs/`.
 
 Mã nguồn được tách ra từ registry công khai mà trang
 https://www.ff.bio/ui/evangelion/docs/installation dùng (`https://www.ff.bio/r/eva-*.json`),
-để review **trước khi** đưa vào dự án. Thư mục này chỉ chứa mã nguồn, không chạy hay build gì.
+để review **trước khi** đưa vào dự án.
 
 Tải về lúc: 2026-12-11 khoảng 17:5x UTC (bản snapshot đầu tiên: 17:31 UTC, xem `history/`).
 
@@ -10,13 +12,13 @@ Tải về lúc: 2026-12-11 khoảng 17:5x UTC (bản snapshot đầu tiên: 17:
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `source/` (nay là `../registry/`) | Mã nguồn đã giải nén, **đúng đường dẫn** mà `shadcn add` sẽ ghi vào dự án (`components/evangelion/…`, `wgsl-env.d.ts`) |
+| `../registry/` | Mã nguồn đã giải nén, **đúng đường dẫn** mà `shadcn add` sẽ ghi vào dự án (`components/evangelion/…`, `wgsl-env.d.ts`) |
 | `registry-raw/` | 49 file JSON gốc tải về từ `https://www.ff.bio/r/` (bản hiện tại) |
 | `REGISTRY.md` | Bảng từng registry item: npm dependency, registry dependency, file nó ghi |
 | `usage/` | Ví dụ cách dùng lấy từ trang docs của từng component |
 | `history/2026-12-11T1731Z/` | Bản snapshot lần tải đầu tiên (40 phút trước) |
 | `CHANGES-since-first-download.diff` | Khác biệt giữa hai lần tải (registry đã đổi trong lúc làm việc) |
-| `SHA256SUMS` | Hash mọi file, để sau này so lại xem ff.bio có đổi nội dung không |
+| `SHA256SUMS` | Hash file trong `../registry/` và `registry-raw/` (dùng `pnpm upstream:check` để so với ff.bio) |
 
 ## Gợi ý thứ tự review
 

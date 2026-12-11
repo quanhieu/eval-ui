@@ -1,0 +1,1 @@
+<span className="eu-badge" data-variant="blue">PATTERN: BLUE</span>
