@@ -1,0 +1,17 @@
+[
+  {
+    "name": "eva-typeset",
+    "type": "registry:file",
+    "title": "Typeset (local, not upstream)",
+    "description": "Long-form text styles in the EVA type system: .eu-typeset-article with the .typeset-eva preset. Written for this registry; not part of upstream EVA-UI.",
+    "registryDependencies": ["@eva/ui"],
+    "files": [
+      {
+        "path": "registry/local/evangelion-typeset.css",
+        "type": "registry:file",
+        "target": "@components/evangelion/styles/evangelion-typeset.css"
+      }
+    ],
+    "docs": "Import \"@/components/evangelion/styles/evangelion-typeset.css\" once, then wrap text in <div className=\"eu-typeset-article typeset-eva\"> inside <EvaShell>. See docs/typeset.md."
+  }
+]

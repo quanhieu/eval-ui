@@ -1,0 +1,90 @@
+/*
+ * EVA-UI typeset: long-form text (logs, reports, docs) in the EVA type system.
+ *
+ * NOT part of upstream EVA-UI. Written for this registry, after the scale on
+ * https://www.ff.bio/ui/evangelion/typeset, whose stylesheet is not shipped in
+ * the upstream registry. Fonts come from EvaShell (fonts.ts): use it inside
+ * <EvaShell> or load the faces yourself with the same CSS variable names.
+ */
+.typeset-eva {
+  --ts-heading: var(--eva-telop), "Barlow Condensed", sans-serif;
+  --ts-title: var(--eva-mincho), "Shippori Mincho B1", serif;
+  --ts-display: var(--eva-display), "League Gothic", sans-serif;
+  --ts-body: var(--eva-serif), Newsreader, Georgia, serif;
+  --ts-mono: var(--eva-mono), "Share Tech Mono", monospace;
+  --ts-size: 15px;
+  --ts-leading: 1.65;
+  --ts-flow: 1.25em;
+  --ts-measure: 70ch;
+}
+.eu-shell[data-fui] .typeset-eva {
+  --ts-heading: var(--eva-geist), ui-sans-serif, system-ui, sans-serif;
+  --ts-title: var(--eva-geist), ui-sans-serif, system-ui, sans-serif;
+  --ts-display: var(--eva-geist), ui-sans-serif, system-ui, sans-serif;
+  --ts-body: var(--eva-geist), ui-sans-serif, system-ui, sans-serif;
+  --ts-mono: var(--eva-geist-mono), ui-monospace, monospace;
+}
+
+.eu-typeset-article {
+  max-width: var(--ts-measure, 70ch);
+  color: var(--eu-ink, #f4e8dc);
+  font: 400 var(--ts-size, 15px) / var(--ts-leading, 1.65) var(--ts-body, Georgia, serif);
+}
+.eu-typeset-article > * { margin: 0; }
+.eu-typeset-article > * + * { margin-top: var(--ts-flow, 1.25em); }
+
+/* Scale: Display 44/400 0.06em · Title 34/800 0.02em · Label 12/700 0.08em ·
+   Body 15/400 · Mono 13/400 · Numerals 64/400 0.04em */
+.eu-typeset-article .eu-ts-display {
+  font: 400 44px/1 var(--ts-display); letter-spacing: 0.06em; color: var(--eu-accent);
+}
+.eu-typeset-article h1 {
+  font: 700 34px/1.1 var(--ts-heading); letter-spacing: 0.02em; color: var(--eu-ink);
+}
+.eu-typeset-article .eu-ts-jp {
+  font: 800 22px/1.2 var(--ts-title); letter-spacing: 0.02em; color: var(--eu-accent);
+}
+.eu-typeset-article h2 {
+  font: 700 22px/1.2 var(--ts-heading); letter-spacing: 0.04em; color: var(--eu-accent);
+  margin-top: calc(var(--ts-flow, 1.25em) * 1.6);
+}
+.eu-typeset-article h3 {
+  font: 700 12px/1.2 var(--ts-heading); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--eu-muted);
+}
+.eu-typeset-article .eu-ts-eyebrow {
+  font: 700 12px/1.2 var(--ts-heading); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--eu-muted);
+}
+.eu-typeset-article a { color: var(--eu-accent); text-underline-offset: 3px; }
+.eu-typeset-article strong { color: var(--eu-ink); font-weight: 700; }
+.eu-typeset-article :is(ul, ol) { padding-left: 1.4em; }
+.eu-typeset-article ul { list-style: square; }
+.eu-typeset-article ol { list-style: decimal; }
+.eu-typeset-article li + li { margin-top: 0.35em; }
+.eu-typeset-article li::marker { color: var(--eu-accent); }
+.eu-typeset-article code {
+  font: 400 13px/1 var(--ts-mono); padding: 0.1em 0.35em;
+  border: 1px solid var(--eu-border-soft); color: var(--eu-accent);
+}
+.eu-typeset-article pre {
+  font: 400 13px/1.6 var(--ts-mono); padding: 12px 14px; overflow-x: auto;
+  border: 1px solid var(--eu-border-soft); background: var(--eu-surface);
+}
+.eu-typeset-article pre code { border: 0; padding: 0; color: var(--eu-ink); }
+.eu-typeset-article blockquote {
+  padding-left: 14px; border-left: 2px solid var(--eu-accent); font-style: italic; color: var(--eu-muted);
+}
+.eu-typeset-article .eu-ts-figure { display: flex; align-items: baseline; gap: 10px; }
+.eu-typeset-article .eu-ts-figure b {
+  font: 400 64px/1 var(--ts-display); letter-spacing: 0.04em; color: var(--eu-accent);
+}
+.eu-typeset-article .eu-ts-figure span {
+  font: 700 12px/1.2 var(--ts-heading); letter-spacing: 0.08em; color: var(--eu-muted);
+}
+.eu-typeset-article table { width: 100%; border-collapse: collapse; font: 400 13px/1.4 var(--ts-mono); }
+.eu-typeset-article th {
+  text-align: left; font: 700 12px/1.2 var(--ts-heading); letter-spacing: 0.08em; color: var(--eu-accent);
+}
+.eu-typeset-article :is(th, td) { padding: 8px 10px; border-bottom: 1px solid var(--eu-border-soft); }
+.eu-typeset-article hr { border: 0; border-top: 1px solid var(--eu-border); }
