@@ -1,0 +1,8153 @@
+{
+ "accordion": [
+  {
+   "example": null,
+   "code": "import { Accordion, AccordionHeader, AccordionItem, AccordionPanel, AccordionTrigger } from \"@ui-sdk/react/accordion\"\n\nexport function DossierAccordion() {\n  return (\n    <Accordion defaultValue={[\"at-field\"]} className=\"eu-accordion\">\n      <AccordionItem value=\"at-field\" className=\"eu-acc-item\">\n        <AccordionHeader className=\"eu-acc-header\">\n          <AccordionTrigger className=\"eu-acc-trigger\">\n            <span>01</span>\n            <span>A.T. Field Neutralization</span>\n            <span className=\"eu-acc-jp\">絶対恐怖領域</span>\n          </AccordionTrigger>\n        </AccordionHeader>\n        <AccordionPanel className=\"eu-acc-panel\">\n          Deploy opposing phase barrier to erode hostile Pattern Blue field.\n        </AccordionPanel>\n      </AccordionItem>\n    </Accordion>\n  )\n}",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "01\nA.T. FIELD NEUTRALIZATION\n絶",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "02\nENTRY PLUG DEPTH & LCL PURI",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "03\nINTERNAL RESERVE COUNTDOWN\n",
+     "aria": null,
+     "pressed": null
+    }
+   ],
+   "panelHTML": 2201,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "alert-dialog": [
+  {
+   "example": null,
+   "code": "import { AlertDialog, AlertDialogBackdrop, AlertDialogClose, AlertDialogContent, AlertDialogDescription, AlertDialogTitle, AlertDialogTrigger } from \"@ui-sdk/react/alert-dialog\"\n\nexport function SeverUmbilicalDialog() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger className=\"eu-btn\" data-variant=\"emergency\">\n        SEVER UMBILICAL CABLE\n      </AlertDialogTrigger>\n      <AlertDialogBackdrop className=\"eu-dialog-backdrop\" />\n      <AlertDialogContent className=\"eu-dialog\" data-variant=\"emergency\">\n        <div className=\"eu-dialog-jp\">電源供給切断確認</div>\n        <AlertDialogTitle>CONFIRM UMBILICAL CABLE SEVERANCE?</AlertDialogTitle>\n        <AlertDialogDescription>Drops unit to 05:00 internal reserve.</AlertDialogDescription>\n        <AlertDialogClose className=\"eu-btn\">ABORT</AlertDialogClose>\n      </AlertDialogContent>\n    </AlertDialog>\n  )\n}",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "SEVER UMBILICAL CABLE",
+     "aria": null,
+     "pressed": null
+    }
+   ],
+   "panelHTML": 600,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "alert": [
+  {
+   "example": null,
+   "code": "<div className=\"eu-alert\" data-variant=\"emergency\" role=\"alert\">\n  <div className=\"eu-alert-hazard\" aria-hidden />\n  <div className=\"eu-alert-body\">\n    <div className=\"eu-alert-head\">\n      <span className=\"eu-alert-jp\">非常事態</span>\n      <span className=\"eu-alert-title\">EMERGENCY · INTERNAL BATTERY ONLY</span>\n    </div>\n    <p className=\"eu-alert-desc\">Umbilical conduit severed. Active limit 04:58.</p>\n  </div>\n</div>",
+   "controls": [],
+   "panelHTML": 1509,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-nominal",
+   "code": "<div className=\"eu-alert\" data-variant=\"nominal\" role=\"status\">...</div>",
+   "controls": [],
+   "panelHTML": 641,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-emergency",
+   "code": "<div className=\"eu-alert\" data-variant=\"emergency\" role=\"alert\">...</div>",
+   "controls": [],
+   "panelHTML": 646,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "alert-flash": [
+  {
+   "example": null,
+   "code": "import { useState } from \"react\"\nimport { EvaAlertFlash } from \"@/components/evangelion/alert-flash\"\n\nexport function ReactorScram() {\n  const [on, setOn] = useState(false)\n  return (\n    <>\n      <button className=\"eu-btn\" data-variant=\"emergency\" onClick={() => setOn(true)}>SCRAM</button>\n      {/* closes itself after 2.4 s; blink is capped at 3 per second */}\n      <EvaAlertFlash\n        variant=\"emergency\"         // \"emergency\" | \"danger\" | \"alert\"\n        word=\"EMERGENCY\"\n        jp=\"非常事態\"\n        speed={0.55}                // word lengths per second\n        rate={2.4}                  // blinks per second, at most 3\n        open={on}\n        duration={2400}\n        onDone={() => setOn(false)}\n      />\n    </>\n  )\n}\n\n// inside a box instead of over the whole screen\n<div style={{ position: \"relative\", aspectRatio: \"16 / 9\" }}>\n  <EvaAlertFlash variant=\"danger\" word=\"DANGER\" jp=\"危険\" tag=\"ALERT\" contained />\n</div>",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "EMERGENCY",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "emergency",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "DANGER",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "danger",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "ALERT",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "alert",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "CENTER",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "center",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "MARQUEE",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "marquee",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "FIRE FULL SCREEN · 3 S",
+     "aria": null,
+     "pressed": null
+    }
+   ],
+   "panelHTML": 4522,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-danger-with-a-tag",
+   "code": "<div style={{ position: \"relative\", height: 220 }}>\n  <EvaAlertFlash variant=\"danger\" word=\"OVERHEAT\" jp=\"過熱\" tag=\"CORE\" contained />\n</div>",
+   "controls": [],
+   "panelHTML": 1297,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-alert-slow-and-centred",
+   "code": "<div style={{ position: \"relative\", height: 220 }}>\n  <EvaAlertFlash variant=\"alert\" word=\"LOCKDOWN\" tag=\"SECTOR 7\" align=\"center\" rate={1} contained />\n</div>",
+   "controls": [],
+   "panelHTML": 1104,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-emergency-marquee",
+   "code": "<div style={{ position: \"relative\", height: 220 }}>\n  <EvaAlertFlash variant=\"emergency\" word=\"KESTREL-04\" speed={0.3} contained />\n</div>",
+   "controls": [],
+   "panelHTML": 2121,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "area-chart": [
+  {
+   "example": null,
+   "code": "import { EvaAreaChart } from \"@/components/evangelion/area-chart\"\n\nconst data = [\n  { month: \"JAN\", sync: 186, field: 80 },\n  { month: \"FEB\", sync: 305, field: 200 },\n  { month: \"MAR\", sync: 237, field: 120 },\n]\n\n<EvaAreaChart\n  title=\"Field output\"\n  titleJp=\"出力\"\n  description=\"January to March\"\n  data={data}\n  xKey=\"month\"\n  series={[\n    { key: \"field\", label: \"FIELD\", tone: \"red\" },    // tones: amber | red | blue | mint | grey\n    { key: \"sync\", label: \"SYNC\", tone: \"amber\" },\n  ]}\n  curve=\"natural\"                                     // \"natural\" | \"linear\" | \"step\"\n  stacked                                             // or expanded for 100%\n  axes\n  legend\n  ranges={[{ label: \"90 D\", points: 90 }, { label: \"30 D\", points: 30 }]}\n  footer=\"Up 5.2% this month\"\n/>",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "90 D",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "30 D",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "7 D",
+     "aria": null,
+     "pressed": "false"
+    }
+   ],
+   "panelHTML": 29773,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-stacked",
+   "code": "<EvaAreaChart\n  data={areaDays(30)}\n  xKey=\"day\"\n  series={[\n    { key: \"external\", label: \"EXTERNAL\", tone: \"blue\" },\n    { key: \"internal\", label: \"INTERNAL\", tone: \"amber\" },\n  ]}\n  stacked\n  axes\n  legend\n  title=\"KESTREL-04 POWER DRAW\"\n/>",
+   "controls": [],
+   "panelHTML": 8612,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-expanded",
+   "code": "<EvaAreaChart\n  data={areaDays(30)}\n  xKey=\"day\"\n  series={[\n    { key: \"external\", label: \"EXTERNAL\", tone: \"blue\" },\n    { key: \"internal\", label: \"INTERNAL\", tone: \"amber\" },\n  ]}\n  expanded\n  legend\n  title=\"POWER SOURCE SHARE\"\n/>",
+   "controls": [],
+   "panelHTML": 8033,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-single-series-step-curve",
+   "code": "<EvaAreaChart\n  data={areaDays(30)}\n  xKey=\"day\"\n  series={[{ key: \"internal\", label: \"INTERNAL\", tone: \"red\" }]}\n  curve=\"step\"\n  height={180}\n  title=\"INTERNAL RESERVE DRAW\"\n/>",
+   "controls": [],
+   "panelHTML": 2740,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "bar-chart": [
+  {
+   "example": null,
+   "code": "import { EvaBarChart } from \"@/components/evangelion/bar-chart\"\n\n<EvaBarChart\n  title=\"Energy output\"\n  titleJp=\"出力観測\"\n  data={rows}                                   // [{ hour: \"00\", core: 62 }, ...]\n  xKey=\"hour\"\n  series={[{ key: \"core\", label: \"CORE\", tone: \"mint\" }]}\n  highlight={[3, 10]}                           // capsule columns\n  warn={150}                                    // amber at or past 150\n  alert={190}                                   // red at or past 190\n  spike={surging}                               // false keeps headroom; true surges every column\n  status={[\n    { label: \"SOURCE\", value: \"ANALYZING\" },\n    { label: \"RADIATION\", value: \"NEGATIVE\" },\n  ]}\n  tags={[\"SECTOR 9\", \"KESTREL-04\"]}\n/>",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "SPIKE",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "RESET",
+     "aria": null,
+     "pressed": null
+    }
+   ],
+   "panelHTML": 47463,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-highlighted-columns",
+   "code": "<EvaBarChart\n  data={BAR_SHIFT}\n  xKey=\"hour\"\n  series={[{ key: \"core\", label: \"CORE\", tone: \"mint\" }]}\n  highlight={[3, 10]}\n  status={[{ label: \"RADIATION\", value: \"NEGATIVE\" }]}\n  title=\"CORE OUTPUT\"\n/>",
+   "controls": [],
+   "panelHTML": 21975,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-warn-and-alert-thresholds",
+   "code": "<EvaBarChart\n  data={BAR_SHIFT}\n  xKey=\"hour\"\n  series={[\n    { key: \"core\", label: \"CORE\", tone: \"mint\" },\n    { key: \"aux\", label: \"AUX\", tone: \"blue\" },\n  ]}\n  warn={100}\n  alert={130}\n  axes\n  legend\n  title=\"SHIFT OUTPUT\"\n/>",
+   "controls": [],
+   "panelHTML": 26108,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-range-toggle-and-tags",
+   "code": "<EvaBarChart\n  data={BAR_SHIFT}\n  xKey=\"hour\"\n  series={[{ key: \"core\", label: \"CORE\", tone: \"mint\" }]}\n  ranges={[{ label: \"14 H\", points: 14 }, { label: \"6 H\", points: 6 }]}\n  tags={[\"UNIT KESTREL-04\", \"SHIFT B\"]}\n  height={180}\n/>",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "14 H",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "6 H",
+     "aria": null,
+     "pressed": "false"
+    }
+   ],
+   "panelHTML": 20714,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "line-chart": [
+  {
+   "example": null,
+   "code": "import { EvaLineChart } from \"@/components/evangelion/line-chart\"\n\n<EvaLineChart\n  title=\"Link monitor\"\n  titleJp=\"波形表示\"\n  description=\"Phase 4 · link A\"\n  data={rows}                                   // [{ t: \"T+00\", link: 0.3 }, ...]\n  xKey=\"t\"\n  series={[{ key: \"link\", label: \"LINK A\", tone: \"amber\" }]}\n  curve=\"linear\"                                // \"natural\" | \"linear\" | \"step\"\n  max={12}\n  ticks={12}\n  limit={10.5}                                  // reaching it shows the alarm boxes\n  alarm={[\"NEAR LIMIT\", \"DANGER\"]}\n  formatY={(v) => `+${String(Math.round(v)).padStart(2, \"0\")}`}\n  status={[{ label: \"UNIT\", value: \"KESTREL-04\" }]}\n/>",
+   "controls": [],
+   "panelHTML": 31226,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-limit-and-alarm",
+   "code": "<EvaLineChart\n  data={lineTrace(48)}\n  xKey=\"t\"\n  series={[{ key: \"link\", label: \"LINK A\", tone: \"amber\" }]}\n  curve=\"linear\"\n  max={12}\n  ticks={12}\n  limit={10.5}\n  alarm={[\"NEAR LIMIT\", \"DANGER\"]}\n/>",
+   "controls": [],
+   "panelHTML": 17685,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-two-series-with-dots",
+   "code": "<EvaLineChart\n  data={lineTrace(12)}\n  xKey=\"t\"\n  series={[\n    { key: \"link\", label: \"LINK A\", tone: \"amber\" },\n    { key: \"ref\", label: \"REFERENCE\", tone: \"blue\" },\n  ]}\n  dots\n  legend\n  height={220}\n/>",
+   "controls": [],
+   "panelHTML": 12201,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-step-curve-with-status",
+   "code": "<EvaLineChart\n  data={lineTrace(24)}\n  xKey=\"t\"\n  series={[{ key: \"link\", label: \"LINK A\", tone: \"mint\" }]}\n  curve=\"step\"\n  status={[{ label: \"UNIT\", value: \"KESTREL-04\" }]}\n  height={200}\n/>",
+   "controls": [],
+   "panelHTML": 10030,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "hex-field": [
+  {
+   "example": null,
+   "code": "import { EvaHexField } from \"@/components/evangelion/hex-field\"\n\n// fully dressed\n<EvaHexField\n  mode=\"operation\"\n  intensity={74}\n  eyebrow=\"KESTREL-04\"\n  title=\"SHIELD HOLDING\"\n  subtitle=\"LOAD AT 74% OF LIMIT\"\n  nameplate=\"防壁\"\n/>\n\n// just the field\n<EvaHexField label={false} bands={false} frame={false} />",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "OPERATION",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "operation",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "BREACH",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "breach",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "SPREAD",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "spread",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "INPUT",
+     "role": "slider",
+     "text": "74",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "74",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "LABEL",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "BANDS",
+     "aria": null,
+     "pressed": "true"
+    }
+   ],
+   "panelHTML": 4004,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-bare",
+   "code": "<EvaHexField label={false} bands={false} frame={false} interactive={false} />",
+   "controls": [],
+   "panelHTML": 567,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-title-only-plain-bands",
+   "code": "<EvaHexField title=\"QUOTA HOLDING\" intensity={58} />",
+   "controls": [],
+   "panelHTML": 806,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-breach-fully-labelled",
+   "code": "<EvaHexField\n  mode=\"breach\"\n  intensity={86}\n  eyebrow=\"KESTREL-04\"\n  title=\"SHIELD BREACHED\"\n  subtitle=\"ISOLATE THE ZONE\"\n  nameplate=\"防壁\"\n/>",
+   "controls": [],
+   "panelHTML": 975,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-spread-exponential",
+   "code": "<EvaHexField\n  mode=\"spread\"\n  spreadDuration={6}\n  spreadCurve=\"exponential\"\n  spreadLoop\n  title={null}\n  bands=\"bottom\"\n  tags={[{ code: \"ZONE A-17\", label: \"EDGE CACHE\" }]}\n  alarm={{ line: \"AFFECTED AREA\", word: \"ALERT\" }}\n/>",
+   "controls": [],
+   "panelHTML": 946,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-spread-from-real-progress",
+   "code": "<EvaHexField mode=\"spread\" spreadProgress={affected / total} title=\"40% OF HOSTS\" />",
+   "controls": [],
+   "panelHTML": 799,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "badge": [
+  {
+   "example": null,
+   "code": "<span className=\"eu-badge\" data-variant=\"blue\">PATTERN: BLUE</span>\n<span className=\"eu-badge\" data-variant=\"mint\">SYNC 74.2% · NOMINAL</span>\n<span className=\"eu-badge\" data-variant=\"emergency\">APPROACHING LIMITS</span>\n<span className=\"eu-badge\" data-variant=\"monolith\">SOUND ONLY</span>",
+   "controls": [],
+   "panelHTML": 679,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-status-variants",
+   "code": "<span className=\"eu-badge\" data-variant=\"amber\">PRIORITY: AAA</span>\n<span className=\"eu-badge\" data-variant=\"blue\">PATTERN: BLUE</span>\n<span className=\"eu-badge\" data-variant=\"mint\">NOMINAL</span>\n<span className=\"eu-badge\" data-variant=\"emergency\">CRITICAL</span>\n<span className=\"eu-badge\" data-variant=\"red-plate\">REFUSED</span>",
+   "controls": [],
+   "panelHTML": 611,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "button": [
+  {
+   "example": null,
+   "code": "import { Button } from \"@ui-sdk/react/button\"\n\nexport function ConsoleButtons() {\n  return (\n    <>\n      <Button className=\"eu-btn\" data-variant=\"primary\">EXECUTE DIRECTIVE</Button>\n      <Button className=\"eu-btn\" data-variant=\"nominal\">INVERT A.T. FIELD</Button>\n      <Button className=\"eu-btn\" data-variant=\"emergency\">EMERGENCY OVERRIDE</Button>\n    </>\n  )\n}",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "EXECUTE DIRECTIVE",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "STANDBY MODE",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "INVERT A.T. FIELD",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "EMERGENCY OVERRIDE",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "EPISODE: 01",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "LOCKED",
+     "aria": null,
+     "pressed": null
+    }
+   ],
+   "panelHTML": 1030,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-button-variants",
+   "code": "<Button className=\"eu-btn\" data-variant=\"primary\">PRIMARY</Button>\n<Button className=\"eu-btn\" data-variant=\"secondary\">SECONDARY</Button>\n<Button className=\"eu-btn\" data-variant=\"nominal\">NOMINAL</Button>\n<Button className=\"eu-btn\" data-variant=\"emergency\">EMERGENCY</Button>\n<Button className=\"eu-btn\" data-variant=\"monolith\">MONOLITH</Button>",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "PRIMARY",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "SECONDARY",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "NOMINAL",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "EMERGENCY",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "MONOLITH",
+     "aria": null,
+     "pressed": null
+    }
+   ],
+   "panelHTML": 774,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "card": [
+  {
+   "example": null,
+   "code": "<article className=\"eu-episode-card\">\n  <div className=\"eu-ep-kicker\">EPISODE: 01</div>\n  <div className=\"eu-ep-jp\"><span>使</span><span>徒、襲来</span></div>\n  <div className=\"eu-ep-sub\">ANGEL ATTACK // MATISSE EB 800</div>\n</article>\n\n<article className=\"eu-monolith-card\">\n  <div className=\"eu-mono-num\">01</div>\n  <div className=\"eu-mono-label\">SOUND ONLY</div>\n</article>",
+   "controls": [],
+   "panelHTML": 903,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "checkbox": [
+  {
+   "example": null,
+   "code": "import { Checkbox, CheckboxGroup, CheckboxIndicator } from \"@ui-sdk/react/checkbox\"\n\nexport function LaunchChecklist() {\n  return (\n    <CheckboxGroup defaultValue={[\"lcl\", \"a10\"]} className=\"eu-check-group\">\n      <label className=\"eu-check-row\">\n        <Checkbox value=\"lcl\" className=\"eu-check-box\">\n          <CheckboxIndicator className=\"eu-check-ind\">■</CheckboxIndicator>\n        </Checkbox>\n        <span>LCL Pressurization (99.998%)</span>\n      </label>\n    </CheckboxGroup>\n  )\n}",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": "checkbox",
+     "text": "■",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "lcl",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "checkbox",
+     "text": "■",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "a10",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "checkbox",
+     "text": "",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "umbilical",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "checkbox",
+     "text": "",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "bolts",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "on",
+     "aria": null,
+     "pressed": null
+    }
+   ],
+   "panelHTML": 3268,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "collapsible": [
+  {
+   "example": null,
+   "code": "import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from \"@ui-sdk/react/collapsible\"\n\nexport function DossierCollapsible() {\n  return (\n    <Collapsible defaultOpen className=\"eu-collapsible\">\n      <CollapsibleTrigger className=\"eu-btn\">DECLASSIFY</CollapsibleTrigger>\n      <CollapsiblePanel className=\"eu-coll-panel\">\n        PLUG DEPTH: −14.6 · LCL PURITY: 99.9984%\n      </CollapsiblePanel>\n    </Collapsible>\n  )\n}",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "CONCEAL",
+     "aria": null,
+     "pressed": null
+    }
+   ],
+   "panelHTML": 1175,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "dialog": [
+  {
+   "example": null,
+   "code": "import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogTitle, DialogTrigger } from \"@ui-sdk/react/dialog\"\n\nexport function PlugConfigDialog() {\n  return (\n    <Dialog>\n      <DialogTrigger className=\"eu-btn\">OPEN PLUG CONFIG</DialogTrigger>\n      <DialogBackdrop className=\"eu-dialog-backdrop\" />\n      <DialogContent className=\"eu-dialog\">\n        <DialogTitle>ENTRY PLUG CONFIGURATION</DialogTitle>\n        <DialogClose className=\"eu-btn\">CLOSE</DialogClose>\n      </DialogContent>\n    </Dialog>\n  )\n}",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "OPEN PLUG CONFIG",
+     "aria": null,
+     "pressed": null
+    }
+   ],
+   "panelHTML": 551,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "countdown": [
+  {
+   "example": null,
+   "code": "import { EvaCountdownDigits } from \"@/components/evangelion/seven-seg\"\nimport { SegmentedControl, SegmentedControlItem } from \"@ui-sdk/react/segmented-control\"\n\nconst [tempo, setTempo] = useState(\"racing\")\n\n<EvaCountdownDigits mins=\"4\" secs=\"54\" centis=\"08\" className=\"eu-cd-svg\" />\n<SegmentedControl value={tempo} onValueChange={setTempo} className=\"eu-cd-lamps\">\n  <SegmentedControlItem value=\"stop\" className=\"eu-cd-lamp\">STOP</SegmentedControlItem>\n  <SegmentedControlItem value=\"racing\" className=\"eu-cd-lamp\">RACING</SegmentedControlItem>\n  <SegmentedControlItem value=\"danger\" className=\"eu-cd-lamp\">DANGER</SegmentedControlItem>\n</SegmentedControl>",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "STOP",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "stop",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "SLOW",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "slow",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "NORMAL",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "normal",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "RACING",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "racing",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "DANGER",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "danger",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "内部\nINTERNAL",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "外部\nEXTERNAL",
+     "aria": null,
+     "pressed": null
+    }
+   ],
+   "panelHTML": 7093,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-internal-reserve",
+   "code": "<div className=\"eu-countdown-chassis\" data-power=\"internal\">\n  <EvaCountdownDigits mins=\"4\" secs=\"54\" centis=\"08\" className=\"eu-cd-svg\" />\n</div>",
+   "controls": [],
+   "panelHTML": 3842,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-external-power",
+   "code": "<div className=\"eu-countdown-chassis\" data-power=\"external\">\n  <EvaCountdownDigits mins=\"4\" secs=\"54\" centis=\"08\" className=\"eu-cd-svg\" />\n</div>",
+   "controls": [],
+   "panelHTML": 3842,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-final-seconds",
+   "code": "<div className=\"eu-countdown-chassis\" data-power=\"internal\">\n  <EvaCountdownDigits mins=\"0\" secs=\"09\" centis=\"87\" className=\"eu-cd-svg\" />\n</div>",
+   "controls": [],
+   "panelHTML": 3840,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "connectors": [
+  {
+   "example": null,
+   "code": "import { useState } from \"react\"\nimport { EvaConnectors, connectorsPreset, useConnectorsAutoplay } from \"@/components/evangelion/connectors\"\n\nexport function NerveConnectors({ level }: { level: \"standby\" | \"contact\" | \"critical\" | \"berserk\" }) {\n  const [seated, setSeated] = useState(() => connectorsPreset(level))\n  const [sweep, setSweep] = useState(0)\n  // on a level change: setSeated(connectorsPreset(next)); setSweep((n) => n + 1)\n  return (\n    <EvaConnectors\n      value={seated}\n      onValueChange={setSeated}\n      sweepKey={sweep}\n    />\n  )\n}\n\n// hands-free: sever in order, seat in order, loop\nexport function NerveConnectorsAutoplay() {\n  const live = useConnectorsAutoplay(connectorsPreset(\"critical\"))\n  return <EvaConnectors value={live} interactive={false} />\n}",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "ALL SEATED",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "standby",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "CONTACT",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "contact",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "CRITICAL",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "critical",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "SEVERED",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "berserk",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "AUTOPLAY",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "REPLAY SWEEP",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0301 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0302 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0303 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0304 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0305 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0306 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0307 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0308 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0309 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0310 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0311 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0312 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0313 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E13 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E14 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E15 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E16 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E17 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E18 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E19 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E20 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E21 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E22 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F21 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F22 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F23 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F24 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F25 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F26 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F29 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F30 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F31 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F32 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C40 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C41 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C42 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C43 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C44 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C45 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C46 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C47 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C48 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C49 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C50 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C51 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C52 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C53 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C54 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C55 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-031 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-032 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-041 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-042 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02351 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02352 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02353 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02354 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02355 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02356 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02357 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02358 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02359 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02360 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02451 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02452 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02453 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02454 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02455 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02456 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02457 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02458 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G22 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G23 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G24 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G25 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G26 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G27 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G28 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G29 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G30 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G31 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G32 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G33 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G40 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G41 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G42 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G43 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G44 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G45 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G46 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G47 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G48 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G49 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G50 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G51 severed",
+     "pressed": "false"
+    }
+   ],
+   "panelHTML": 41210,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-default",
+   "code": "<EvaConnectors value={connectorsPreset(\"critical\")} interactive={false} />",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0301 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0302 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0303 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0304 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0305 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0306 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0307 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0308 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0309 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0310 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0311 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0312 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0313 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E13 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E14 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E15 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E16 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E17 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E18 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E19 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E20 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E21 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E22 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F21 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F22 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F23 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F24 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F25 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F26 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F29 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F30 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F31 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F32 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C40 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C41 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C42 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C43 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C44 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C45 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C46 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C47 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C48 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C49 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C50 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C51 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C52 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C53 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C54 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C55 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-031 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-032 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-041 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-042 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02351 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02352 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02353 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02354 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02355 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02356 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02357 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02358 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02359 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02360 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02451 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02452 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02453 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02454 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02455 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02456 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02457 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02458 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G22 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G23 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G24 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G25 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G26 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G27 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G28 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G29 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G30 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G31 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G32 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G33 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G40 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G41 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G42 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G43 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G44 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G45 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G46 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G47 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G48 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G49 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G50 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G51 severed",
+     "pressed": "false"
+    }
+   ],
+   "panelHTML": 39977,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-no-border-lines",
+   "code": "<EvaConnectors\n  value={connectorsPreset(\"critical\")}\n  borderLine={false}\n  absoluteLines={false}\n  interactive={false}\n/>",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0301 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0302 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0303 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0304 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0305 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0306 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0307 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0308 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0309 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0310 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0311 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0312 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0313 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E13 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E14 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E15 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E16 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E17 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E18 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E19 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E20 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E21 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E22 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F21 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F22 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F23 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F24 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F25 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F26 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F29 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F30 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F31 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F32 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C40 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C41 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C42 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C43 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C44 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C45 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C46 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C47 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C48 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C49 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C50 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C51 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C52 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C53 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C54 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C55 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-031 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-032 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-041 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-042 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02351 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02352 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02353 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02354 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02355 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02356 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02357 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02358 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02359 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02360 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02451 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02452 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02453 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02454 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02455 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02456 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02457 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02458 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G22 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G23 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G24 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G25 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G26 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G27 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G28 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G29 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G30 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G31 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G32 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G33 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G40 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G41 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G42 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G43 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G44 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G45 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G46 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G47 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G48 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G49 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G50 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G51 severed",
+     "pressed": "false"
+    }
+   ],
+   "panelHTML": 39162,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-absolute-lines-only",
+   "code": "<EvaConnectors\n  value={connectorsPreset(\"critical\")}\n  traces={false}\n  labels=\"codes\"\n  interactive={false}\n/>",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0301 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0302 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0303 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0304 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0305 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0306 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0307 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0308 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0309 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0310 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0311 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0312 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0313 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E13 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E14 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E15 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E16 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E17 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E18 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E19 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E20 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E21 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E22 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F21 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F22 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F23 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F24 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F25 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F26 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F29 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F30 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F31 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F32 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C40 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C41 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C42 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C43 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C44 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C45 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C46 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C47 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C48 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C49 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C50 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C51 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C52 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C53 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C54 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C55 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-031 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-032 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-041 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-042 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02351 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02352 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02353 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02354 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02355 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02356 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02357 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02358 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02359 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02360 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02451 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02452 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02453 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02454 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02455 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02456 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02457 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02458 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G22 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G23 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G24 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G25 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G26 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G27 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G28 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G29 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G30 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G31 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G32 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G33 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G40 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G41 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G42 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G43 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G44 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G45 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G46 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G47 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G48 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G49 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G50 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G51 severed",
+     "pressed": "false"
+    }
+   ],
+   "panelHTML": 33781,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-no-text",
+   "code": "<EvaConnectors\n  value={connectorsPreset(\"contact\")}\n  traces={false}\n  borderLine={false}\n  absoluteLines={false}\n  labels=\"none\"\n  interactive={false}\n/>",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0301 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0302 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0303 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0304 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0305 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0306 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0307 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0308 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0309 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0310 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0311 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0312 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0313 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E13 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E14 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E15 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E16 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E17 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E18 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E19 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E20 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E21 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E22 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F21 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F22 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F23 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F24 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F25 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F26 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F29 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F30 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F31 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F32 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C40 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C41 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C42 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C43 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C44 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C45 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C46 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C47 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C48 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C49 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C50 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C51 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C52 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C53 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C54 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C55 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-031 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-032 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-041 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-042 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02351 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02352 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02353 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02354 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02355 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02356 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02357 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02358 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02359 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02360 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02451 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02452 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02453 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02454 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02455 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02456 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02457 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02458 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G22 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G23 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G24 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G25 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G26 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G27 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G28 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G29 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G30 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G31 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G32 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G33 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G40 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G41 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G42 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G43 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G44 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G45 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G46 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G47 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G48 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G49 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G50 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G51 severed",
+     "pressed": "false"
+    }
+   ],
+   "panelHTML": 26340,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-coupling",
+   "code": "const [seated, setSeated] = useState(() => connectorsPreset(\"critical\"))\n\n<Button onClick={() => setSeated(connectorsPreset(\"standby\"))}>SEAT ALL</Button>\n<Button onClick={() => setSeated([])}>SEVER ALL</Button>\n\n<EvaConnectors variant=\"coupling\" value={seated} onValueChange={setSeated} />",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "SEAT ALL",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "SEVER ALL",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0301 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0302 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0303 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0304 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0305 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0306 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0307 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0308 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0309 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0310 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0311 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0312 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0313 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E13 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E14 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E15 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E16 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E17 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E18 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E19 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E20 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E21 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E22 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F21 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F22 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F23 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F24 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F25 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F26 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F29 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F30 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F31 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F32 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C40 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C41 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C42 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C43 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C44 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C45 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C46 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C47 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C48 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C49 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C50 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C51 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C52 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C53 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C54 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C55 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-031 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-032 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-041 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-042 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02351 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02352 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02353 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02354 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02355 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02356 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02357 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02358 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02359 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02360 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02451 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02452 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02453 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02454 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02455 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02456 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02457 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02458 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G22 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G23 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G24 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G25 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G26 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G27 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G28 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G29 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G30 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G31 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G32 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G33 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G40 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G41 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G42 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G43 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G44 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G45 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G46 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G47 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G48 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G49 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G50 severed",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G51 severed",
+     "pressed": "false"
+    }
+   ],
+   "panelHTML": 50699,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-coupling-on-autoplay",
+   "code": "const live = useConnectorsAutoplay(connectorsPreset(\"standby\"))\n\n<EvaConnectors variant=\"coupling\" value={live} interactive={false} />",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0301 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0302 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0303 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0304 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0305 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0306 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0307 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0308 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0309 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0310 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0311 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0312 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0313 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E13 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E14 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E15 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E16 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E17 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E18 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E19 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E20 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E21 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E22 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F21 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F22 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F23 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F24 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F25 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F26 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F29 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F30 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F31 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F32 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C40 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C41 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C42 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C43 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C44 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C45 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C46 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C47 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C48 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C49 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C50 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C51 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C52 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C53 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C54 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C55 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-031 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-032 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-041 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-042 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02351 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02352 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02353 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02354 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02355 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02356 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02357 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02358 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02359 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02360 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02451 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02452 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02453 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02454 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02455 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02456 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02457 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02458 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G22 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G23 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G24 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G25 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G26 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G27 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G28 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G29 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G30 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G31 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G32 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G33 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G40 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G41 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G42 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G43 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G44 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G45 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G46 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G47 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G48 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G49 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G50 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G51 seated",
+     "pressed": "true"
+    }
+   ],
+   "panelHTML": 51377,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-autoplay",
+   "code": "const live = useConnectorsAutoplay(connectorsPreset(\"standby\"))\n\n<EvaConnectors value={live} interactive={false} />",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0301 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0302 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0303 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0304 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0305 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0306 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0307 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0308 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0309 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0310 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0311 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0312 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "R-0313 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E13 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E14 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E15 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E16 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E17 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E18 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E19 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E20 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E21 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "E22 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F21 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F22 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F23 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F24 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F25 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F26 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F29 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F30 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F31 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "F32 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C40 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C41 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C42 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C43 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C44 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C45 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C46 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C47 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C48 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C49 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C50 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C51 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C52 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C53 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C54 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "C55 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-031 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-032 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-041 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MTA-042 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02351 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02352 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02353 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02354 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02355 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02356 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02357 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02358 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02359 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02360 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02451 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02452 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02453 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02454 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02455 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02456 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02457 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "KS-02458 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G22 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G23 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G24 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G25 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G26 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G27 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G28 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G29 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G30 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G31 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G32 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G33 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G40 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G41 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G42 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G43 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G44 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G45 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G46 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G47 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G48 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G49 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G50 seated",
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "G51 seated",
+     "pressed": "true"
+    }
+   ],
+   "panelHTML": 39878,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "emergency-hex": [
+  {
+   "example": null,
+   "code": "import { EvaEmergencyHex } from \"@/components/evangelion/emergency-hex\"\n\n<EvaEmergencyHex />                                   // EMERGENCY, red, 200px wide\n<EvaEmergencyHex word=\"EVACUATE\" tone=\"amber\" size={96} />\n<EvaEmergencyHex lit />                               // Modern / Mono: filled instead of outlined\n<EvaEmergencyHex decorative />                        // aria-hidden, for walls of them",
+   "controls": [],
+   "panelHTML": 13110,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-default",
+   "code": "<EvaEmergencyHex />",
+   "controls": [],
+   "panelHTML": 2083,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-custom-word-size-and-tone",
+   "code": "<EvaEmergencyHex word=\"LOCKDOWN\" size={140} tone=\"amber\" />\n<EvaEmergencyHex word=\"STANDBY\" size={140} tone=\"grey\" />",
+   "controls": [],
+   "panelHTML": 3923,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-lit-without-grain",
+   "code": "<EvaEmergencyHex word=\"KESTREL-04\" size={160} lit grain={false} />",
+   "controls": [],
+   "panelHTML": 848,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "emergency": [
+  {
+   "example": null,
+   "code": "import { useState } from \"react\"\nimport { EvaEmergency } from \"@/components/evangelion/emergency\"\n\nexport function ContainmentAlarm() {\n  const [open, setOpen] = useState(false)\n  return (\n    <>\n      <button className=\"eu-btn\" data-variant=\"emergency\" onClick={() => setOpen(true)}>\n        RAISE EMERGENCY\n      </button>\n      <EvaEmergency\n        open={open}\n        onOpenChange={setOpen}\n        code=\"K4-ALM-0712\"\n        message=\"Containment pressure lost in the lower cage.\"\n      />\n    </>\n  )\n}",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "RAISE EMERGENCY",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "RAISE WITH MESSAGE",
+     "aria": null,
+     "pressed": null
+    }
+   ],
+   "panelHTML": 621,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-trigger-button",
+   "code": "<EvaEmergencyTrigger className=\"eu-btn\" data-variant=\"emergency\">\n  RAISE EMERGENCY\n</EvaEmergencyTrigger>",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "RAISE EMERGENCY",
+     "aria": null,
+     "pressed": null
+    }
+   ],
+   "panelHTML": 365,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-custom-label-message-and-code",
+   "code": "<EvaEmergencyTrigger\n  className=\"eu-btn\"\n  emergency={{\n    label: \"EVACUATE\",\n    code: \"K4-EVC-0031\",\n    message: \"Lower cage venting. Clear decks 7 through 9.\",\n    from: \"left\",\n    pulse: \"blink\",\n  }}\n>\n  RAISE EVACUATION\n</EvaEmergencyTrigger>",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "RAISE EVACUATION",
+     "aria": null,
+     "pressed": null
+    }
+   ],
+   "panelHTML": 341,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "flow": [
+  {
+   "example": null,
+   "code": "import { EvaFlow, EVA_FLOW_SAMPLE, useEvaFlowIntrusion } from \"@/components/evangelion/flow\"\n\nexport function LogicBoard() {\n  const intrusion = useEvaFlowIntrusion(EVA_FLOW_SAMPLE, {\n    origin: \"kr\",       // the stack that falls first\n    protect: [\"main\"],  // the main stack holds\n    seed: 4,\n  })\n  return (\n    <>\n      <button className=\"eu-btn\" data-variant=\"emergency\" onClick={intrusion.start}>INTRUDE</button>\n      <button className=\"eu-btn\" data-variant=\"nominal\" onClick={intrusion.purge}>PURGE</button>\n      <EvaFlow graph={EVA_FLOW_SAMPLE} breached={intrusion.breached} height={560} />\n    </>\n  )\n}",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "INTRUDE",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "PURGE",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "FIT",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "Zoom In",
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "Zoom Out",
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "Fit View",
+     "pressed": null
+    }
+   ],
+   "panelHTML": 129542,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-two-stacks-one-line-taken",
+   "code": "<EvaFlow\n  graph={graph}\n  defaultBreached={[\"a3\", \"b0\", \"b1\"]}\n  interactive={false}\n  height={300}\n/>",
+   "controls": [],
+   "panelHTML": 23155,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "waveform": [
+  {
+   "example": null,
+   "code": "import { EvaWaveform } from \"@/components/evangelion/waveform\"\n\n<div style={{ height: 210 }}>\n  <EvaWaveform phase={phase} reference={reference} axis={axis} />\n</div>\n<Slider value={phase} min={-50} max={50} onValueChange={setPhase}>\n  <SliderControl><SliderTrack><SliderIndicator /><SliderThumb /></SliderTrack></SliderControl>\n</Slider>",
+   "controls": [
+    {
+     "tag": "INPUT",
+     "role": "slider",
+     "text": "14",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "14",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "REFERENCE",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "AXIS",
+     "aria": null,
+     "pressed": "true"
+    }
+   ],
+   "panelHTML": 2083,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-bare",
+   "code": "<EvaWaveform phase={8} axis={false} grid={false} height={140} />",
+   "controls": [],
+   "panelHTML": 535,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-header-readout-and-legend",
+   "code": "<EvaWaveform\n  phase={31}\n  title=\"KESTREL-04\"\n  subtitle=\"Phase alignment · out of tolerance\"\n  readout={{ label: \"OFFSET\", unit: \"°\" }}\n  legend\n/>",
+   "controls": [],
+   "panelHTML": 1218,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-custom-colours-theme-tokens-and-axis",
+   "code": "<EvaWaveform\n  title=\"Reference carrier\"\n  reference\n  ticks={{ min: 0, max: 100, step: 25, format: (n) => `${n}%` }}\n  legend={[{ label: \"REFERENCE\", tone: \"reference\" }, { label: \"CARRIER\", tone: \"carrier\" }]}\n  colors={{ reference: [\"var(--eu-accent)\", \"var(--eu-ink)\"], carrier: \"var(--eu-border-soft)\" }}\n/>",
+   "controls": [],
+   "panelHTML": 980,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "input": [
+  {
+   "example": null,
+   "code": "import { Input, InputClear, InputGroup } from \"@ui-sdk/react/input\"\nimport { Textarea } from \"@ui-sdk/react/textarea\"\n\nexport function DirectiveFields() {\n  return (\n    <InputGroup className=\"eu-input-group\">\n      <Input placeholder=\"ENTER ACCESS CODE...\" className=\"eu-input\" />\n      <InputClear className=\"eu-input-clear\">CLR</InputClear>\n    </InputGroup>\n  )\n}",
+   "controls": [
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "CODE: 418-AAA",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "CLR",
+     "aria": null,
+     "pressed": null
+    }
+   ],
+   "panelHTML": 970,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "progress": [
+  {
+   "example": null,
+   "code": "import { EvaProgress } from \"@/components/evangelion/progress\"\n\n<EvaProgress value={62} label=\"UPLOAD\" showValue box />\n\n<EvaProgress value={62} aria-label=\"Upload\" />",
+   "controls": [
+    {
+     "tag": "INPUT",
+     "role": "slider",
+     "text": "62",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "62",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "MINT",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "mint",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "AMBER",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "amber",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "RED",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "red",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "GREY",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "grey",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "LABEL",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "VALUE",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "BOX",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "INDETERMINATE",
+     "aria": null,
+     "pressed": "false"
+    }
+   ],
+   "panelHTML": 4735,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-bare",
+   "code": "<EvaProgress value={40} aria-label=\"Upload\" />",
+   "controls": [],
+   "panelHTML": 790,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-indeterminate-small",
+   "code": "<EvaProgress indeterminate size=\"sm\" label=\"SYNCING\" />",
+   "controls": [],
+   "panelHTML": 884,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-custom-readout",
+   "code": "<EvaProgress\n  value={3}\n  max={12}\n  label=\"FILES\"\n  showValue\n  formatValue={(v, { max }) => `${v} OF ${max}`}\n  tone=\"amber\"\n/>",
+   "controls": [],
+   "panelHTML": 1101,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-fully-dressed",
+   "code": "<EvaProgress value={78} label=\"KESTREL-04 // UPLOAD\" showValue size=\"lg\" box />",
+   "controls": [],
+   "panelHTML": 1132,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "meter": [
+  {
+   "example": null,
+   "code": "import { EvaMeter } from \"@/components/evangelion/meter\"\n\n<EvaMeter\n  value={64}\n  low={60}\n  high={85}\n  optimum={20}\n  label=\"CPU LOAD\"\n  showValue\n  ticks\n/>",
+   "controls": [
+    {
+     "tag": "INPUT",
+     "role": "slider",
+     "text": "64",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "64",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "LABEL",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "TICKS",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "SEGMENTS",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "BOX",
+     "aria": null,
+     "pressed": "true"
+    }
+   ],
+   "panelHTML": 3811,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-bare",
+   "code": "<EvaMeter value={48} aria-label=\"Battery\" />",
+   "controls": [],
+   "panelHTML": 765,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-segmented-high-is-good",
+   "code": "<EvaMeter value={28} low={20} high={50} optimum={90} segments={16} label=\"BATTERY\" showValue />",
+   "controls": [],
+   "panelHTML": 1754,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-units-and-ticks",
+   "code": "<EvaMeter\n  value={412}\n  max={512}\n  label=\"DISK\"\n  showValue\n  formatValue={(v, { max }) => `${v} / ${max} GB`}\n  ticks={8}\n  tone=\"grey\"\n/>",
+   "controls": [],
+   "panelHTML": 1755,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-fully-dressed",
+   "code": "<EvaMeter\n  value={91}\n  low={60}\n  high={85}\n  optimum={20}\n  label=\"KESTREL-04 // CPU LOAD\"\n  showValue\n  ticks\n  size=\"lg\"\n  box\n/>",
+   "controls": [],
+   "panelHTML": 2077,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "popover": [
+  {
+   "example": null,
+   "code": "import { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from \"@ui-sdk/react/popover\"\n\nexport function SectorPopover() {\n  return (\n    <Popover>\n      <PopoverTrigger className=\"eu-btn\">INSPECT SECTOR K4-05</PopoverTrigger>\n      <PopoverContent className=\"eu-popover\" sideOffset={8}>\n        <PopoverTitle>K4-05 · STERNAL BIO-CORE</PopoverTitle>\n        <PopoverDescription>Core integrity 41% · 138.4°C.</PopoverDescription>\n      </PopoverContent>\n    </Popover>\n  )\n}",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "INSPECT SECTOR K4-05 ▾",
+     "aria": null,
+     "pressed": null
+    }
+   ],
+   "panelHTML": 460,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "level-bars": [
+  {
+   "example": null,
+   "code": "import { EvaLevelBars } from \"@/components/evangelion/level-bars\"\n\n<EvaLevelBars\n  label=\"FREE SPACE\"\n  threshold={55}\n  thresholdLabel=\"MIN 55%\"\n  columns={[\n    { key: \"d1\", label: \"DISK 1\", value: 86 },\n    { key: \"d2\", label: \"DISK 2\", value: 34 },\n    { key: \"d3\", label: \"DISK 3\", value: 72 },\n  ]}\n/>",
+   "controls": [
+    {
+     "tag": "INPUT",
+     "role": "slider",
+     "text": "55",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "55",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "LINE",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "LABELS",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "HEADING",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "BOX",
+     "aria": null,
+     "pressed": "true"
+    }
+   ],
+   "panelHTML": 6145,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-bare",
+   "code": "<EvaLevelBars\n  aria-label=\"Queue depth\"\n  columns={[\n    { key: \"q1\", value: 70 },\n    { key: \"q2\", value: 45 },\n    { key: \"q3\", value: 90 },\n    { key: \"q4\", value: 20 },\n  ]}\n/>",
+   "controls": [],
+   "panelHTML": 3108,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-threshold-without-the-line-custom-tones",
+   "code": "<EvaLevelBars\n  segments={6}\n  threshold={40}\n  thresholdLine={false}\n  columns={[\n    { key: \"n\", label: \"NORTH\", value: 80 },\n    { key: \"e\", label: \"EAST\", value: 52, tone: \"amber\" },\n    { key: \"s\", label: \"SOUTH\", value: 30 },\n    { key: \"w\", label: \"WEST\", value: 64, tone: \"grey\" },\n  ]}\n/>",
+   "controls": [],
+   "panelHTML": 3125,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-fully-dressed",
+   "code": "<EvaLevelBars\n  box\n  label=\"KESTREL-04 // FREE SPACE\"\n  threshold={55}\n  thresholdLabel=\"MIN 55%\"\n  columns={[\n    { key: \"d1\", label: \"DISK 1\", value: 86 },\n    { key: \"d2\", label: \"DISK 2\", value: 34 },\n    { key: \"d3\", label: \"DISK 3\", value: 44 },\n    { key: \"d4\", label: \"DISK 4\", value: 72 },\n    { key: \"d5\", label: \"DISK 5\", value: 92 },\n  ]}\n/>",
+   "controls": [],
+   "panelHTML": 4387,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "radio": [
+  {
+   "example": null,
+   "code": "import { Radio, RadioGroup, RadioIndicator } from \"@ui-sdk/react/radio\"\n\nexport function PowerModeRadio() {\n  return (\n    <RadioGroup defaultValue=\"internal-std\" className=\"eu-radio-group\">\n      <label className=\"eu-radio-row\">\n        <Radio value=\"internal-std\" className=\"eu-radio-btn\">\n          <RadioIndicator className=\"eu-radio-dot\" />\n        </Radio>\n        <span>Internal Battery · 05:00 Standard Output</span>\n      </label>\n    </RadioGroup>\n  )\n}",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "external",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "internal-std",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "internal-max",
+     "aria": null,
+     "pressed": null
+    }
+   ],
+   "panelHTML": 2074,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "segmented-control": [
+  {
+   "example": null,
+   "code": "import { SegmentedControl, SegmentedControlItem } from \"@ui-sdk/react/segmented-control\"\n\nexport function AlertConditionControl() {\n  return (\n    <SegmentedControl defaultValue=\"critical\" className=\"eu-seg\">\n      <SegmentedControlItem value=\"standby\" className=\"eu-seg-item\">STANDBY</SegmentedControlItem>\n      <SegmentedControlItem value=\"contact\" className=\"eu-seg-item\">PATTERN BLUE</SegmentedControlItem>\n      <SegmentedControlItem value=\"critical\" className=\"eu-seg-item\">CRITICAL</SegmentedControlItem>\n    </SegmentedControl>\n  )\n}",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "STANDBY",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "standby",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "PATTERN BLUE",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "contact",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "CRITICAL",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "critical",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "BERSERK 400%",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "berserk",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "LOCK",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "lock",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "RELEASE",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "release",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "PURGE",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "purge",
+     "aria": null,
+     "pressed": null
+    }
+   ],
+   "panelHTML": 3901,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "select": [
+  {
+   "example": null,
+   "code": "import { Select, SelectContent, SelectItem, SelectItemIndicator, SelectItemText, SelectList, SelectTrigger, SelectValue } from \"@ui-sdk/react/select\"\n\nexport function UnitSelect() {\n  return (\n    <Select defaultValue=\"kestrel-04\">\n      <SelectTrigger className=\"eu-select-trigger\" aria-label=\"Assigned unit\">\n        <SelectValue placeholder=\"SELECT UNIT...\" />\n      </SelectTrigger>\n      <SelectContent className=\"eu-select-content\">\n        <SelectList>\n          <SelectItem value=\"kestrel-04\">\n            <SelectItemIndicator>▶</SelectItemIndicator>\n            <SelectItemText>UNIT KESTREL-04 · ACTIVE</SelectItemText>\n          </SelectItem>\n        </SelectList>\n      </SelectContent>\n    </Select>\n  )\n}",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": "combobox",
+     "text": "UNIT KESTREL-04 · ACTIVE\n▾",
+     "aria": "Assigned unit",
+     "pressed": null
+    }
+   ],
+   "panelHTML": 947,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "slider": [
+  {
+   "example": null,
+   "code": "import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack } from \"@ui-sdk/react/slider\"\n\nexport function AtFieldSlider() {\n  return (\n    <Slider defaultValue={74} min={0} max={100} className=\"eu-slider\">\n      <SliderControl className=\"eu-slider-ctrl\">\n        <SliderTrack className=\"eu-slider-track\">\n          <SliderIndicator className=\"eu-slider-fill\" />\n          <SliderThumb className=\"eu-slider-thumb\" />\n        </SliderTrack>\n      </SliderControl>\n    </Slider>\n  )\n}",
+   "controls": [
+    {
+     "tag": "INPUT",
+     "role": "slider",
+     "text": "74",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "74",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "INPUT",
+     "role": "slider",
+     "text": "48",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "48",
+     "aria": null,
+     "pressed": null
+    }
+   ],
+   "panelHTML": 3048,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "switch": [
+  {
+   "example": null,
+   "code": "import { Switch, SwitchThumb } from \"@ui-sdk/react/switch\"\n\nexport function DummySystemSwitch() {\n  return (\n    <Switch defaultChecked className=\"eu-switch\">\n      <SwitchThumb className=\"eu-switch-thumb\" />\n    </Switch>\n  )\n}",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": "switch",
+     "text": "",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "on",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "switch",
+     "text": "",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "on",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "switch",
+     "text": "",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "on",
+     "aria": null,
+     "pressed": null
+    }
+   ],
+   "panelHTML": 2144,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "stat-tile": [
+  {
+   "example": null,
+   "code": "import { EvaStatTile } from \"@/components/evangelion/sync/stat-tile\"\n\n<EvaStatTile label=\"QUEUE DEPTH\" labelJp=\"待機\" value=\"1,284\" unit=\"jobs\" caption=\"KESTREL-04 · INGEST\" />\n<EvaStatTile label=\"P99 LATENCY\" value=\"482\" unit=\"ms\" caption=\"BUDGET 400 ms\" tone=\"warn\" />\n<EvaStatTile label=\"ERROR RATE\" value=\"2.4\" unit=\"%\" tone=\"alert\" />",
+   "controls": [],
+   "panelHTML": 1205,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-bare-value-only",
+   "code": "<EvaStatTile value=\"99.98\" unit=\"%\" />",
+   "controls": [],
+   "panelHTML": 416,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-key-and-value",
+   "code": "<EvaStatTile label=\"REPLICAS\" value=\"4/4\" />",
+   "controls": [],
+   "panelHTML": 440,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-alert-fully-labelled",
+   "code": "<EvaStatTile label=\"ERROR RATE\" labelJp=\"異常率\" value=\"2.4\" unit=\"%\" caption=\"LIMIT 1.0 %\" tone=\"alert\" />",
+   "controls": [],
+   "panelHTML": 522,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "status-plate": [
+  {
+   "example": null,
+   "code": "import { EvaStatusPlate } from \"@/components/evangelion/sync/status-plate\"\n\n<EvaStatusPlate tone=\"ok\" label=\"IN STEP\" />\n<EvaStatusPlate tone=\"warn\" label=\"LAGGING\" />\n<EvaStatusPlate tone=\"alert\" label=\"REPLICA BEHIND\" labelJp=\"遅延\" />\n<EvaStatusPlate tone=\"neutral\" />  // \"STANDBY\"",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "NEUTRAL",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "neutral",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "OK",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "ok",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "WARN",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "warn",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "ALERT",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "alert",
+     "aria": null,
+     "pressed": null
+    }
+   ],
+   "panelHTML": 2598,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-bare-tone-only",
+   "code": "<EvaStatusPlate tone=\"ok\" live={false} />",
+   "controls": [],
+   "panelHTML": 341,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-with-secondary-text",
+   "code": "<EvaStatusPlate tone=\"alert\" label=\"REPLICA BEHIND\" labelJp=\"遅延\" live={false} />",
+   "controls": [],
+   "panelHTML": 369,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "phase-plot": [
+  {
+   "example": null,
+   "code": "import { EvaPhasePlot } from \"@/components/evangelion/sync/phase-plot\"\nimport { syncPreset } from \"@/components/evangelion/sync/model\"\n\nconst { channels } = syncPreset(\"critical\")\n\n// runs its own clock\n<EvaPhasePlot channels={channels} scenario=\"drifting\" threshold={30} />\n\n// or draws from a model shared with other parts\n<EvaPhasePlot model={model} />",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "LOCKED",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "locked",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "DRIFTING",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "drifting",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "LOST",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "lost",
+     "aria": null,
+     "pressed": null
+    }
+   ],
+   "panelHTML": 6096,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-bare-leads-and-axis-only",
+   "code": "<EvaPhasePlot channels={channels} scenario=\"drifting\" caption={null} unit={null} showScale={false} showLabels={false} />",
+   "controls": [],
+   "panelHTML": 2186,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-shared-model-with-a-tile-and-a-plate",
+   "code": "const model = useSyncModel(channels, { scenario: \"drifting\" })\nconst r = model.reading\n\n<EvaStatTile label=\"WORST\" value={r.worst.offset.toFixed(1)} unit=\"°\" caption={r.worst.label} />\n<EvaStatusPlate tone={r.state === \"out\" ? \"alert\" : r.state === \"drift\" ? \"warn\" : \"ok\"} label={r.state.toUpperCase()} />\n<EvaPhasePlot model={model} />",
+   "controls": [],
+   "panelHTML": 4204,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "scope": [
+  {
+   "example": null,
+   "code": "import { EvaScope } from \"@/components/evangelion/sync/scope\"\n\n<EvaScope channels={channels} scenario=\"drifting\" threshold={30} />\n\n// trace only\n<EvaScope channels={channels} caption={null} unit={null} showScale={false} alarm={null} />",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "LOCKED",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "locked",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "DRIFTING",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "drifting",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "LOST",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "lost",
+     "aria": null,
+     "pressed": null
+    }
+   ],
+   "panelHTML": 15114,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-bare-traces-only",
+   "code": "<EvaScope channels={channels} caption={null} unit={null} showScale={false} showGrid={false} alarm={null} />",
+   "controls": [],
+   "panelHTML": 11916,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-lost-with-the-alarm",
+   "code": "<EvaScope channels={channels} scenario=\"lost\" />",
+   "controls": [],
+   "panelHTML": 13645,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "offset-strips": [
+  {
+   "example": null,
+   "code": "import { EvaOffsetStrips } from \"@/components/evangelion/sync/offset-strips\"\n\n<EvaOffsetStrips channels={channels} scenario=\"drifting\" threshold={30} history={12} />\n\n// sparkline rows\n<EvaOffsetStrips channels={channels} caption={null} unit={null} showTags={false} showTimeAxis={false} />",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "LOCKED",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "locked",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "DRIFTING",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "drifting",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "LOST",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "lost",
+     "aria": null,
+     "pressed": null
+    }
+   ],
+   "panelHTML": 22926,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-bare-sparkline-rows",
+   "code": "<EvaOffsetStrips channels={channels} caption={null} unit={null} showTags={false} showValues={false} showTimeAxis={false} />",
+   "controls": [],
+   "panelHTML": 19750,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-controlled-custom-tags",
+   "code": "<EvaOffsetStrips\n  channels={replicas}\n  offsets={{ r1: 3, r2: -6, r3: 41, r4: 12 }}\n  frequency={0.25}\n  tags={{ lock: { label: \"CURRENT\" }, drift: { label: \"LAGGING\" }, out: { label: \"BEHIND\" } }}\n/>",
+   "controls": [],
+   "panelHTML": 28262,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "tabs": [
+  {
+   "example": null,
+   "code": "import { Tabs, TabsList, TabsPanel, TabsTab } from \"@ui-sdk/react/tabs\"\n\nexport function MonitorTabs() {\n  return (\n    <Tabs defaultValue=\"anatomy\" className=\"eu-tabs\">\n      <TabsList className=\"eu-tablist\">\n        <TabsTab value=\"anatomy\" className=\"eu-tab\">01 ANATOMY</TabsTab>\n        <TabsTab value=\"harmonics\" className=\"eu-tab\">02 HARMONICS</TabsTab>\n      </TabsList>\n      <TabsPanel value=\"anatomy\" className=\"eu-tabpanel\">...</TabsPanel>\n      <TabsPanel value=\"harmonics\" className=\"eu-tabpanel\">...</TabsPanel>\n    </Tabs>\n  )\n}",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": "tab",
+     "text": "01 ANATOMY",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "tab",
+     "text": "02 HARMONICS",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "tab",
+     "text": "03 CORE HEX",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "tab",
+     "text": "04 TRIAD",
+     "aria": null,
+     "pressed": null
+    }
+   ],
+   "panelHTML": 1900,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "table": [
+  {
+   "example": null,
+   "code": "<table className=\"eu-table\">\n  <thead>\n    <tr><th>CODE</th><th>SECTOR</th><th>TEMP</th><th>STATUS</th></tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>K4-05</td>\n      <td>STERNAL BIO-CORE</td>\n      <td>139.6°C</td>\n      <td><span className=\"eu-badge\" data-variant=\"emergency\">CRITICAL</span></td>\n    </tr>\n  </tbody>\n</table>",
+   "controls": [],
+   "panelHTML": 1437,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "system-map": [
+  {
+   "example": null,
+   "code": "import { useState } from \"react\"\nimport { EvaSystemMap, systemMapTriad, systemMapKubernetes, type SystemMapNode } from \"@/components/evangelion/system-map\"\n\n// the three-chamber decision screen; berserk fails and rejects the third\nexport function TriadConsensus({ alert }: { alert: \"standby\" | \"contact\" | \"critical\" | \"berserk\" }) {\n  return <EvaSystemMap {...systemMapTriad(alert)} compact />\n}\n\n// any graph: nodes, links, groups; a failed node turns red and its bars snap\nexport function ClusterMap() {\n  const [failed, setFailed] = useState<string[]>([\"node-c\"])\n  const [picked, setPicked] = useState<SystemMapNode | null>(null)\n  const id = picked?.id\n  return (\n    <>\n      <button\n        className=\"eu-btn\"\n        disabled={!id}\n        onClick={() => id && setFailed((f) => (f.includes(id) ? f.filter((x) => x !== id) : [...f, id]))}\n      >\n        FAIL / RESTORE\n      </button>\n      <EvaSystemMap\n        {...systemMapKubernetes(failed)}\n        onSelect={setPicked}\n        selected={id ?? null}\n      />\n    </>\n  )\n}",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "TRIAD",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "triad",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "CLUSTER",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "cluster",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "FLEET",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "fleet",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "FAIL MEDULLA·3",
+     "aria": null,
+     "pressed": null
+    }
+   ],
+   "panelHTML": 5883,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-triad-berserk-the-third-chamber-rejects",
+   "code": "<EvaSystemMap {...systemMapTriad(\"berserk\")} />",
+   "controls": [],
+   "panelHTML": 4566,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-kubernetes-a-worker-node-down",
+   "code": "<EvaSystemMap {...systemMapKubernetes([\"node-c\"])} />",
+   "controls": [],
+   "panelHTML": 16422,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-fleet-vehicles-by-region-a-relay-lost",
+   "code": "<EvaSystemMap {...systemMapFleet([\"relay-east\"])} />",
+   "controls": [],
+   "panelHTML": 18393,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "toast": [
+  {
+   "example": null,
+   "code": "<div className=\"eu-toast\" data-variant=\"emergency\" role=\"status\">\n  <span className=\"eu-toast-jp\">非常事態</span>\n  <span className=\"eu-toast-msg\">SYNC EXCEEDS 400% · BERSERK</span>\n</div>",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "NOMINAL TELOP",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "WARNING TELOP",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "EMERGENCY TELOP",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "×",
+     "aria": "Dismiss notification",
+     "pressed": null
+    }
+   ],
+   "panelHTML": 960,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "toggle-group": [
+  {
+   "example": null,
+   "code": "import { Toggle, ToggleGroup } from \"@ui-sdk/react/toggle\"\n\nexport function CorticalChannels() {\n  return (\n    <ToggleGroup multiple defaultValue={[\"01\", \"05\"]} className=\"eu-toggle-group\">\n      <Toggle value=\"01\" className=\"eu-toggle\">01 AMYGDALA</Toggle>\n      <Toggle value=\"05\" className=\"eu-toggle\">05 A10 SYNAPSE</Toggle>\n    </ToggleGroup>\n  )\n}",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "01 AMYGDALA",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "02 HIPPOCAMPUS",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "03 PARIETAL",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "04 MOTOR",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "05 A10 SYNAPSE",
+     "aria": null,
+     "pressed": "true"
+    }
+   ],
+   "panelHTML": 1274,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "tooltip": [
+  {
+   "example": null,
+   "code": "import { Tooltip, TooltipContent, TooltipTrigger } from \"@ui-sdk/react/tooltip\"\n\nexport function TelemetryTooltip() {\n  return (\n    <Tooltip>\n      <TooltipTrigger className=\"eu-btn\">A.T. FIELD</TooltipTrigger>\n      <TooltipContent className=\"eu-tooltip\" sideOffset={8}>\n        Absolute Terror Field — octagonal phase barrier.\n      </TooltipContent>\n    </Tooltip>\n  )\n}",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "A10 NERVE",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "A.T. FIELD",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "S² ENGINE",
+     "aria": null,
+     "pressed": null
+    }
+   ],
+   "panelHTML": 1386,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "topo-map": [
+  {
+   "example": null,
+   "code": "import { EvaTopoMap } from \"@/components/evangelion/topo-map\"\n\nexport function TopoMapExample() {\n  return (\n    <EvaTopoMap\n      surface={{ type: \"geo\", lat: 27.9881, lng: 86.925, radiusKm: 14 }}\n      contourLevels={24}\n      markers={[\n        {\n          id: \"everest\",\n          label: \"MT. EVEREST\",\n          lat: 27.9881,\n          lng: 86.925,\n          altitude: 180,\n          tone: \"mint\",\n        },\n      ]}\n      header={{ title: \"HIMALAYAS · KHUMBU\", jp: \"地形図\" }}\n      height={480}\n    />\n  )\n}",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "3D",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "TOP",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "LOW",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "−",
+     "aria": "Zoom out",
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "+",
+     "aria": "Zoom in",
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "Open fullscreen",
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "MT. EVEREST, coordinates 0.00, 0.00",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "LHOTSE, coordinates 0.06, 0.21",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "BASE CAMP, coordinates -0.51, -0.12",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "HIMALAYAS",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "himalayas",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "TOKYO-3",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "tokyo3",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "HAKONE",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "hakone",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "MT. FUJI",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "fuji",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "FLAT",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "flat",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "INPUT",
+     "role": "slider",
+     "text": "44",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "44",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "SPIKE",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "ZONES",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "MARKERS",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "LABELS",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "HEATMAP",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "CONTOURS",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "GRID",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "27.9881",
+     "aria": "Latitude",
+     "pressed": null
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "86.9250",
+     "aria": "Longitude",
+     "pressed": null
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "14",
+     "aria": "Radius in kilometers",
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "LOAD",
+     "aria": null,
+     "pressed": null
+    }
+   ],
+   "panelHTML": 8518,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-stacked-layers",
+   "code": "<EvaTopoMap\n  surface={{\n    type: \"custom\",\n    seed: 7,\n    radiusKm: 12,\n    range: [0, 1800],\n    roughness: 0.54,\n    features: [\n      { kind: \"caldera\", x: 0, z: 0, height: 1120, radius: 0.48 },\n      { kind: \"ridge\", x: -0.35, z: -0.5, height: 1280, radius: 0.4, angle: 34 },\n      { kind: \"peak\", x: 0.55, z: 0.35, height: 1350, radius: 0.35 },\n    ],\n  }}\n  defaultView=\"stack\"\n  layers={[\n    { id: \"thermal\", kind: \"heatmap\", label: \"L2 · THERMAL FIELD\", tone: \"amber\" },\n    { id: \"grid\", kind: \"grid\", label: \"L3 · SECTOR INDEX\", tilt: 18 },\n  ]}\n  height={460}\n/>",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "3D",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "TOP",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "LOW",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "STACK",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "−",
+     "aria": "Zoom out",
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "+",
+     "aria": "Zoom in",
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "Open fullscreen",
+     "pressed": null
+    }
+   ],
+   "panelHTML": 2513,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-2d-matrix-and-spike",
+   "code": "<EvaTopoMap\n  surface={{ type: \"custom\", data: latencyMatrix, range: [0, 420] }}\n  unit=\"MS\"\n  step={20}\n  spikes={[{ x: 0.28, z: -0.24, amplitude: 1.25, gauge: true }]}\n  height={420}\n/>",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "3D",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "TOP",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "LOW",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "−",
+     "aria": "Zoom out",
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "+",
+     "aria": "Zoom in",
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "Open fullscreen",
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "US-EAST-1, coordinates 0.28, -0.24",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "EU-WEST-1, coordinates -0.42, 0.32",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "ACTIVE",
+     "aria": null,
+     "pressed": "true"
+    }
+   ],
+   "panelHTML": 2833,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-flat-surface",
+   "code": "<EvaTopoMap\n  surface=\"flat\"\n  elevationRange={[0, 40]}\n  markers={[\n    { id: \"ne\", label: \"SECTOR NE\", x: 0.34, z: -0.34, altitude: 12, tone: \"red\" },\n  ]}\n  header={false}\n  height={380}\n/>",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "3D",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "TOP",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "LOW",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "−",
+     "aria": "Zoom out",
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "+",
+     "aria": "Zoom in",
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "Open fullscreen",
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "SECTOR NE, coordinates 0.44, -0.34",
+     "pressed": "false"
+    },
+    {
+     "tag": "BUTTON",
+     "role": null,
+     "text": "",
+     "aria": "GATE WEST, coordinates -0.52, -0.44",
+     "pressed": "false"
+    }
+   ],
+   "panelHTML": 2180,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ],
+ "sync-block": [
+  {
+   "example": null,
+   "code": "\"use client\"\n\nimport { EvaOffsetStrips } from \"@/components/evangelion/sync/offset-strips\"\nimport { EvaPhasePlot } from \"@/components/evangelion/sync/phase-plot\"\nimport { EvaScope } from \"@/components/evangelion/sync/scope\"\nimport { EvaStatTile } from \"@/components/evangelion/sync/stat-tile\"\nimport { EvaStatusPlate } from \"@/components/evangelion/sync/status-plate\"\nimport { useSyncModel, type SyncChannel, type SyncScenario } from \"@/components/evangelion/sync/model\"\n\nconst PLATE = {\n  lock: { tone: \"ok\", label: \"IN PHASE\", jp: \"同期\" },\n  drift: { tone: \"warn\", label: \"PHASE DRIFT\", jp: \"位相偏差\" },\n  out: { tone: \"alert\", label: \"OUT OF PHASE\", jp: \"位相逸脱\" },\n} as const\n\nconst fmt = (v: number) => (v > 0 ? \"+\" : v < 0 ? \"−\" : \"\") + Math.abs(v).toFixed(1)\n\nexport function SyncBlock({ channels, scenario }: { channels: SyncChannel[]; scenario: SyncScenario }) {\n  // one clock for every part\n  const model = useSyncModel(channels, { scenario, threshold: 30, duration: 6000 })\n  const r = model.reading\n  const plate = PLATE[r.state]\n\n  return (\n    <div className=\"eu-sync\" data-state={r.state}>\n      <div className=\"eu-sync-head\">\n        <div className=\"eu-sync-title\">SYNCHRONIZATION</div>\n        <div className=\"eu-sync-source\">KESTREL-04 · PHASE MONITOR</div>\n        <EvaStatusPlate tone={plate.tone} label={plate.label} labelJp={plate.jp} />\n      </div>\n\n      <div className=\"eu-sync-readouts\">\n        <EvaStatTile label=\"SYNC RATIO\" value={r.ratio.toFixed(1)} unit=\"%\" caption=\"MEAN COS Δφ\" />\n        <EvaStatTile\n          label=\"WORST OFFSET\"\n          value={fmt(r.worst.offset)}\n          unit=\"°\"\n          caption={`${fmt(r.worst.ms)} ms · ${r.worst.label}`}\n          tone={r.state === \"out\" ? \"alert\" : r.state === \"drift\" ? \"warn\" : \"default\"}\n        />\n        <EvaStatTile label=\"DRIFT RATE\" value={fmt(r.drift)} unit=\"°/s\" caption={r.fastest.label} />\n        <EvaStatTile\n          label=\"OUT OF PHASE\"\n          value={`${r.out.length}/${channels.length}`}\n          caption=\"LIMIT ±30°\"\n          tone={r.state === \"out\" ? \"alert\" : \"default\"}\n        />\n      </div>\n\n      <div className=\"eu-sync-scroll\">\n        <div className=\"eu-sync-plots\" data-plot=\"\" data-scope=\"\">\n          <EvaPhasePlot model={model} />\n          <EvaScope model={model} />\n          <EvaOffsetStrips model={model} className=\"eu-sync-plots-wide\" />\n        </div>\n      </div>\n    </div>\n  )\n}\n\n// or the packaged block: the same layout, every section switchable\n// <EvaSyncBlock channels={channels} scenario={scenario} threshold={30} showScope={false} />",
+   "controls": [
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "LOCKED",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "locked",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "DRIFTING",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "drifting",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "LOST",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "lost",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "SPREAD 1×",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "1",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "2.5×",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "2.5",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "PLATES ON",
+     "aria": null,
+     "pressed": "true"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "on",
+     "aria": null,
+     "pressed": null
+    },
+    {
+     "tag": "BUTTON",
+     "role": "radio",
+     "text": "OFF",
+     "aria": null,
+     "pressed": "false"
+    },
+    {
+     "tag": "INPUT",
+     "role": null,
+     "text": "off",
+     "aria": null,
+     "pressed": null
+    }
+   ],
+   "panelHTML": 73833,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-minimal-plate-and-strips",
+   "code": "<EvaSyncBlock channels={channels} scenario=\"drifting\" title={null} titleJp={null} meta={null} showReadouts={false} showPlot={false} showScope={false} />",
+   "controls": [],
+   "panelHTML": 21826,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-controlled-replication-lag-as-phase",
+   "code": "// 360° = one 4 s checkpoint cycle, so 41° ≈ 455 ms behind\n<EvaSyncBlock\n  channels={replicas}\n  offsets={{ r1: 3, r2: -6, r3: 41, r4: 12 }}\n  frequency={0.25}\n  title=\"REPLICATION\"\n  titleJp=\"複製\"\n  source=\"PRIMARY K4-DB · 4 REPLICAS\"\n/>",
+   "controls": [],
+   "panelHTML": 49987,
+   "wrapCls": "eu-doc-tabs"
+  },
+  {
+   "example": "ex-lost-every-channel-slipping",
+   "code": "<EvaSyncBlock channels={channels} scenario=\"lost\" duration={3000} />",
+   "controls": [],
+   "panelHTML": 70110,
+   "wrapCls": "eu-doc-tabs"
+  }
+ ]
+}

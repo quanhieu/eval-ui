@@ -33,6 +33,20 @@ Team cài component bằng shadcn CLI từ registry này thay vì từ ff.bio, n
    </EvaShell>
    ```
 
+## Trang docs và demo (trong cùng repo)
+
+Repo có sẵn một site docs dựng lại theo bố cục của ff.bio/ui/evangelion, chạy hoàn toàn từ mã trong `registry/`:
+
+- **Overview** (`/`): dashboard tổng hợp nhiều component, đổi mức cảnh báo, đồng hồ, nút EMERGENCY.
+- **Docs** (`/docs/introduction`, `installation`, `theming`, `motion-and-sound`).
+- **Components** (`/components`, `/components/<slug>`, 42 trang): Preview/Code, playground, Installation CLI (pnpm/npm/bun) hoặc Manual, Usage, Examples, API Reference, mục lục "On this page", nút trước/sau.
+- **Blocks** (`/blocks/sync-block`), **Typeset** (`/typeset`): playground chữ, xuất CSS và code nạp font.
+- Thanh trên: tìm kiếm (⌘K / Ctrl+K), FX (phím P), theme Original/Modern/Mono (lưu cookie `eva-theme`, `eva-post`).
+
+Site **không** nằm trong thứ shadcn phát hành: `shadcn add` chỉ lấy các item trong `registry.json` (thư mục `registry/`). `app/` và `site/` chỉ là website.
+
+Nội dung chữ của các trang docs, code ví dụ trong tab Code và dữ liệu bảng API được lấy từ trang docs gốc (xem [NOTICE.md](NOTICE.md)); lệnh cài trỏ về host của bạn (`NEXT_PUBLIC_REGISTRY_URL`).
+
 ## Tài liệu
 
 | Trang | Nội dung |
@@ -50,8 +64,17 @@ Team cài component bằng shadcn CLI từ registry này thay vì từ ff.bio, n
 
 ```bash
 pnpm install
-pnpm dev                  # http://localhost:3000: trang chủ, /demo, /typeset; registry tại /r/
+pnpm dev                  # http://localhost:3000: site docs + registry tại /r/
+pnpm site:build           # shadcn build → public/r, rồi xuất site tĩnh ra out/
+pnpm preview              # xem out/ ở http://localhost:3000
 ```
+
+Biến khi build (không bắt buộc):
+
+| Biến | Mặc định | Dùng cho |
+|---|---|---|
+| `NEXT_PUBLIC_REGISTRY_URL` | `http://localhost:3000` | URL hiện trong lệnh `shadcn add` trên site |
+| `NEXT_PUBLIC_BASE_PATH` | (trống) | Site nằm dưới đường dẫn con, ví dụ `/eva-ui-registry` trên GitHub Pages |
 
 | Lệnh | Việc |
 |---|---|
@@ -60,7 +83,10 @@ pnpm dev                  # http://localhost:3000: trang chủ, /demo, /typeset;
 | `pnpm docs:components` | Sinh lại `docs/components.md` |
 | `pnpm upstream:check` | So với ff.bio (chỉ đọc) |
 | `pnpm upstream:apply DIR` | Áp dụng bản upstream đã lưu và đã review |
-| `pnpm build` | Build app Next.js |
+| `pnpm build` | Xuất site tĩnh ra `out/` (gồm cả `/r/*.json` từ `public/`) |
+| `pnpm site:build` | `registry:build` + sinh `site/demos/loaders.ts` + `build` |
+| `pnpm preview` | Phục vụ `out/` để kiểm tra |
+| `pnpm demos:loaders` | Sinh lại `site/demos/loaders.ts` sau khi thêm demo |
 
 Các script Python chỉ dùng thư viện chuẩn (Python 3.9+).
 
@@ -73,7 +99,10 @@ registry/
   local/                 item riêng của repo (eva-typeset)
 registry.json            khai báo 50 item cho shadcn build
 public/r/                registry đã build (commit vào git, đây là thứ được host)
-app/                     trang chủ, /demo, /typeset (dùng trực tiếp registry/evangelion)
+app/                     route của site docs (Overview, docs, components, blocks, typeset)
+site/                    mã site: shell (topbar/sidebar/search), trang docs, demo từng component,
+                         content/ (catalog, docs, code ví dụ, bài mẫu typeset), site.css
+.github/workflows/       pages.yml: build tĩnh và deploy GitHub Pages (chỉ chạy khi bạn push lên GitHub)
 docs/                    hướng dẫn
 scripts/                 sinh registry, so sánh và áp dụng upstream, sinh docs
 review/                  snapshot JSON gốc, hash, lịch sử, ví dụ từ docs gốc, ghi chú rà soát

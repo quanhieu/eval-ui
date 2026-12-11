@@ -1,0 +1,472 @@
+[
+ {
+  "slug": "introduction",
+  "title": "Introduction",
+  "desc": "What Evangelion UI is, what it is built on, and how the docs are laid out.",
+  "sections": [
+   {
+    "title": "What it is",
+    "id": "what-it-is",
+    "children": [
+     {
+      "t": "p",
+      "html": "EVA-UI is a set of React components styled after 1990s command-console screens: flat, saturated, boxed, and always reporting something. It is a shadcn registry: the shadcn CLI copies the source into your project, so you own it and can edit it. It is not installed as one package."
+     },
+     {
+      "t": "p",
+      "html": "The inputs and overlays (button, select, dialog, tabs and so on) are the usual controls. The telemetry pieces are what set it apart:  <a href=\"{{BASE}}/components/connectors\">Connectors</a>,  <a href=\"{{BASE}}/components/hex-field\">Hex Field</a>,  <a href=\"{{BASE}}/components/flow\">Logic Flow</a>,  <a href=\"{{BASE}}/blocks/sync-block\">Sync</a>, charts, meters and a system map. They show a system holding, drifting or failing, and they run on one clock."
+     }
+    ]
+   },
+   {
+    "title": "What it is built on",
+    "id": "what-it-is-built-on",
+    "children": [
+     {
+      "t": "p",
+      "html": "Behavior comes from <code class=\"eu-inline-code\">@ui-sdk/react</code> and <code class=\"eu-inline-code\">@ui-sdk/core</code>, unstyled primitives that handle focus, keyboard use, ARIA roles and state. EVA-UI adds the markup, CSS and drawing on top. There is no CSS-in-JS and no runtime theme engine: a theme is a set of CSS custom properties on one wrapper element."
+     },
+     {
+      "t": "p",
+      "html": "There are three themes: Original, Modern and Mono. A component has the same markup, geometry and drawing in all of them. A theme changes only color, type and finish. See <a href=\"{{BASE}}/docs/theming\">Theming</a>."
+     }
+    ]
+   },
+   {
+    "title": "How the docs are organized",
+    "id": "how-the-docs-are-organized",
+    "children": [
+     {
+      "t": "ul",
+      "html": "<li><strong>Getting Started</strong> (this section): introduction, installation, theming, motion and sound.</li><li><strong>Components</strong>: one page per component, with a live preview, props and usage, in the order of the sidebar.</li><li><strong>Blocks</strong>: larger pieces assembled from components, such as the synchronization dashboard.</li><li><strong>Typeset</strong>: the type specimens for each theme, at <a href=\"{{BASE}}/typeset\">/ui/evangelion/typeset</a>.</li><li><strong>Overview</strong>: a single dashboard that puts many of the pieces on one screen.</li>"
+     },
+     {
+      "t": "p",
+      "html": "The prev and next arrows beside each title walk the sidebar in order."
+     }
+    ]
+   },
+   {
+    "title": "Principles",
+    "id": "principles",
+    "children": [
+     {
+      "t": "sub",
+      "title": "Accessible primitives",
+      "id": "principle-accessible",
+      "children": [
+       {
+        "t": "p",
+        "html": "Controls are built on <code class=\"eu-inline-code\">@ui-sdk/react</code>, so keyboard handling, roles and focus come from the primitive, not from the styling. Telemetry that changes on its own, such as a status plate, announces politely instead of interrupting."
+       }
+      ]
+     },
+     {
+      "t": "sub",
+      "title": "The same component in every theme",
+      "id": "principle-same-component",
+      "children": [
+       {
+        "t": "p",
+        "html": "Themes never fork a component. If a piece looks different in Modern, it is because a token or a rule in the themes stylesheet changed, and the two canvas pieces read a skin object instead. You can switch theme at runtime without remounting anything."
+       }
+      ]
+     },
+     {
+      "t": "sub",
+      "title": "Motion rules",
+      "id": "principle-motion",
+      "children": [
+       {
+        "t": "p",
+        "html": "Every blink runs on one 500 ms beat, nothing flashes more than three times a second, and every move uses one ease-out curve. Everything respects <code class=\"eu-inline-code\">prefers-reduced-motion</code>. The full set is on  <a href=\"{{BASE}}/docs/motion-and-sound\">Motion and Sound</a>."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "installation",
+  "title": "Installation",
+  "desc": "Add EVA-UI to a Next.js app with the shadcn CLI, or copy the source by hand.",
+  "sections": [
+   {
+    "title": "Quick start",
+    "id": "quick-start",
+    "children": [
+     {
+      "t": "p",
+      "html": "EVA-UI is distributed as a <a href=\"https://ui.shadcn.com/docs/registry\">shadcn registry</a>: the CLI copies the source directly into <code class=\"eu-inline-code\">components/evangelion</code> so you own every line. Styles are scoped to  <code class=\"eu-inline-code\">.eu-shell</code> and will not affect the rest of your app."
+     },
+     {
+      "t": "p",
+      "html": "Install any single component—it automatically pulls the EVA-UI base and only that component's CSS:"
+     },
+     {
+      "t": "pm",
+      "cmd": "shadcn@latest add {{REG}}/r/eva-progress.json"
+     },
+     {
+      "t": "p",
+      "html": "Or install every component and block at once:"
+     },
+     {
+      "t": "pm",
+      "cmd": "shadcn@latest add {{REG}}/r/eva-all.json"
+     },
+     {
+      "t": "sub",
+      "title": "Short alias (@eva)",
+      "id": "registry-alias",
+      "children": [
+       {
+        "t": "p",
+        "html": "Add the registry once to <code class=\"eu-inline-code\">components.json</code> to use short names like  <code class=\"eu-inline-code\">add @eva/hex-field</code> or <code class=\"eu-inline-code\">add @eva/sync-block</code>:"
+       },
+       {
+        "t": "term",
+        "file": "components.json",
+        "code": "{\n  \"registries\": {\n    \"@eva\": \"{{REG}}/r/eva-{name}.json\"\n  }\n}"
+       }
+      ]
+     },
+     {
+      "t": "sub",
+      "title": "Starting from scratch",
+      "id": "new-project",
+      "children": [
+       {
+        "t": "p",
+        "html": "Need a fresh Next.js + shadcn app first? Initialize one, then run either command above:"
+       },
+       {
+        "t": "term",
+        "file": "terminal",
+        "code": "npx create-next-app@latest my-app\ncd my-app\nnpx shadcn@latest init"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Wrap in EvaShell",
+    "id": "wrap-in-the-shell",
+    "children": [
+     {
+      "t": "p",
+      "html": "Wrap any page, layout or dashboard panel in <code class=\"eu-inline-code\">EvaShell</code> with <code class=\"eu-inline-code\">\"original\"</code>,  <code class=\"eu-inline-code\">\"modern\"</code> or <code class=\"eu-inline-code\">\"mono\"</code>. It loads the fonts, base styles and theme context. See  <a href=\"{{BASE}}/docs/theming\">Theming</a> for tokens and switching themes at runtime."
+     },
+     {
+      "t": "term",
+      "file": "app/page.tsx",
+      "code": "import { EvaShell } from \"@/components/evangelion/shell\";\nimport { EvaProgress } from \"@/components/evangelion/progress\";\n\nexport default function Page() {\n  return (\n    <EvaShell theme=\"original\">\n      {/* \"original\" | \"modern\" | \"mono\" */}\n      <EvaProgress label=\"UPLOAD KESTREL-04\" value={62} showValue tone=\"amber\" box />\n    </EvaShell>\n  );\n}"
+     }
+    ]
+   },
+   {
+    "title": "Vite & other React setups",
+    "id": "non-nextjs",
+    "children": [
+     {
+      "t": "p",
+      "html": "Every component is plain React 19 + standard CSS. The only Next.js-specific file is  <code class=\"eu-inline-code\">components/evangelion/fonts.ts</code>, which uses <code class=\"eu-inline-code\">next/font/google</code>. In Vite, Remix, Astro, Electron or any other React setup, load the fonts in HTML and point the CSS variables at them instead:"
+     },
+     {
+      "t": "term",
+      "file": "index.html",
+      "code": "<!-- index.html -->\n<link\n  rel=\"stylesheet\"\n  href=\"https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=Barlow+Condensed:wght@500;700&family=Courier+Prime:wght@400;700&family=Geist+Mono:wght@400..700&family=Geist:wght@400..700&family=League+Gothic&family=Newsreader:wght@600;700&family=Share+Tech+Mono&family=Shippori+Mincho+B1:wght@800&display=swap\"\n/>"
+     },
+     {
+      "t": "term",
+      "file": "fonts replacement",
+      "code": "/* src/index.css */\n:root {\n  --eva-mincho: \"Shippori Mincho B1\", serif;\n  --eva-telop: \"Barlow Condensed\", sans-serif;\n  --eva-display: \"League Gothic\", sans-serif;\n  --eva-serif: \"Newsreader\", Georgia, serif;\n  --eva-mono: \"Share Tech Mono\", monospace;\n  --eva-wide: \"Archivo\", sans-serif;\n  --eva-type: \"Courier Prime\", monospace;\n  --eva-geist: \"Geist\", ui-sans-serif, system-ui, sans-serif;\n  --eva-geist-mono: \"Geist Mono\", ui-monospace, monospace;\n}\n\n/* components/evangelion/fonts.ts */\nexport const evaFontVariables = \"\";"
+     }
+    ]
+   },
+   {
+    "title": "Post-processing (optional)",
+    "id": "post-processing",
+    "children": [
+     {
+      "t": "p",
+      "html": "Modern and Mono support an optional WebGPU bloom and film-grain layer. It is installed separately because it adds a WGSL shader loader to <code class=\"eu-inline-code\">next.config.ts</code>."
+     },
+     {
+      "t": "pm",
+      "cmd": "shadcn@latest add {{REG}}/r/eva-post.json"
+     },
+     {
+      "t": "term",
+      "file": "next.config.ts",
+      "code": "import type { NextConfig } from \"next\";\nimport { wgslTurbopackRule } from \"@vgpu/wgsl/next\";\n\nconst nextConfig: NextConfig = {\n  turbopack: {\n    rules: { \"*.wgsl\": wgslTurbopackRule({ minify: true }) },\n  },\n};\n\nexport default nextConfig;"
+     },
+     {
+      "t": "term",
+      "file": "tsx",
+      "code": "import { EvaPostLayer } from \"@/components/evangelion/post/post-layer\";\n\n<EvaShell theme=\"modern\">\n  <EvaPostLayer theme=\"modern\" />\n  {/* ... */}\n</EvaShell>"
+     }
+    ]
+   },
+   {
+    "title": "Manual installation",
+    "id": "manual",
+    "children": [
+     {
+      "t": "p",
+      "html": "Prefer not to use the shadcn CLI? Copy the  7  base files below into  <code class=\"eu-inline-code\">components/evangelion/</code>, then grab any individual component's source and dependencies from the  <strong>Manual</strong> tab on its docs page."
+     },
+     {
+      "t": "files",
+      "files": [
+       "shell.tsx",
+       "theme.tsx",
+       "fonts.ts",
+       "sfx.ts",
+       "styles/index.ts",
+       "styles/evangelion.css",
+       "styles/evangelion-themes.css"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "License",
+    "id": "license",
+    "children": [
+     {
+      "t": "p",
+      "html": "Evangelion UI is released under the <strong>MIT License</strong>. You can copy, modify, and use these components freely in personal, open-source, and commercial projects."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "theming",
+  "title": "Theming",
+  "desc": "Three themes, the tokens behind them, the post-processing pass, and how a theme is chosen.",
+  "sections": [
+   {
+    "title": "The three themes",
+    "id": "the-three-themes",
+    "children": [
+     {
+      "t": "p",
+      "html": "A theme is set on the shell as <code class=\"eu-inline-code\">data-theme=\"amber\"</code>, <code class=\"eu-inline-code\">\"modern\"</code> or <code class=\"eu-inline-code\">\"mono\"</code>. Modern and Mono also carry <code class=\"eu-inline-code\">data-fui</code>, which switches on the rules in <code class=\"eu-inline-code\">evangelion-themes.css</code>."
+     },
+     {
+      "t": "sub",
+      "title": "Original",
+      "id": "theme-original",
+      "children": [
+       {
+        "t": "p",
+        "html": "The 1995 broadcast look. Amber live values, vermilion alarms and cel-mint for nominal, on a near-black ground. Type is Barlow Condensed, with Shippori Mincho for kanji, Newsreader for serif italic, League Gothic for display and Share Tech Mono for readouts. Active parts carry a halation glow. In the code it is called <code class=\"eu-inline-code\">original</code>, and it is the default."
+       }
+      ]
+     },
+     {
+      "t": "sub",
+      "title": "Modern",
+      "id": "theme-modern",
+      "children": [
+       {
+        "t": "p",
+        "html": "Geist and Geist Mono on near-black zinc, with square solid cards and uppercase tracked labels. Data keeps its color: live values in yellow-gold, alarms in red, a muted blue for a second series."
+       }
+      ]
+     },
+     {
+      "t": "sub",
+      "title": "Mono",
+      "id": "theme-mono",
+      "children": [
+       {
+        "t": "p",
+        "html": "Modern with the chroma removed. Zero-hue greys, Geist, and no halation. Alarms read as white rather than red, so state must also be carried by shape and text."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Tokens",
+    "id": "tokens",
+    "children": [
+     {
+      "t": "p",
+      "html": "Every color a component draws comes from a custom property on <code class=\"eu-inline-code\">.eu-shell</code>. These are the Original values:"
+     },
+     {
+      "t": "term",
+      "file": "evangelion.css",
+      "code": ".eu-shell {\n  --eu-bg: #060405;\n  --eu-surface: #0b0607;\n  --eu-surface-2: #12090a;\n  --eu-accent: #f08724;                       /* amber */\n  --eu-accent-ink: #060405;                   /* text on an accent fill */\n  --eu-border: rgba(240, 135, 36, 0.5);\n  --eu-border-soft: rgba(240, 135, 36, 0.24);\n  --eu-ink: #f4e8dc;\n  --eu-muted: rgba(244, 232, 220, 0.62);\n  --eu-mint: #5ee39b;                         /* nominal */\n  --eu-alert: #e31c18;                        /* vermilion */\n  --eu-alert-lift: #4a0700;\n  --eu-blue: #4c96ff;\n  --eu-glow: 0 0 12px rgba(240, 135, 36, 0.42);\n  --eu-alert-glow: 0 0 14px rgba(227, 28, 24, 0.55);\n  --eu-ease-out: cubic-bezier(0.23, 1, 0.32, 1);\n  --eu-beat: 500ms;\n}"
+     },
+     {
+      "t": "p",
+      "html": "Modern and Mono redefine the same <code class=\"eu-inline-code\">--eu-*</code> names, computed from a smaller <code class=\"eu-inline-code\">--fx-*</code> set. Mono overrides the <code class=\"eu-inline-code\">--fx-*</code> values with greys. The main Modern tokens:"
+     },
+     {
+      "t": "term",
+      "file": "evangelion-themes.css",
+      "code": ".eu-shell[data-fui] {\n  --fx-ink: #09090b;          /* page */\n  --fx-white: #fafafa;        /* foreground */\n  --fx-grey: #9f9fa9;         /* muted text */\n  --fx-yellow: #d5b465;       /* live data */\n  --fx-red: #e0361c;          /* alarm */\n  --fx-blue: #5a69c4;         /* second series */\n  --fx-card: #18181b;\n  --fx-line: rgba(255, 255, 255, 0.1);\n  --fx-line-2: rgba(255, 255, 255, 0.15);\n  --fx-radius: 0px;\n}"
+     },
+     {
+      "t": "p",
+      "html": "The Hex Field and harmonics canvases cannot read CSS, so they take their colors and stroke weights from  <code class=\"eu-inline-code\">FIELD_SKIN</code> and <code class=\"eu-inline-code\">HARMONICS_SKIN</code> in <code class=\"eu-inline-code\">theme.tsx</code>, keyed by theme. Type is also a token: the font variables (<code class=\"eu-inline-code\">--eva-telop</code>, <code class=\"eu-inline-code\">--eva-mono</code>, <code class=\"eu-inline-code\">--eva-display</code> and so on) are remapped to Geist in Modern and Mono."
+     }
+    ]
+   },
+   {
+    "title": "Choosing a theme",
+    "id": "choosing-a-theme",
+    "children": [
+     {
+      "t": "p",
+      "html": "The docs apply the saved theme before first paint from a cookie named <code class=\"eu-inline-code\">eva-theme</code>, so every route stays static without flashing. Adding <code class=\"eu-inline-code\">?theme=modern</code>, <code class=\"eu-inline-code\">?theme=mono</code> or <code class=\"eu-inline-code\">?theme=original</code> to any  <code class=\"eu-inline-code\">/ui/evangelion</code> URL updates the cookie. The old name <code class=\"eu-inline-code\">fleming</code> still maps to Modern."
+     },
+     {
+      "t": "p",
+      "html": "Inside a component, read the active theme with <code class=\"eu-inline-code\">useEvaTheme()</code>. It returns <code class=\"eu-inline-code\">\"original\"</code>,  <code class=\"eu-inline-code\">\"modern\"</code> or <code class=\"eu-inline-code\">\"mono\"</code>, and falls back to <code class=\"eu-inline-code\">\"original\"</code> outside a provider."
+     },
+     {
+      "t": "term",
+      "file": "tsx",
+      "code": "\"use client\";\nimport { useEvaTheme } from \"@/components/evangelion/theme\";\n\nexport function ThemeName() {\n  const theme = useEvaTheme(); // \"original\" | \"modern\" | \"mono\"\n  return <C>{theme}</C>;\n}"
+     },
+     {
+      "t": "p",
+      "html": "Prefer CSS over the hook where you can. Use the hook only for things CSS cannot reach, such as canvas drawing."
+     }
+    ]
+   },
+   {
+    "title": "Post-processing",
+    "id": "post-processing",
+    "children": [
+     {
+      "t": "p",
+      "html": "Modern and Mono add a WebGPU layer over the page: film grain, a light vignette and bloom from marked instruments, so the page reads as a photograph of a screen. It is never drawn in Original, which uses CSS halation instead. Without WebGPU, or if the GPU device is lost, the layer is skipped and the page is unchanged. Press <code class=\"eu-inline-code\">P</code> to toggle it, or load with <code class=\"eu-inline-code\">?post=0</code> to start with it off."
+     },
+     {
+      "t": "p",
+      "html": "Pieces opt in with data attributes:"
+     },
+     {
+      "t": "ul",
+      "html": "<li><code class=\"eu-inline-code\">data-bloom</code>: this element glows. A canvas is copied as drawn, an SVG has its shapes redrawn, and any other element contributes its background and border box. <code class=\"eu-inline-code\">data-bloom=\"text\"</code> adds its text, and <code class=\"eu-inline-code\">\"box text\"</code> adds both.</li><li><code class=\"eu-inline-code\">data-bloom-skip</code>: keep a part of a marked SVG out, such as a light plate whose dark text a glow would wash out.</li><li><code class=\"eu-inline-code\">data-bloom-occlude</code>: an opaque bar that hides glow behind it, like the sticky top bar.</li><li><code class=\"eu-inline-code\">data-bloom-cover</code>: a full-viewport overlay such as the Emergency wall. While one is open, only what is inside it glows.</li>"
+     },
+     {
+      "t": "p",
+      "html": "Halation is the CSS glow, <code class=\"eu-inline-code\">--eu-glow</code> and <code class=\"eu-inline-code\">--eu-alert-glow</code>. Mono sets  <code class=\"eu-inline-code\">data-halation=\"off\"</code>, which turns both to <code class=\"eu-inline-code\">none</code>."
+     }
+    ]
+   },
+   {
+    "title": "Adding a theme",
+    "id": "adding-a-theme",
+    "children": [
+     {
+      "t": "p",
+      "html": "A theme only restyles, so a new one is a block of tokens. Scope it to a new <code class=\"eu-inline-code\">data-theme</code> value and override the <code class=\"eu-inline-code\">--eu-*</code> names:"
+     },
+     {
+      "t": "term",
+      "file": "night.css",
+      "code": ".eu-shell[data-theme=\"night\"] {\n  --eu-bg: #05070a;\n  --eu-surface: #0a0e14;\n  --eu-surface-2: #10161f;\n  --eu-accent: #7fd1ff;\n  --eu-accent-ink: #05070a;\n  --eu-border: rgba(127, 209, 255, 0.5);\n  --eu-border-soft: rgba(127, 209, 255, 0.24);\n  --eu-ink: #e6eef5;\n  --eu-muted: rgba(230, 238, 245, 0.62);\n  --eu-glow: 0 0 12px rgba(127, 209, 255, 0.4);\n}"
+     },
+     {
+      "t": "p",
+      "html": "Then widen the <code class=\"eu-inline-code\">EvaTheme</code> type and <code class=\"eu-inline-code\">EVA_THEMES</code> list in <code class=\"eu-inline-code\">theme.tsx</code>, and add an entry to  <code class=\"eu-inline-code\">FIELD_SKIN</code> and <code class=\"eu-inline-code\">HARMONICS_SKIN</code> for the two canvases. Check the alarm color on every piece that uses <code class=\"eu-inline-code\">--eu-alert</code>, and set the glow tokens to <code class=\"eu-inline-code\">none</code> if the theme should be flat."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "motion-and-sound",
+  "title": "Motion and Sound",
+  "desc": "One beat for every blink, ease-out for every move, and short cues that stay out of the way.",
+  "sections": [
+   {
+    "title": "The beat",
+    "id": "the-beat",
+    "children": [
+     {
+      "t": "p",
+      "html": "Every blink, strobe and flash runs on <code class=\"eu-inline-code\">--eu-beat</code>, 500 ms, or on two beats. Alarms shown together stay in step because they share the clock, and they never add up past three flashes a second."
+     },
+     {
+      "t": "p",
+      "html": "The limit is enforced in code as well as convention: Alert Flash clamps its rate to  <code class=\"eu-inline-code\">ALERT_FLASH_MAX_RATE</code>, which is 3 Hz."
+     },
+     {
+      "t": "term",
+      "file": "css",
+      "code": ".my-alarm {\n  animation: my-blink calc(var(--eu-beat) * 2) steps(1, end) infinite;\n}\n@media (prefers-reduced-motion: reduce) {\n  .my-alarm { animation: none; }\n}"
+     }
+    ]
+   },
+   {
+    "title": "Easing and duration",
+    "id": "easing-and-duration",
+    "children": [
+     {
+      "t": "p",
+      "html": "Anything entering or responding to input uses <code class=\"eu-inline-code\">--eu-ease-out</code>, <code class=\"eu-inline-code\">cubic-bezier(0.23, 1, 0.32, 1)</code>: fast at the start, settling gently. Interface transitions are short, about 100 to 200 ms. Larger sequences, such as the Connectors sweep or the Logic Flow intrusion, are stepped on the beat rather than eased."
+     }
+    ]
+   },
+   {
+    "title": "Press and hover",
+    "id": "press-and-hover",
+    "children": [
+     {
+      "t": "p",
+      "html": "Controls scale to 0.97 while pressed, with the transition on the same ease-out, so a press feels acknowledged. Rows and wide triggers scale to 0.99."
+     },
+     {
+      "t": "p",
+      "html": "Hover styles sit behind <code class=\"eu-inline-code\">(hover: hover) and (pointer: fine)</code>, so touch devices never get a stuck hover state."
+     },
+     {
+      "t": "term",
+      "file": "css",
+      "code": ".my-control {\n  transition: scale 120ms var(--eu-ease-out);\n}\n.my-control:not(:disabled):active {\n  scale: 0.97;\n}\n@media (hover: hover) and (pointer: fine) {\n  .my-control:hover { color: var(--eu-accent); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .my-control:active { scale: none; }\n}"
+     }
+    ]
+   },
+   {
+    "title": "Reduced motion",
+    "id": "reduced-motion",
+    "children": [
+     {
+      "t": "p",
+      "html": "Every animation has a <code class=\"eu-inline-code\">prefers-reduced-motion: reduce</code> branch. Press movement is dropped, entry transforms are removed, and color fades are kept so state changes are still visible. Blink loops are turned off where the stylesheet defines a reduced branch."
+     }
+    ]
+   },
+   {
+    "title": "Sound",
+    "id": "sound",
+    "children": [
+     {
+      "t": "p",
+      "html": "Sound is synthesized with the Web Audio API, so there are no audio files. It is off by default. Call  <code class=\"eu-inline-code\">setSfxEnabled(true)</code> to turn it on. A browser may also hold the audio context until the first user gesture. Every cue is under 200 ms and quiet."
+     },
+     {
+      "t": "term",
+      "file": "tsx",
+      "code": "import { playSfx, setSfxEnabled } from \"@/components/evangelion/sfx\";\n\nsetSfxEnabled(true); // sound is off until you call this\nplaySfx(\"confirm\");"
+     },
+     {
+      "t": "ul",
+      "html": "<li><code class=\"eu-inline-code\">click</code>: a 40 ms downward chirp on a press.</li><li><code class=\"eu-inline-code\">select</code>: two quick rising tones when a choice changes.</li><li><code class=\"eu-inline-code\">confirm</code>: a rising two-step tone when an action completes. Copy buttons in these docs use it.</li><li><code class=\"eu-inline-code\">alert</code>: a falling buzz when an alarm raises, for example when Emergency opens with its <code class=\"eu-inline-code\">sound</code> prop.</li><li><code class=\"eu-inline-code\">cut</code>: a 30 ms tick for a hard state change, such as a toggle.</li>"
+     }
+    ]
+   }
+  ]
+ }
+]

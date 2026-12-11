@@ -1,0 +1,3268 @@
+[
+ {
+  "kind": "components",
+  "slug": "accordion",
+  "num": "01",
+  "title": "Accordion",
+  "jp": "折畳隔壁",
+  "description": "Expandable stacked sections.",
+  "usage": "import {\n  Accordion,\n  AccordionItem,\n  AccordionHeader,\n  AccordionTrigger,\n  AccordionPanel,\n} from \"@ui-sdk/react/accordion\"\n\n<Accordion defaultValue={[\"item-1\"]} className=\"eu-accordion\">\n  <AccordionItem value=\"item-1\" className=\"eu-acc-item\">\n    <AccordionHeader className=\"eu-acc-header\">\n      <AccordionTrigger className=\"eu-acc-trigger\">Title</AccordionTrigger>\n    </AccordionHeader>\n    <AccordionPanel className=\"eu-acc-panel\">Content</AccordionPanel>\n  </AccordionItem>\n</Accordion>",
+  "examples": [],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "value",
+      "string[]",
+      "—",
+      "Controlled open item values."
+     ],
+     [
+      "defaultValue",
+      "string[]",
+      "[]",
+      "Initial open item values."
+     ],
+     [
+      "multiple",
+      "boolean",
+      "false",
+      "Allow multiple panels open at once."
+     ],
+     [
+      "onValueChange",
+      "(value: string[]) => void",
+      "—",
+      "Called when open items change."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-accordion"
+ },
+ {
+  "kind": "components",
+  "slug": "alert",
+  "num": "02",
+  "title": "Alert",
+  "jp": "警戒通達",
+  "description": "Status and emergency banners.",
+  "usage": "<div className=\"eu-alert\" data-variant=\"warning\" role=\"alert\">\n  <div className=\"eu-alert-rail\" aria-hidden />\n  <div className=\"eu-alert-body\">\n    <div className=\"eu-alert-head\">\n      <span className=\"eu-alert-jp\">警戒態勢</span>\n      <span className=\"eu-alert-title\">PATTERN BLUE DETECTED</span>\n    </div>\n    <p className=\"eu-alert-desc\">Airborne target approaching Sector 07.</p>\n  </div>\n</div>",
+  "examples": [
+   {
+    "id": "nominal",
+    "title": "Nominal",
+    "desc": "The nominal variant with role=\"status\" reports a healthy condition without interrupting."
+   },
+   {
+    "id": "emergency",
+    "title": "Emergency",
+    "desc": "The emergency variant swaps the rail for a hazard stripe and announces itself as an alert."
+   }
+  ],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "data-variant",
+      "\"nominal\" | \"warning\" | \"emergency\"",
+      "\"warning\"",
+      "Color and hazard rail treatment."
+     ],
+     [
+      "role",
+      "\"status\" | \"alert\"",
+      "\"alert\"",
+      "ARIA live region role."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-alert"
+ },
+ {
+  "kind": "components",
+  "slug": "alert-dialog",
+  "num": "03",
+  "title": "Alert Dialog",
+  "jp": "緊急確認",
+  "description": "Confirmation modal for destructive actions.",
+  "usage": "import {\n  AlertDialog,\n  AlertDialogTrigger,\n  AlertDialogBackdrop,\n  AlertDialogContent,\n  AlertDialogTitle,\n  AlertDialogDescription,\n  AlertDialogClose,\n} from \"@ui-sdk/react/alert-dialog\"\n\n<AlertDialog>\n  <AlertDialogTrigger className=\"eu-btn\" data-variant=\"emergency\">\n    SEVER CABLE\n  </AlertDialogTrigger>\n  <AlertDialogBackdrop className=\"eu-dialog-backdrop\" />\n  <AlertDialogContent className=\"eu-dialog\" data-variant=\"emergency\">\n    <AlertDialogTitle>Confirm action?</AlertDialogTitle>\n    <AlertDialogDescription>Drops unit to 05:00 reserve.</AlertDialogDescription>\n    <AlertDialogClose className=\"eu-btn\">ABORT</AlertDialogClose>\n  </AlertDialogContent>\n</AlertDialog>",
+  "examples": [],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "open",
+      "boolean",
+      "—",
+      "Controlled open state."
+     ],
+     [
+      "defaultOpen",
+      "boolean",
+      "false",
+      "Initial open state."
+     ],
+     [
+      "onOpenChange",
+      "(open: boolean) => void",
+      "—",
+      "Called when open state changes."
+     ],
+     [
+      "data-variant",
+      "\"default\" | \"emergency\"",
+      "\"default\"",
+      "Border and hazard stripe styling."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-alert-dialog"
+ },
+ {
+  "kind": "components",
+  "slug": "alert-flash",
+  "num": "04",
+  "title": "Alert Flash",
+  "jp": "警報閃光",
+  "description": "A full-screen alarm card: a huge word scrolls through a band while chevron tapes, kanji plates and tags blink. Three looks: emergency, danger and alert.",
+  "usage": "import { EvaAlertFlash } from \"@/components/evangelion/alert-flash\"\n\n// full screen, closes itself; a change of open to true restarts it\n<EvaAlertFlash variant=\"emergency\" open={tripped} duration={2400} onDone={() => setTripped(false)} />\n\n// your own words; danger corners and the alert caution bar use tag\n<EvaAlertFlash variant=\"danger\" word=\"OVERHEAT\" jp=\"過熱\" tag=\"CORE\" />\n\n// one centred word instead of the marquee\n<EvaAlertFlash variant=\"danger\" align=\"center\" />\n<EvaAlertFlash variant=\"alert\" word=\"LOCKDOWN\" tag=\"SECTOR 7\" speed={0.2} rate={1} />",
+  "examples": [
+   {
+    "id": "danger-with-a-tag",
+    "title": "Danger with a tag",
+    "desc": "The danger variant takes a custom word, kanji and corner tag, drawn inside its parent."
+   },
+   {
+    "id": "alert-slow-and-centred",
+    "title": "Alert, slow and centred",
+    "desc": "The alert variant with align=\"center\" sets the word once, with a slow blink rate."
+   },
+   {
+    "id": "emergency-marquee",
+    "title": "Emergency marquee",
+    "desc": "The default emergency variant scrolls its word across the band, here at a slower speed."
+   }
+  ],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "variant",
+      "\"emergency\" | \"danger\" | \"alert\"",
+      "\"emergency\"",
+      "emergency: black field, red chevron tapes that blink, kanji plates, an orange word band scrolling left. danger: flat red field, a black band with the word in red, kanji plates above and below, outlined corner tags that blink with the word. alert: orange-red field, black arrow tapes running inward, a black word that fades out while a caution bar takes its place."
+     ],
+     [
+      "open",
+      "boolean",
+      "true",
+      "Shown or not."
+     ],
+     [
+      "word",
+      "string",
+      "—",
+      "The big word. Defaults to the variant name in capitals."
+     ],
+     [
+      "jp",
+      "string",
+      "—",
+      "Kanji on the plates. Defaults: 非常事態, 危険, 警報."
+     ],
+     [
+      "tag",
+      "string",
+      "—",
+      "Small label: the danger corner tags and the alert caution bar."
+     ],
+     [
+      "speed",
+      "number",
+      "—",
+      "Word band scroll speed in word lengths per second; 0 holds it still. Defaults 0.55, 0.18, 0.3."
+     ],
+     [
+      "align",
+      "\"marquee\" | \"center\"",
+      "\"marquee\"",
+      "marquee repeats the word across the band; center sets it once, centred and still, between the kanji plates. It still blinks at rate."
+     ],
+     [
+      "rate",
+      "number",
+      "—",
+      "Blinks per second, clamped to 3 (photosensitivity guidance). Defaults 2, 2 and 1: the site's alarm beat (two per second) or every other beat."
+     ],
+     [
+      "duration",
+      "number",
+      "—",
+      "Milliseconds before onDone fires. Omit to stay up until open is false."
+     ],
+     [
+      "onDone",
+      "() => void",
+      "—",
+      "Called after duration, or when Escape dismisses a full-screen flash early."
+     ],
+     [
+      "contained",
+      "boolean",
+      "false",
+      "Draw inside the nearest positioned parent instead of over the whole screen."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-alert-flash"
+ },
+ {
+  "kind": "components",
+  "slug": "area-chart",
+  "num": "05",
+  "title": "Area Chart",
+  "jp": "面積図",
+  "description": "Area charts in the manner of shadcn/ui's: curves, stacking, axes, legend, tooltip and a range toggle, recoloured by theme.",
+  "usage": "import { EvaAreaChart, type AreaSeries } from \"@/components/evangelion/area-chart\"\n\nconst series: AreaSeries[] = [\n  { key: \"external\", label: \"EXTERNAL\", tone: \"blue\" },\n  { key: \"internal\", label: \"INTERNAL\", tone: \"amber\" },\n]\n\n<EvaAreaChart data={rows} xKey=\"day\" series={series} stacked axes legend\n  ranges={[{ label: \"90 D\", points: 90 }, { label: \"7 D\", points: 7 }]} />",
+  "examples": [
+   {
+    "id": "stacked",
+    "title": "Stacked",
+    "desc": "stacked piles the series on top of each other, with axes and a legend."
+   },
+   {
+    "id": "expanded",
+    "title": "Expanded",
+    "desc": "expanded scales every x to 100%, so the chart shows each series' share of the total."
+   },
+   {
+    "id": "single-series-step-curve",
+    "title": "Single series, step curve",
+    "desc": "One series with curve=\"step\" draws hard steps between samples instead of a smooth line."
+   }
+  ],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "data",
+      "Record<string, number | string>[]",
+      "—",
+      "One row per x, left to right."
+     ],
+     [
+      "xKey",
+      "string",
+      "—",
+      "The field holding the x label."
+     ],
+     [
+      "series",
+      "AreaSeries[]",
+      "—",
+      "{ key, label, tone? }. Tones: amber, red, blue, mint, grey; each theme maps them to its own palette."
+     ],
+     [
+      "curve",
+      "\"natural\" | \"linear\" | \"step\"",
+      "\"natural\"",
+      "natural is a monotone curve that never overshoots the data."
+     ],
+     [
+      "stacked",
+      "boolean",
+      "false",
+      "Areas sit on top of each other."
+     ],
+     [
+      "expanded",
+      "boolean",
+      "false",
+      "Stacked and scaled to 100% at every x."
+     ],
+     [
+      "axes",
+      "boolean",
+      "false",
+      "Y axis ticks; x labels always show."
+     ],
+     [
+      "legend",
+      "boolean",
+      "false",
+      "Series swatches under the plot."
+     ],
+     [
+      "ranges",
+      "{ label, points }[]",
+      "—",
+      "A range toggle in the header; each keeps the last points rows."
+     ],
+     [
+      "title / titleJp / description / footer / footerNote",
+      "string | ReactNode",
+      "—",
+      "Card header and footer text."
+     ],
+     [
+      "formatX / formatY",
+      "(v) => string",
+      "—",
+      "Tick and tooltip formatting."
+     ],
+     [
+      "height",
+      "number",
+      "220",
+      "Plot height in px."
+     ],
+     [
+      "className",
+      "string",
+      "—",
+      "Added to the card."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-area-chart"
+ },
+ {
+  "kind": "components",
+  "slug": "bar-chart",
+  "num": "06",
+  "title": "Bar Chart",
+  "jp": "棒図",
+  "description": "Original: a leaning green energy plate with amber capsule columns and tick rulers. Modern and Mono: a shadcn bar chart card.",
+  "usage": "import { EvaBarChart } from \"@/components/evangelion/bar-chart\"\n\n<EvaBarChart data={rows} xKey=\"hour\"\n  series={[{ key: \"core\", label: \"CORE\", tone: \"mint\" }]}\n  highlight={[3, 10]}\n  status={[{ label: \"RADIATION\", value: \"NEGATIVE\" }]} />",
+  "examples": [
+   {
+    "id": "highlighted-columns",
+    "title": "Highlighted columns",
+    "desc": "highlight takes column indices to draw in amber, here with a status line in the header."
+   },
+   {
+    "id": "warn-and-alert-thresholds",
+    "title": "Warn and alert thresholds",
+    "desc": "Columns at or past warn turn amber and past alert turn red, shown with axes and a legend."
+   },
+   {
+    "id": "range-toggle-and-tags",
+    "title": "Range toggle and tags",
+    "desc": "ranges adds a header toggle that keeps the last N columns, and tags prints labels under the plot."
+   }
+  ],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "data",
+      "Record<string, number | string>[]",
+      "—",
+      "One row per column, left to right."
+     ],
+     [
+      "xKey",
+      "string",
+      "—",
+      "The field holding the column label."
+     ],
+     [
+      "series",
+      "AreaSeries[]",
+      "—",
+      "{ key, label, tone? }, stacked bottom to top. Tones map to each theme's palette; in Original mint is the lime-to-teal plate."
+     ],
+     [
+      "highlight",
+      "number[]",
+      "—",
+      "Column indices drawn as amber capsule stacks (Original) or amber bars (Modern, Mono)."
+     ],
+     [
+      "warn / alert",
+      "number",
+      "—",
+      "Column totals at or past warn turn amber, at or past alert red (Mono: brighter greys, white at alert)."
+     ],
+     [
+      "spike",
+      "boolean",
+      "—",
+      "true slams the columns up left to right in about 300 ms, each rising in a straight line to 94% to 106% of the plot (past the ceiling is clipped) with a white strike where it hits; the readouts count up with them; then the columns jitter a few percent every 2 to 3 frames like live data while the alert columns flash twice a second. Pass false before the spike so the scale already has room for it. Reduced motion jumps to the landed state."
+     ],
+     [
+      "spikeScale",
+      "number",
+      "2.8",
+      "Headroom for the spike: the tallest resting column sits at 1/spikeScale of the plot."
+     ],
+     [
+      "status",
+      "{ label, value, tone? }[]",
+      "—",
+      "Status lines in the header: outlined boxes that come up one by one (Original), badges (Modern, Mono). Tones: amber, red, mint."
+     ],
+     [
+      "tags",
+      "string[]",
+      "—",
+      "Outlined tags under the plot."
+     ],
+     [
+      "axes / legend",
+      "boolean",
+      "false",
+      "Y ticks and series swatches."
+     ],
+     [
+      "ranges",
+      "{ label, points }[]",
+      "—",
+      "A range toggle in the header; each keeps the last points rows."
+     ],
+     [
+      "height",
+      "number",
+      "240",
+      "Plot height in px."
+     ],
+     [
+      "title / titleJp / description / footer / footerNote",
+      "string | ReactNode",
+      "—",
+      "Card header and footer text."
+     ],
+     [
+      "formatX / formatY",
+      "(v) => string",
+      "—",
+      "Tick and tooltip formatting."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-bar-chart"
+ },
+ {
+  "kind": "components",
+  "slug": "line-chart",
+  "num": "07",
+  "title": "Line Chart",
+  "jp": "線図",
+  "description": "Original: a monitor trace on a signed amber ruler and mint rules, with red alarm boxes at the limit. Modern and Mono: a shadcn line chart card.",
+  "usage": "import { EvaLineChart } from \"@/components/evangelion/line-chart\"\n\n<EvaLineChart data={rows} xKey=\"t\"\n  series={[{ key: \"link\", label: \"LINK A\", tone: \"amber\" }]}\n  curve=\"linear\" max={12} ticks={12} limit={10.5}\n  alarm={[\"NEAR LIMIT\", \"DANGER\"]} />",
+  "examples": [
+   {
+    "id": "limit-and-alarm",
+    "title": "Limit and alarm",
+    "desc": "limit draws a dashed line, and the alarm boxes show while any value reaches it."
+   },
+   {
+    "id": "two-series-with-dots",
+    "title": "Two series with dots",
+    "desc": "Two series share one plot, with dots on every point and a legend under it."
+   },
+   {
+    "id": "step-curve-with-status",
+    "title": "Step curve with status",
+    "desc": "curve=\"step\" holds each value until the next sample, and status adds a line to the header."
+   }
+  ],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "data",
+      "Record<string, number | string>[]",
+      "—",
+      "One row per x, left to right."
+     ],
+     [
+      "xKey",
+      "string",
+      "—",
+      "The field holding the x label."
+     ],
+     [
+      "series",
+      "AreaSeries[]",
+      "—",
+      "{ key, label, tone? }. Each line draws itself in on mount."
+     ],
+     [
+      "curve",
+      "\"natural\" | \"linear\" | \"step\"",
+      "\"natural\"",
+      "natural is a monotone curve that never overshoots."
+     ],
+     [
+      "limit",
+      "number",
+      "—",
+      "A dashed value line. While any value reaches it the alarm boxes show (announced politely to screen readers)."
+     ],
+     [
+      "alarm",
+      "string[]",
+      "[\"NEAR LIMIT\", \"DANGER\"]",
+      "Alarm box words. Original blinks them once a second."
+     ],
+     [
+      "status",
+      "{ label, value, tone? }[]",
+      "—",
+      "Status lines in the header."
+     ],
+     [
+      "ticks",
+      "number",
+      "6",
+      "Labelled y marks; Original adds four minor ruler ticks between each."
+     ],
+     [
+      "max",
+      "number",
+      "—",
+      "Fixed y maximum; otherwise a round number over the data."
+     ],
+     [
+      "dots / legend",
+      "boolean",
+      "false",
+      "Point markers and series swatches."
+     ],
+     [
+      "height",
+      "number",
+      "260",
+      "Plot height in px."
+     ],
+     [
+      "formatX / formatY",
+      "(v) => string",
+      "—",
+      "Tick and tooltip formatting."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-line-chart"
+ },
+ {
+  "kind": "components",
+  "slug": "hex-field",
+  "num": "08",
+  "title": "Hex Field",
+  "jp": "六角場",
+  "description": "A live hexagonal field for anything that holds, breaks or spreads: a shield or quota holding, a zone breached, an incident spreading across a fleet. Every piece of chrome is optional.",
+  "usage": "import { EvaHexField } from \"@/components/evangelion/hex-field\"\n\n<EvaHexField mode=\"operation\" intensity={74} title=\"SHIELD HOLDING\" />",
+  "examples": [
+   {
+    "id": "bare",
+    "title": "Bare",
+    "desc": "Turn off the label, bands, frame and pointer to get only the hex pattern."
+   },
+   {
+    "id": "title-only-plain-bands",
+    "title": "Title only, plain bands",
+    "desc": "A title and an intensity give a labelled field between the default caution bands."
+   },
+   {
+    "id": "breach-fully-labelled",
+    "title": "Breach, fully labelled",
+    "desc": "Breach mode at high intensity, with an eyebrow, title, subtitle and nameplate."
+   },
+   {
+    "id": "spread-exponential",
+    "title": "Spread, exponential",
+    "desc": "The front starts slowly from the seed and runs away across the field over 6 seconds, then starts again. No plate, a tag and an alarm."
+   },
+   {
+    "id": "spread-from-real-progress",
+    "title": "Spread from real progress",
+    "desc": "Pass spreadProgress to tie the front to your own data, such as the share of hosts affected. Here it is fixed at 40%."
+   }
+  ],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "mode",
+      "\"operation\" | \"breach\" | \"spread\"",
+      "\"operation\"",
+      "A calm cluster, a fixed breached body, or a front that grows from a seed until it covers a dense mesh."
+     ],
+     [
+      "intensity",
+      "number",
+      "74",
+      "Field strength, 0 to 100, in operation and breach. Also read out in the default aria label."
+     ],
+     [
+      "label",
+      "boolean",
+      "true",
+      "Show the labels in any mode: the plate, tags and alarm. false removes all of them."
+     ],
+     [
+      "eyebrow",
+      "ReactNode",
+      "—",
+      "Small line above the title. Omit to drop it."
+     ],
+     [
+      "title",
+      "ReactNode",
+      "\"FIELD ACTIVE\"",
+      "The plate's main line. Pass null to drop it."
+     ],
+     [
+      "subtitle",
+      "ReactNode",
+      "—",
+      "Line under the rule. The rule only shows when there is a title and a subtitle."
+     ],
+     [
+      "nameplate",
+      "ReactNode",
+      "—",
+      "Plate in the middle of the top band. Omit for a plain band."
+     ],
+     [
+      "bands",
+      "boolean | \"top\" | \"bottom\"",
+      "true",
+      "Caution bands above and below the field."
+     ],
+     [
+      "frame",
+      "boolean",
+      "true",
+      "The outer frame line."
+     ],
+     [
+      "tags",
+      "{ code: string; label: string }[]",
+      "[]",
+      "Callout tags at the top left, in any mode."
+     ],
+     [
+      "alarm",
+      "{ line?: ReactNode; word: ReactNode } | null",
+      "null",
+      "Alarm plate at the top right, in any mode."
+     ],
+     [
+      "spreadDuration",
+      "number",
+      "8",
+      "Spread mode: seconds for the front to cover the whole field. Changing it mid-run keeps the front where it is."
+     ],
+     [
+      "spreadCurve",
+      "\"linear\" | \"exponential\" | \"logistic\" | \"ease-out\" | (t: number) => number",
+      "\"linear\"",
+      "Spread mode: how the front advances. A function maps time (0 to 1) to reach (0 to 1)."
+     ],
+     [
+      "spreadLoop",
+      "boolean",
+      "false",
+      "Spread mode: once covered, hold briefly and start again from the seed. Off, the field stays covered."
+     ],
+     [
+      "spreadProgress",
+      "number",
+      "—",
+      "Spread mode: drive the front yourself, 0 (seed) to 1 (covered), for example from a real incident count. Overrides the clock."
+     ],
+     [
+      "interactive",
+      "boolean",
+      "true",
+      "Pointer glow and click ripples."
+     ],
+     [
+      "ariaLabel",
+      "string",
+      "\"Hex field, {mode}, {intensity}%\"",
+      "Accessible name of the canvas."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-hex-field"
+ },
+ {
+  "kind": "components",
+  "slug": "badge",
+  "num": "09",
+  "title": "Badge",
+  "jp": "識別標章",
+  "description": "Status labels.",
+  "usage": "<span className=\"eu-badge\" data-variant=\"blue\">PATTERN: BLUE</span>",
+  "examples": [
+   {
+    "id": "status-variants",
+    "title": "Status variants",
+    "desc": "Five data-variant values cover priority, pattern, nominal, critical and refused states."
+   }
+  ],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "data-variant",
+      "\"amber\" | \"blue\" | \"mint\" | \"emergency\" | \"red-plate\" | \"monolith\"",
+      "\"amber\"",
+      "Visual status variant."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-badge"
+ },
+ {
+  "kind": "components",
+  "slug": "button",
+  "num": "10",
+  "title": "Button",
+  "jp": "操作釦",
+  "description": "Action buttons.",
+  "usage": "import { Button } from \"@ui-sdk/react/button\"\n\n<Button className=\"eu-btn\" data-variant=\"primary\">\n  EXECUTE DIRECTIVE\n</Button>",
+  "examples": [
+   {
+    "id": "button-variants",
+    "title": "Button variants",
+    "desc": "Set data-variant to pick one of five treatments, from primary to monolith."
+   }
+  ],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "data-variant",
+      "\"primary\" | \"secondary\" | \"nominal\" | \"emergency\" | \"monolith\"",
+      "\"secondary\"",
+      "Button visual treatment."
+     ],
+     [
+      "disabled",
+      "boolean",
+      "false",
+      "Disable interaction."
+     ],
+     [
+      "onClick",
+      "MouseEventHandler",
+      "—",
+      "Click handler."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-button"
+ },
+ {
+  "kind": "components",
+  "slug": "card",
+  "num": "11",
+  "title": "Card",
+  "jp": "表示盤",
+  "description": "Episode title, monolith, and vote cards.",
+  "usage": "<article className=\"eu-monolith-card\">\n  <div className=\"eu-mono-top\">COUNCIL // 01</div>\n  <div className=\"eu-mono-num\">01</div>\n  <div className=\"eu-mono-label\">SOUND ONLY</div>\n</article>",
+  "examples": [],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "className",
+      "\"eu-episode-card\" | \"eu-monolith-card\" | \"eu-chamber-card\"",
+      "—",
+      "Card archetype layout."
+     ],
+     [
+      "data-vote",
+      "\"approved\" | \"rejected\" | \"deliberating\"",
+      "\"approved\"",
+      "Chamber fill state on eu-chamber-card."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-card"
+ },
+ {
+  "kind": "components",
+  "slug": "checkbox",
+  "num": "12",
+  "title": "Checkbox",
+  "jp": "検査項目",
+  "description": "Multi-select checklist switches.",
+  "usage": "import { Checkbox, CheckboxGroup, CheckboxIndicator } from \"@ui-sdk/react/checkbox\"\n\n<CheckboxGroup value={checked} onValueChange={setChecked} className=\"eu-check-group\">\n  <label className=\"eu-check-row\">\n    <Checkbox value=\"lcl\" className=\"eu-check-box\">\n      <CheckboxIndicator className=\"eu-check-ind\">■</CheckboxIndicator>\n    </Checkbox>\n    <span className=\"eu-check-label\">LCL Pressurized</span>\n  </label>\n</CheckboxGroup>",
+  "examples": [],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "value",
+      "string[]",
+      "—",
+      "Controlled checked values on CheckboxGroup."
+     ],
+     [
+      "defaultValue",
+      "string[]",
+      "[]",
+      "Initial checked values."
+     ],
+     [
+      "onValueChange",
+      "(value: string[]) => void",
+      "—",
+      "Called when selection changes."
+     ],
+     [
+      "disabled",
+      "boolean",
+      "false",
+      "Disable checkbox or group."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-checkbox"
+ },
+ {
+  "kind": "components",
+  "slug": "collapsible",
+  "num": "13",
+  "title": "Collapsible",
+  "jp": "機密開示",
+  "description": "Toggleable content panel.",
+  "usage": "import { Collapsible, CollapsibleTrigger, CollapsiblePanel } from \"@ui-sdk/react/collapsible\"\n\n<Collapsible defaultOpen className=\"eu-collapsible\">\n  <CollapsibleTrigger className=\"eu-btn\">TOGGLE</CollapsibleTrigger>\n  <CollapsiblePanel className=\"eu-coll-panel\">Details</CollapsiblePanel>\n</Collapsible>",
+  "examples": [],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "open",
+      "boolean",
+      "—",
+      "Controlled open state."
+     ],
+     [
+      "defaultOpen",
+      "boolean",
+      "false",
+      "Initial open state."
+     ],
+     [
+      "onOpenChange",
+      "(open: boolean) => void",
+      "—",
+      "Called when open state changes."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-collapsible"
+ },
+ {
+  "kind": "components",
+  "slug": "connectors",
+  "num": "14",
+  "title": "Connectors",
+  "jp": "神経接続",
+  "description": "A wall of chevron connectors that seat and sever in order, and scrolls sideways.",
+  "usage": "import { EvaConnectors, connectorsPreset } from \"@/components/evangelion/connectors\"\n\nconst [seated, setSeated] = useState(() => connectorsPreset(\"critical\"))\nconst [sweep, setSweep] = useState(0)\n\n<EvaConnectors\n  value={seated}\n  onValueChange={setSeated}\n  sweepKey={sweep}\n/>",
+  "examples": [
+   {
+    "id": "default",
+    "title": "Default",
+    "desc": "The full drawing: amber wiring, the BORDER-LINE plate, the red absolute lines and every label."
+   },
+   {
+    "id": "no-border-lines",
+    "title": "No border lines",
+    "desc": "borderLine and absoluteLines off: the plate and the red leads go, the amber wiring stays."
+   },
+   {
+    "id": "absolute-lines-only",
+    "title": "Absolute lines only",
+    "desc": "traces off and the codes kept: only the red absolute leads run behind the bars."
+   },
+   {
+    "id": "no-text",
+    "title": "No text",
+    "desc": "labels=\"none\" with no lines: just the connectors, for a backdrop or a small card."
+   },
+   {
+    "id": "coupling",
+    "title": "Coupling",
+    "desc": "Each connector is a plug and a socket. Click one, or seat and sever them all, to watch it latch."
+   },
+   {
+    "id": "coupling-on-autoplay",
+    "title": "Coupling on autoplay",
+    "desc": "useConnectorsAutoplay drives the couplings: they pull apart in wall order, then latch back in."
+   },
+   {
+    "id": "autoplay",
+    "title": "Autoplay",
+    "desc": "The slab wall played hands-free: sever in order, rest, seat in order, loop."
+   }
+  ],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "value",
+      "string[]",
+      "—",
+      "Controlled ids of the seated connectors. Every other connector is severed (red)."
+     ],
+     [
+      "defaultValue",
+      "string[]",
+      "connectorsPreset(\"critical\")",
+      "Seated ids when uncontrolled."
+     ],
+     [
+      "onValueChange",
+      "(ids: string[]) => void",
+      "—",
+      "Called when a connector is clicked in or out."
+     ],
+     [
+      "sweepKey",
+      "string | number",
+      "0",
+      "Change it to replay the sweep: every connector starts severed and the columns seat left to right (about 2.9 s), ending in value. Skipped under prefers-reduced-motion."
+     ],
+     [
+      "sweepOnMount",
+      "boolean",
+      "false",
+      "Also play the sweep once when the wall mounts."
+     ],
+     [
+      "interactive",
+      "boolean",
+      "true",
+      "Let a click seat or sever one connector, with a short stepped flicker."
+     ],
+     [
+      "variant",
+      "\"slab\" | \"coupling\"",
+      "\"slab\"",
+      "slab: one bar that changes colour. coupling: a plug and a socket; severed they stand apart, seating slides them together (240 ms, a small overshoot) and latches with a tick on the joint."
+     ],
+     [
+      "traces",
+      "boolean",
+      "true",
+      "The amber wiring behind the wall: buses, crossovers and their nodes."
+     ],
+     [
+      "borderLine",
+      "boolean",
+      "true",
+      "The BORDER-LINE plate across column c. Its slot stays empty when off."
+     ],
+     [
+      "absoluteLines",
+      "boolean",
+      "true",
+      "The red ABSOLUTE-LINE leads and feeder, with their captions."
+     ],
+     [
+      "labels",
+      "\"all\" | \"codes\" | \"none\"",
+      "\"all\"",
+      "all: every label. codes: only row numbers and connector codes (no notes or captions). none: no text."
+     ],
+     [
+      "className",
+      "string",
+      "—",
+      "Added to the scroll wrapper. The wall never moves by itself: it scales with its container down to --cb-min (720px by default) and scrolls sideways below that, by scroll, shift + wheel or a mouse drag."
+     ],
+     [
+      "useConnectorsAutoplay(target, options?)",
+      "(target: string[], options?: { running?: boolean; stepMs?: number; holdMs?: number; severedHoldMs?: number }) => string[]",
+      "—",
+      "Plays the wall hands-free. From target (the ids seated at rest) it severs the connectors one by one in wall order, rests, seats them again in the same order, rests, and loops. Returns the ids seated right now, for value. Waits while the tab is hidden; does not run under prefers-reduced-motion."
+     ],
+     [
+      "connectorsPreset(level)",
+      "(level: \"standby\" | \"contact\" | \"critical\" | \"berserk\") => string[]",
+      "—",
+      "Seated ids for an alert level: all seated, a few severed, the hostile banks severed, mostly severed."
+     ],
+     [
+      "CONNECTORS_TOTAL",
+      "number",
+      "—",
+      "How many connectors the wall has."
+     ],
+     [
+      "CONNECTORS_ORDER",
+      "readonly string[]",
+      "—",
+      "Every connector id in wall order: column by column from the left, top to bottom inside a column."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-connectors"
+ },
+ {
+  "kind": "components",
+  "slug": "countdown",
+  "num": "15",
+  "title": "Countdown",
+  "jp": "活動限界",
+  "description": "7-segment timer with power and tempo controls.",
+  "usage": "import { EvaCountdownDigits } from \"@/components/evangelion/seven-seg\"\n\n<div className=\"eu-countdown-chassis\" data-power=\"internal\">\n  <EvaCountdownDigits mins=\"4\" secs=\"54\" centis=\"08\" className=\"eu-cd-svg\" />\n</div>",
+  "examples": [
+   {
+    "id": "internal-reserve",
+    "title": "Internal reserve",
+    "desc": "Pass mins, secs and centis as strings; the internal chassis is crimson."
+   },
+   {
+    "id": "external-power",
+    "title": "External power",
+    "desc": "Setting data-power to external shifts the chassis to acid yellow and green."
+   },
+   {
+    "id": "final-seconds",
+    "title": "Final seconds",
+    "desc": "With minutes at 0 and seconds low, the digits show the last stretch before zero."
+   }
+  ],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "mins",
+      "string",
+      "—",
+      "Single-digit minutes string."
+     ],
+     [
+      "secs",
+      "string",
+      "—",
+      "Two-digit zero-padded seconds."
+     ],
+     [
+      "centis",
+      "string",
+      "—",
+      "Two-digit zero-padded centiseconds."
+     ],
+     [
+      "data-power",
+      "\"internal\" | \"external\"",
+      "\"internal\"",
+      "Chassis color shift (crimson vs acid yellow/green)."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-countdown"
+ },
+ {
+  "kind": "components",
+  "slug": "dialog",
+  "num": "16",
+  "title": "Dialog",
+  "jp": "設定窓",
+  "description": "Modal dialog window.",
+  "usage": "import {\n  Dialog,\n  DialogTrigger,\n  DialogBackdrop,\n  DialogContent,\n  DialogTitle,\n  DialogClose,\n} from \"@ui-sdk/react/dialog\"\n\n<Dialog>\n  <DialogTrigger className=\"eu-btn\" data-variant=\"primary\">OPEN</DialogTrigger>\n  <DialogBackdrop className=\"eu-dialog-backdrop\" />\n  <DialogContent className=\"eu-dialog\">\n    <DialogTitle className=\"eu-dialog-title\">Configuration</DialogTitle>\n    <DialogClose className=\"eu-btn\">CLOSE</DialogClose>\n  </DialogContent>\n</Dialog>",
+  "examples": [],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "open",
+      "boolean",
+      "—",
+      "Controlled open state."
+     ],
+     [
+      "defaultOpen",
+      "boolean",
+      "false",
+      "Initial open state."
+     ],
+     [
+      "onOpenChange",
+      "(open: boolean) => void",
+      "—",
+      "Called when open state changes."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-dialog"
+ },
+ {
+  "kind": "components",
+  "slug": "emergency-hex",
+  "num": "17",
+  "title": "Emergency Hex",
+  "jp": "警告板",
+  "description": "One emergency tile: a flat-top hexagon with ▲, the word level across the middle, and ▼. The Emergency wall is built from it.",
+  "usage": "import { EvaEmergencyHex } from \"@/components/evangelion/emergency-hex\"\n\n<EvaEmergencyHex word=\"EMERGENCY\" size={160} />",
+  "examples": [
+   {
+    "id": "default",
+    "title": "Default",
+    "desc": "With no props the tile reads EMERGENCY in red at 200 px wide."
+   },
+   {
+    "id": "custom-word-size-and-tone",
+    "title": "Custom word, size and tone",
+    "desc": "word sets the text across the tile, size sets its width, and tone picks amber or grey."
+   },
+   {
+    "id": "lit-without-grain",
+    "title": "Lit, without grain",
+    "desc": "lit fills the tile in Modern and Mono, and grain={false} removes the film texture."
+   }
+  ],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "word",
+      "string",
+      "\"EMERGENCY\"",
+      "Runs level across the middle, fitted between the side points; also the tile's accessible name."
+     ],
+     [
+      "size",
+      "number",
+      "200",
+      "Width in px; the height is sqrt(3)/2 of it (a regular hexagon)."
+     ],
+     [
+      "tone",
+      "\"red\" | \"amber\" | \"grey\"",
+      "\"red\"",
+      "Plate colour in Original. Modern and Mono draw every tone from their own palette."
+     ],
+     [
+      "lit",
+      "boolean",
+      "false",
+      "Modern and Mono fill the tile instead of drawing it in outline."
+     ],
+     [
+      "ignite",
+      "boolean",
+      "false",
+      "Strike once on mount: the plate pops near-white and settles to its fill in about 220ms. Waits for --emg-d if set."
+     ],
+     [
+      "grain",
+      "boolean | number",
+      "true",
+      "Film grain over the plate and ink: a shared grey fractal-noise texture in hard-light blend, on the plate and the ink. true is 0.26; pass 0 to 1 for the amount, or false for none. Mono stays grey."
+     ],
+     [
+      "decorative",
+      "boolean",
+      "false",
+      "aria-hidden; use for walls and patterns. Otherwise the tile is role img labelled by its word."
+     ],
+     [
+      "className / style",
+      "string / CSSProperties",
+      "—",
+      "Placement."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-emergency-hex"
+ },
+ {
+  "kind": "components",
+  "slug": "emergency",
+  "num": "18",
+  "title": "Emergency",
+  "jp": "非常事態",
+  "description": "Full-screen alarm takeover: a flat honeycomb of Emergency Hex tiles pops on in a sweep until the screen is wall.",
+  "usage": "import { EvaEmergency, EvaEmergencyTrigger, useEvaEmergency } from \"@/components/evangelion/emergency\"\n\n// controlled\n<EvaEmergency open={open} onOpenChange={setOpen} code=\"K4-ALM-0712\" />\n\n// or a self-contained trigger button\n<EvaEmergencyTrigger className=\"eu-btn\" data-variant=\"emergency\" />\n\n// or raise it from any handler\nconst alarm = useEvaEmergency()\n<button onClick={() => alarm.raise({ message: \"Cage pressure lost.\" })}>RAISE</button>\n<EvaEmergency {...alarm.props} />",
+  "examples": [
+   {
+    "id": "trigger-button",
+    "title": "Trigger button",
+    "desc": "EvaEmergencyTrigger renders a button that raises the takeover with default wording."
+   },
+   {
+    "id": "custom-label-message-and-code",
+    "title": "Custom label, message and code",
+    "desc": "Pass an emergency object to set the label, code and message, and to choose the sweep and pulse."
+   }
+  ],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "open",
+      "boolean",
+      "—",
+      "Whether the takeover is showing (controlled)."
+     ],
+     [
+      "onOpenChange",
+      "(open: boolean) => void",
+      "—",
+      "Called on Escape or ACKNOWLEDGE (only when dismissible)."
+     ],
+     [
+      "label",
+      "string",
+      "\"EMERGENCY\"",
+      "Word on every EvaEmergencyHex tile; also the dialog's accessible title."
+     ],
+     [
+      "message",
+      "ReactNode",
+      "—",
+      "Short operator message in the bottom dock; the dialog's description."
+     ],
+     [
+      "code",
+      "string",
+      "—",
+      "Incident code shown beside the title."
+     ],
+     [
+      "dismissible",
+      "boolean",
+      "true",
+      "Escape and ACKNOWLEDGE close it. When false only the parent can close it."
+     ],
+     [
+      "onAcknowledge",
+      "() => void",
+      "—",
+      "Called when ACKNOWLEDGE is pressed, before closing."
+     ],
+     [
+      "sound",
+      "boolean",
+      "true",
+      "Play the alarm cue on open (only when page sound is on)."
+     ],
+     [
+      "seed",
+      "number",
+      "1995",
+      "Seed for the jitter in the ignition sweep."
+     ],
+     [
+      "from",
+      "\"scatter\" | \"right\" | \"left\" | \"center\"",
+      "\"scatter\"",
+      "scatter starts nearly blank and flashes tiles into place in clusters across the screen (one overexposed pop each, then they stay lit); the others sweep from a side or the centre."
+     ],
+     [
+      "igniteMs",
+      "number",
+      "2800",
+      "How long the wall takes to fill, ms; around 800 fills it in under a second. Reduced motion shows the full wall at once."
+     ],
+     [
+      "pulse",
+      "\"strobe\" | \"steady\" | \"breathe\" | \"blink\"",
+      "\"strobe\"",
+      "What the full wall does. strobe cuts the whole wall between lit and dark-with-edges twice a second, with no white anywhere (its tiles arrive straight to lit; the other pulses arrive with a white pop); blink runs at 1.25 per second. Both stay under the three-flash limit; reduced motion holds the wall steady."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-emergency"
+ },
+ {
+  "kind": "components",
+  "slug": "flow",
+  "num": "19",
+  "title": "Logic Flow",
+  "jp": "論理回路",
+  "description": "Pannable register-stack graph whose cells fall to a stepped red intrusion.",
+  "usage": "import { EvaFlow, useEvaFlowIntrusion, type EvaFlowGraph } from \"@/components/evangelion/flow\"\n\n// Stacks hold cells; every cell id is unique in the graph and names its handles.\n// Links go \"nodeId.cellId\" -> \"nodeId.cellId\" and are drawn as straight lines.\nconst graph: EvaFlowGraph = {\n  nodes: [\n    { id: \"a\", type: \"stack\", position: { x: 0, y: 0 }, name: \"IOQsys\",\n      tags: [{ at: 0, label: \"A-1\" }],\n      cells: [{ id: \"a0\", label: \"ldwrd\" }, { id: \"a1\" }, { id: \"a2\", label: \"close\" }] },\n    { id: \"b\", type: \"stack\", position: { x: 260, y: 40 }, name: \"RXsys\",\n      cells: [{ id: \"b0\", label: \"popq\" }, { id: \"b1\", label: \"rts\" }] },\n  ],\n  links: [{ id: \"a-b\", from: \"a.a2\", to: \"b.b0\", weight: 2 }],\n}\n\nconst intrusion = useEvaFlowIntrusion(graph, { origin: \"b\", seed: 4 })\n<EvaFlow graph={graph} breached={intrusion.breached} height={360} />\n\n// Wheel scrolls the page; Ctrl/Cmd + wheel or a pinch zooms; drag pans.\n// Every other <ReactFlow> prop passes straight through (onInit, minZoom, panOnScroll …).",
+  "examples": [
+   {
+    "id": "two-stacks-one-line-taken",
+    "title": "Two stacks, one line taken",
+    "desc": "Breached cell ids turn the lines that touch them red, and interactive off keeps the graph still."
+   }
+  ],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "graph",
+      "EvaFlowGraph",
+      "—",
+      "Declarative nodes ({ type: \"stack\" | \"listing\" }) and links. A new graph object resets node positions."
+     ],
+     [
+      "breached",
+      "string[]",
+      "—",
+      "Controlled breached cell / port ids. Edges touching one turn red and heavy; a listing with a breached port turns red."
+     ],
+     [
+      "defaultBreached",
+      "string[]",
+      "[]",
+      "Initial breached ids when uncontrolled."
+     ],
+     [
+      "onBreachedChange",
+      "(ids: string[]) => void",
+      "—",
+      "When set (and interactive), clicking a cell flips it and reports the new list."
+     ],
+     [
+      "interactive",
+      "boolean",
+      "true",
+      "Pan, zoom, drag nodes, select. false renders a still picture."
+     ],
+     [
+      "edgeBreach",
+      "\"both\" | \"either\" | \"source\"",
+      "\"both\"",
+      "When a line turns red: once both ends fall (as on the show's screen), as soon as either does, or when its source does."
+     ],
+     [
+      "controls",
+      "boolean",
+      "interactive",
+      "Show the zoom / fit buttons, restyled as the page's square buttons."
+     ],
+     [
+      "height",
+      "number | string",
+      "560",
+      "Frame height. React Flow needs one."
+     ],
+     [
+      "phoneFit",
+      "boolean",
+      "true",
+      "At 600 px wide or less, the first view frames the leftmost stack so its labels stay readable; pan or use the fit control for the rest."
+     ],
+     [
+      "fitView / fitViewOptions",
+      "boolean / FitViewOptions",
+      "true / { padding: 0.06 }",
+      "Passed to React Flow; pass { nodes: [...] } to frame a subset and crop the rest, as the sample does."
+     ],
+     [
+      "...ReactFlowProps",
+      "ReactFlowProps",
+      "—",
+      "Everything else goes to <ReactFlow> (onInit, onNodeClick, minZoom, panOnScroll …)."
+     ],
+     [
+      "stack node",
+      "{ name, namePosition, size: \"md\" | \"lg\", tags, cells: { id, label?, state? }[], banner?: { text, sub } }",
+      "—",
+      "A register stack: boxed tags in the gutter, filled cells, mnemonic labels, slab name. Lines leave from the end of a cell's label."
+     ],
+     [
+      "listing node",
+      "{ title, lines, seed, width, sideWidth, sections, ports: { id, at }[], state? }",
+      "—",
+      "Outlined box of generated pseudo-assembly (seeded), underlined section labels on its left, ports on its left edge."
+     ],
+     [
+      "link",
+      "{ id, from, to, fromSide?, toSide?, double?, weight?: 1 | 2 | 3 }",
+      "—",
+      "Straight line between two cells; double draws a pair."
+     ],
+     [
+      "useEvaFlowIntrusion(graph, opts)",
+      "{ seed, origin, protect, interval = 66, extent = 0.9 }",
+      "—",
+      "Returns { breached, start, stop, purge, complete, running, done, step, total }. Deterministic per seed. Each hit node falls in a cascade outward from where it was hit (interval = ms per flip); each fallen cell sends a packet down its links, and the far cell falls as the packet lands (150 to 250 ms per link). The sample graph is overrun in about 1.1 s. Reduced motion jumps to the end."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-flow"
+ },
+ {
+  "kind": "components",
+  "slug": "waveform",
+  "num": "20",
+  "title": "Waveform",
+  "jp": "波形",
+  "description": "Live dual-phase waveform with optional axis, header, readout and legend.",
+  "usage": "import { EvaWaveform } from \"@/components/evangelion/waveform\"\n\n// bare: fills its parent, no chrome\n<div style={{ height: 210 }}>\n  <EvaWaveform phase={12} />\n</div>\n\n// as a card\n<EvaWaveform\n  phase={phase}\n  title=\"KESTREL-04\"\n  subtitle=\"Phase alignment, live\"\n  readout={{ label: \"OFFSET\", unit: \"°\" }}\n  legend\n/>",
+  "examples": [
+   {
+    "id": "bare",
+    "title": "Bare",
+    "desc": "With no header and axis and grid off, the plot fills its parent."
+   },
+   {
+    "id": "header-readout-and-legend",
+    "title": "Header, readout and legend",
+    "desc": "A title, subtitle, offset readout and legend turn the plot into a labelled card."
+   },
+   {
+    "id": "custom-colours-theme-tokens-and-axis",
+    "title": "Custom colours (theme tokens) and axis",
+    "desc": "The reference traces take theme tokens through colors, and ticks sets the y axis."
+   }
+  ],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "phase",
+      "number",
+      "12",
+      "Offset of the second tube from the signal, −50 to +50."
+     ],
+     [
+      "tolerance",
+      "number",
+      "22",
+      "|phase| above this paints the offset tube, and the readout, in the alert colour."
+     ],
+     [
+      "reference",
+      "boolean",
+      "false",
+      "Show one steady reference tube instead of signal + offset."
+     ],
+     [
+      "amplitude",
+      "number",
+      "0.36",
+      "Wave height as a share of the plot (0–0.5)."
+     ],
+     [
+      "speed",
+      "number",
+      "1",
+      "Animation speed multiplier; 0 holds the frame."
+     ],
+     [
+      "cycles",
+      "number",
+      "1.25",
+      "Wave periods across the width."
+     ],
+     [
+      "paused",
+      "boolean",
+      "false",
+      "Stop the animation. It also stops offscreen, in hidden tabs and under reduced motion."
+     ],
+     [
+      "axis",
+      "boolean",
+      "true",
+      "Tick marks and numbers along the bottom."
+     ],
+     [
+      "ticks",
+      "{ min?, max?, step?, format? }",
+      "{ min: -5, max: 5, step: 1 }",
+      "Axis range, step and label formatter (default signed: −5 … +5)."
+     ],
+     [
+      "grid",
+      "boolean",
+      "true",
+      "Crosshair marks over the plot."
+     ],
+     [
+      "rails",
+      "boolean",
+      "true",
+      "Top and bottom rails."
+     ],
+     [
+      "title",
+      "ReactNode",
+      "—",
+      "Header title. Any of title, subtitle or readout turns on the header and card chrome."
+     ],
+     [
+      "subtitle",
+      "ReactNode",
+      "—",
+      "Line under the title."
+     ],
+     [
+      "readout",
+      "boolean | { label?, value?, unit? }",
+      "—",
+      "Value box in the header. true shows PHASE and the signed phase; value defaults to the phase."
+     ],
+     [
+      "legend",
+      "boolean | { label, tone?, color? }[]",
+      "none",
+      "Swatches under the plot. true lists the visible tubes; tone is signal | offset | carrier | reference."
+     ],
+     [
+      "header",
+      "boolean",
+      "true",
+      "Set false to hide the header box even when title/readout are given."
+     ],
+     [
+      "colors",
+      "EvaWaveformColors",
+      "—",
+      "background, grid, carrier, signal (1 or 3), offset (1 or [ok, alert]), reference (1 or 2), rail, scale. Also settable as CSS variables: --wf-bg, --wf-grid, --wf-back, --wf-main-1/2/3, --wf-offset, --wf-offset-alert, --wf-ref-1/2, --wf-rail, --wf-scale, --wf-font."
+     ],
+     [
+      "height",
+      "number | string",
+      "—",
+      "Plot height. Bare, the plot fills its parent; as a card it is 200px."
+     ],
+     [
+      "ariaLabel",
+      "string",
+      "—",
+      "Label for the canvas. Defaults to the title, else \"Live dual-phase waveform\"."
+     ],
+     [
+      "className",
+      "string",
+      "—",
+      "Class on the root. Card chrome tokens: --wf-card, --wf-border, --wf-ink, --wf-muted, --wf-accent, --wf-alert."
+     ],
+     [
+      "style",
+      "CSSProperties",
+      "—",
+      "Inline style on the root; a place to set --wf-* variables."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-waveform"
+ },
+ {
+  "kind": "components",
+  "slug": "input",
+  "num": "21",
+  "title": "Input & Textarea",
+  "jp": "入力欄",
+  "description": "Text input with clear button and textarea.",
+  "usage": "import { Input, InputGroup, InputClear } from \"@ui-sdk/react/input\"\nimport { Textarea } from \"@ui-sdk/react/textarea\"\n\n<InputGroup className=\"eu-input-group\">\n  <Input value={val} onValueChange={setVal} className=\"eu-input\" />\n  <InputClear className=\"eu-input-clear\">CLR</InputClear>\n</InputGroup>",
+  "examples": [],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "value",
+      "string",
+      "—",
+      "Controlled input value."
+     ],
+     [
+      "onValueChange",
+      "(value: string) => void",
+      "—",
+      "Called on text input."
+     ],
+     [
+      "placeholder",
+      "string",
+      "—",
+      "Placeholder text."
+     ],
+     [
+      "disabled",
+      "boolean",
+      "false",
+      "Disable field."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-input"
+ },
+ {
+  "kind": "components",
+  "slug": "progress",
+  "num": "22",
+  "title": "Progress",
+  "jp": "進捗棒",
+  "description": "How far a task has come: an upload, a migration, a build. Determinate or indeterminate, in four tones. Label, value and box are all optional.",
+  "usage": "import { EvaProgress } from \"@/components/evangelion/progress\"\n\n<EvaProgress value={62} label=\"UPLOAD\" showValue />",
+  "examples": [
+   {
+    "id": "bare",
+    "title": "Bare",
+    "desc": "A determinate progress bar needs only a value and an accessible name."
+   },
+   {
+    "id": "indeterminate-small",
+    "title": "Indeterminate, small",
+    "desc": "indeterminate sweeps a bar of unknown length, and the sm size shrinks it."
+   },
+   {
+    "id": "custom-readout",
+    "title": "Custom readout",
+    "desc": "formatValue rewrites the readout, here as a count of files out of 12."
+   },
+   {
+    "id": "fully-dressed",
+    "title": "Fully dressed",
+    "desc": "A label, a readout, a large size and the frame box together."
+   }
+  ],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "value",
+      "number | null",
+      "null",
+      "How far the task has come. null is indeterminate."
+     ],
+     [
+      "min",
+      "number",
+      "0",
+      "Start of the scale."
+     ],
+     [
+      "max",
+      "number",
+      "100",
+      "End of the scale."
+     ],
+     [
+      "label",
+      "ReactNode",
+      "—",
+      "Text above the bar, left. Omit and nothing is reserved for it."
+     ],
+     [
+      "showValue",
+      "boolean",
+      "false",
+      "Show the formatted value above the bar, right."
+     ],
+     [
+      "formatValue",
+      "(value, { min, max, percent }) => ReactNode",
+      "—",
+      "Replace the default \"62%\" readout. A string result is also what screen readers hear."
+     ],
+     [
+      "tone",
+      "\"mint\" | \"amber\" | \"red\" | \"grey\"",
+      "\"mint\"",
+      "Fill colour. Mono maps tones to greys."
+     ],
+     [
+      "indeterminate",
+      "boolean",
+      "false",
+      "Sweep an unknown-length bar. Static under reduced motion."
+     ],
+     [
+      "size",
+      "\"sm\" | \"md\" | \"lg\"",
+      "\"md\"",
+      "Track thickness."
+     ],
+     [
+      "box",
+      "boolean",
+      "false",
+      "Draw the framed box around it."
+     ],
+     [
+      "className",
+      "string",
+      "—",
+      "Extra classes on the root."
+     ],
+     [
+      "aria-label",
+      "string",
+      "—",
+      "Accessible name when there is no text label."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-progress"
+ },
+ {
+  "kind": "components",
+  "slug": "meter",
+  "num": "23",
+  "title": "Meter",
+  "jp": "計器",
+  "description": "A scalar reading in a known range, like load, disk or battery. low / high / optimum colour it the way an HTML meter does; ticks and segments are optional.",
+  "usage": "import { EvaMeter } from \"@/components/evangelion/meter\"\n\n<EvaMeter value={64} low={60} high={85} optimum={20} label=\"CPU LOAD\" showValue />",
+  "examples": [
+   {
+    "id": "bare",
+    "title": "Bare",
+    "desc": "A meter with a value and an accessible name, using the default thresholds."
+   },
+   {
+    "id": "segmented-high-is-good",
+    "title": "Segmented, high is good",
+    "desc": "segments draws cells, and optimum above high makes a low reading read as bad."
+   },
+   {
+    "id": "units-and-ticks",
+    "title": "Units and ticks",
+    "desc": "formatValue prints units, ticks adds interval marks, and tone fixes the colour."
+   },
+   {
+    "id": "fully-dressed",
+    "title": "Fully dressed",
+    "desc": "Low, high and optimum set the regions, with a label, ticks, a large size and the box."
+   }
+  ],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "value",
+      "number",
+      "—",
+      "The reading. The fill is clamped to min..max."
+     ],
+     [
+      "min",
+      "number",
+      "0",
+      "Start of the scale."
+     ],
+     [
+      "max",
+      "number",
+      "100",
+      "End of the scale."
+     ],
+     [
+      "low",
+      "number",
+      "—",
+      "Upper bound of the low region."
+     ],
+     [
+      "high",
+      "number",
+      "—",
+      "Lower bound of the high region."
+     ],
+     [
+      "optimum",
+      "number",
+      "(min + max) / 2",
+      "Preferred value. Its region reads mint, the next amber, the far one red (HTML meter rules)."
+     ],
+     [
+      "label",
+      "ReactNode",
+      "—",
+      "Text above the bar, left. Omit and nothing is reserved for it."
+     ],
+     [
+      "showValue",
+      "boolean",
+      "false",
+      "Show the formatted value above the bar, right."
+     ],
+     [
+      "formatValue",
+      "(value, { min, max, percent }) => ReactNode",
+      "—",
+      "Replace the default \"62%\" readout. A string result is also what screen readers hear."
+     ],
+     [
+      "ticks",
+      "boolean | number",
+      "false",
+      "Tick marks under the gauge: true for 10 intervals, or the interval count."
+     ],
+     [
+      "segments",
+      "number",
+      "—",
+      "Draw as this many cells instead of a continuous bar."
+     ],
+     [
+      "tone",
+      "\"mint\" | \"amber\" | \"red\" | \"grey\"",
+      "—",
+      "Fixed colour, overriding low / high / optimum."
+     ],
+     [
+      "marks",
+      "boolean",
+      "low or high given",
+      "Mark low and high on the track."
+     ],
+     [
+      "size",
+      "\"sm\" | \"md\" | \"lg\"",
+      "\"md\"",
+      "Track thickness."
+     ],
+     [
+      "box",
+      "boolean",
+      "false",
+      "Draw the framed box around it."
+     ],
+     [
+      "className",
+      "string",
+      "—",
+      "Extra classes on the root."
+     ],
+     [
+      "aria-label",
+      "string",
+      "—",
+      "Accessible name when there is no text label."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-meter"
+ },
+ {
+  "kind": "components",
+  "slug": "level-bars",
+  "num": "24",
+  "title": "Level Bars",
+  "jp": "水位柱",
+  "description": "Several levels side by side as segmented columns, with an optional threshold line. Columns below the threshold turn red.",
+  "usage": "import { EvaLevelBars } from \"@/components/evangelion/level-bars\"\n\n<EvaLevelBars\n  threshold={55}\n  columns={[\n    { key: \"a\", label: \"A\", value: 86 },\n    { key: \"b\", label: \"B\", value: 34 },\n  ]}\n/>",
+  "examples": [
+   {
+    "id": "bare",
+    "title": "Bare",
+    "desc": "Four columns with only values and an accessible name."
+   },
+   {
+    "id": "threshold-without-the-line-custom-tones",
+    "title": "Threshold without the line, custom tones",
+    "desc": "threshold turns low columns red without a line, and tone overrides a single column."
+   },
+   {
+    "id": "fully-dressed",
+    "title": "Fully dressed",
+    "desc": "A heading, a threshold line with its label, and the frame box around five disks."
+   }
+  ],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "columns",
+      "{ key: string; label?: ReactNode; value: number; max?: number; tone?: EvaGaugeTone }[]",
+      "—",
+      "One column each. A string label is also the column's accessible name (else the key)."
+     ],
+     [
+      "segments",
+      "number",
+      "8",
+      "Cells per column."
+     ],
+     [
+      "max",
+      "number",
+      "100",
+      "Scale for columns without their own max."
+     ],
+     [
+      "threshold",
+      "number",
+      "—",
+      "Level in max units. Columns below it turn red and a line marks it."
+     ],
+     [
+      "thresholdLine",
+      "boolean",
+      "true",
+      "Draw the threshold line. false keeps the red columns only."
+     ],
+     [
+      "thresholdLabel",
+      "ReactNode",
+      "—",
+      "Text at the right of the heading row."
+     ],
+     [
+      "label",
+      "ReactNode",
+      "—",
+      "Heading at the top left. Omit and nothing is reserved."
+     ],
+     [
+      "labels",
+      "boolean",
+      "true",
+      "Show the column labels row (only if any column has a label)."
+     ],
+     [
+      "box",
+      "boolean",
+      "false",
+      "Draw the framed box."
+     ],
+     [
+      "className",
+      "string",
+      "—",
+      "Extra classes on the root."
+     ],
+     [
+      "aria-label",
+      "string",
+      "—",
+      "Group name when there is no text label. Each column is a role=meter."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-level-bars"
+ },
+ {
+  "kind": "components",
+  "slug": "popover",
+  "num": "25",
+  "title": "Popover",
+  "jp": "詳細照会",
+  "description": "Anchored floating panel.",
+  "usage": "import { Popover, PopoverTrigger, PopoverContent, PopoverTitle } from \"@ui-sdk/react/popover\"\n\n<Popover>\n  <PopoverTrigger className=\"eu-btn\">INSPECT</PopoverTrigger>\n  <PopoverContent className=\"eu-popover\" sideOffset={8}>\n    <PopoverTitle className=\"eu-pop-title\">K4-05</PopoverTitle>\n  </PopoverContent>\n</Popover>",
+  "examples": [],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "open",
+      "boolean",
+      "—",
+      "Controlled open state."
+     ],
+     [
+      "onOpenChange",
+      "(open: boolean) => void",
+      "—",
+      "Called when open state changes."
+     ],
+     [
+      "sideOffset",
+      "number",
+      "8",
+      "Distance in px from trigger."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-popover"
+ },
+ {
+  "kind": "components",
+  "slug": "radio",
+  "num": "26",
+  "title": "Radio Group",
+  "jp": "選択器",
+  "description": "Single-choice option list.",
+  "usage": "import { RadioGroup, Radio, RadioIndicator } from \"@ui-sdk/react/radio\"\n\n<RadioGroup value={mode} onValueChange={setMode} className=\"eu-radio-group\">\n  <label className=\"eu-radio-row\">\n    <Radio value=\"internal\" className=\"eu-radio-btn\">\n      <RadioIndicator className=\"eu-radio-dot\" />\n    </Radio>\n    <span className=\"eu-check-label\">Internal Battery</span>\n  </label>\n</RadioGroup>",
+  "examples": [],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "value",
+      "string",
+      "—",
+      "Controlled selected value."
+     ],
+     [
+      "defaultValue",
+      "string",
+      "—",
+      "Initial selected value."
+     ],
+     [
+      "onValueChange",
+      "(value: string | null) => void",
+      "—",
+      "Called when selection changes."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-radio"
+ },
+ {
+  "kind": "components",
+  "slug": "segmented-control",
+  "num": "27",
+  "title": "Segmented Control",
+  "jp": "切替盤",
+  "description": "Segmented mode switch.",
+  "usage": "import { SegmentedControl, SegmentedControlItem } from \"@ui-sdk/react/segmented-control\"\n\n<SegmentedControl value={state} onValueChange={setState} className=\"eu-seg\">\n  <SegmentedControlItem value=\"standby\" className=\"eu-seg-item\">STANDBY</SegmentedControlItem>\n  <SegmentedControlItem value=\"critical\" className=\"eu-seg-item\" data-tone=\"alert\">CRITICAL</SegmentedControlItem>\n</SegmentedControl>",
+  "examples": [],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "value",
+      "string",
+      "—",
+      "Controlled active segment value."
+     ],
+     [
+      "defaultValue",
+      "string",
+      "—",
+      "Initial active segment."
+     ],
+     [
+      "onValueChange",
+      "(value: string | null) => void",
+      "—",
+      "Called when active segment changes."
+     ],
+     [
+      "data-tone",
+      "\"default\" | \"mint\" | \"alert\"",
+      "\"default\"",
+      "Active fill color on SegmentedControlItem."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-segmented-control"
+ },
+ {
+  "kind": "components",
+  "slug": "select",
+  "num": "28",
+  "title": "Select",
+  "jp": "割当選択",
+  "description": "Dropdown option selector.",
+  "usage": "import {\n  Select,\n  SelectTrigger,\n  SelectValue,\n  SelectContent,\n  SelectList,\n  SelectItem,\n  SelectItemText,\n} from \"@ui-sdk/react/select\"\n\n<Select value={unit} onValueChange={setUnit}>\n  <SelectTrigger className=\"eu-select-trigger\">\n    <SelectValue>{label}</SelectValue>\n  </SelectTrigger>\n  <SelectContent className=\"eu-select-content\">\n    <SelectList className=\"eu-select-list\">\n      <SelectItem value=\"kestrel-04\" className=\"eu-select-item\">\n        <SelectItemText>UNIT KESTREL-04</SelectItemText>\n      </SelectItem>\n    </SelectList>\n  </SelectContent>\n</Select>",
+  "examples": [],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "value",
+      "string",
+      "—",
+      "Controlled selected value."
+     ],
+     [
+      "defaultValue",
+      "string",
+      "—",
+      "Initial selected value."
+     ],
+     [
+      "onValueChange",
+      "(value: string | null) => void",
+      "—",
+      "Called when selection changes."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-select"
+ },
+ {
+  "kind": "components",
+  "slug": "slider",
+  "num": "29",
+  "title": "Slider",
+  "jp": "調整器",
+  "description": "Range slider control.",
+  "usage": "import { Slider, SliderControl, SliderTrack, SliderIndicator, SliderThumb } from \"@ui-sdk/react/slider\"\n\n<Slider value={val} min={0} max={100} onValueChange={setVal} className=\"eu-slider\">\n  <SliderControl className=\"eu-slider-ctrl\">\n    <SliderTrack className=\"eu-slider-track\">\n      <SliderIndicator className=\"eu-slider-fill\" />\n      <SliderThumb className=\"eu-slider-thumb\" />\n    </SliderTrack>\n  </SliderControl>\n</Slider>",
+  "examples": [],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "value",
+      "number | number[]",
+      "—",
+      "Controlled slider value."
+     ],
+     [
+      "min",
+      "number",
+      "0",
+      "Minimum value."
+     ],
+     [
+      "max",
+      "number",
+      "100",
+      "Maximum value."
+     ],
+     [
+      "step",
+      "number",
+      "1",
+      "Step increment."
+     ],
+     [
+      "onValueChange",
+      "(value: number | number[]) => void",
+      "—",
+      "Called continuously while dragging."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-slider"
+ },
+ {
+  "kind": "components",
+  "slug": "switch",
+  "num": "30",
+  "title": "Switch",
+  "jp": "開閉器",
+  "description": "Binary toggle switch.",
+  "usage": "import { Switch, SwitchThumb } from \"@ui-sdk/react/switch\"\n\n<Switch checked={on} onCheckedChange={setOn} className=\"eu-switch\">\n  <SwitchThumb className=\"eu-switch-thumb\" />\n</Switch>",
+  "examples": [],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "checked",
+      "boolean",
+      "—",
+      "Controlled on/off state."
+     ],
+     [
+      "defaultChecked",
+      "boolean",
+      "false",
+      "Initial on/off state."
+     ],
+     [
+      "onCheckedChange",
+      "(checked: boolean) => void",
+      "—",
+      "Called when toggled."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-switch"
+ },
+ {
+  "kind": "components",
+  "slug": "stat-tile",
+  "num": "31",
+  "title": "Stat Tile",
+  "jp": "数値",
+  "description": "One labelled readout: a key, a large value with its unit and a caption under it. The tone colours the value. Every piece is optional, and it is not tied to any model.",
+  "usage": "import { EvaStatTile } from \"@/components/evangelion/sync/stat-tile\"\n\n<EvaStatTile label=\"P99 LATENCY\" value=\"482\" unit=\"ms\" caption=\"BUDGET 400 ms\" tone=\"warn\" />",
+  "examples": [
+   {
+    "id": "bare-value-only",
+    "title": "Bare: value only",
+    "desc": "A tile with only a value and a unit, no key line or caption."
+   },
+   {
+    "id": "key-and-value",
+    "title": "Key and value",
+    "desc": "label adds the key line above the value."
+   },
+   {
+    "id": "alert-fully-labelled",
+    "title": "Alert, fully labelled",
+    "desc": "The alert tone colours the value, with a Japanese key, a unit and a caption for the limit."
+   }
+  ],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "label",
+      "ReactNode",
+      "—",
+      "Key line. Omit to drop it."
+     ],
+     [
+      "labelJp",
+      "ReactNode",
+      "—",
+      "Secondary key text after the label, smaller and muted."
+     ],
+     [
+      "value",
+      "ReactNode",
+      "—",
+      "The value, already formatted. Set in the display face with tabular figures."
+     ],
+     [
+      "unit",
+      "ReactNode",
+      "—",
+      "Unit after the value."
+     ],
+     [
+      "caption",
+      "ReactNode",
+      "—",
+      "Small line under the value. Omit to drop it; \"\" keeps its height with no text, so a row of tiles stays aligned."
+     ],
+     [
+      "tone",
+      "\"default\" | \"ok\" | \"warn\" | \"alert\"",
+      "\"default\"",
+      "Colours the value."
+     ],
+     [
+      "...rest",
+      "HTMLAttributes<HTMLDivElement>",
+      "—",
+      "Passed to the root div."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-stat-tile"
+ },
+ {
+  "kind": "components",
+  "slug": "status-plate",
+  "num": "32",
+  "title": "Status Plate",
+  "jp": "状態",
+  "description": "A state badge: an outlined plate whose colour follows its tone, filled on alert. It announces changes politely, so it can sit in a header and say what the system is doing.",
+  "usage": "import { EvaStatusPlate } from \"@/components/evangelion/sync/status-plate\"\n\n<EvaStatusPlate tone=\"warn\" label=\"LAGGING\" />",
+  "examples": [
+   {
+    "id": "bare-tone-only",
+    "title": "Bare: tone only",
+    "desc": "A plate with just a tone shows its default wording; live off keeps it still."
+   },
+   {
+    "id": "with-secondary-text",
+    "title": "With secondary text",
+    "desc": "label and labelJp add the main and secondary wording to a plate."
+   }
+  ],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "tone",
+      "\"neutral\" | \"ok\" | \"warn\" | \"alert\"",
+      "\"neutral\"",
+      "Colour; alert fills the plate."
+     ],
+     [
+      "label",
+      "ReactNode",
+      "\"STANDBY\" / \"NOMINAL\" / \"WARNING\" / \"ALERT\"",
+      "Main text; defaults to a word for the tone. null hides it."
+     ],
+     [
+      "labelJp",
+      "ReactNode",
+      "—",
+      "Secondary text after the label."
+     ],
+     [
+      "live",
+      "boolean",
+      "true",
+      "role=\"status\" and aria-live=\"polite\", so a change is announced. false for a static badge."
+     ],
+     [
+      "...rest",
+      "HTMLAttributes<HTMLDivElement>",
+      "—",
+      "Passed to the root div."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-status-plate"
+ },
+ {
+  "kind": "components",
+  "slug": "phase-plot",
+  "num": "33",
+  "title": "Phase Plot",
+  "jp": "位相収束",
+  "description": "Phase convergence: one lead per channel bending down to its offset on a signed scale. In step, every line meets at ±0; out of step, they fan out past the limit band.",
+  "usage": "import { EvaPhasePlot } from \"@/components/evangelion/sync/phase-plot\"\nimport { useSyncModel } from \"@/components/evangelion/sync/model\"\n\n// alone: the plot runs its own clock\n<EvaPhasePlot channels={channels} scenario=\"drifting\" threshold={30} />\n\n// shared: one model drives several parts\nconst model = useSyncModel(channels, { scenario })\n<EvaPhasePlot model={model} />",
+  "examples": [
+   {
+    "id": "bare-leads-and-axis-only",
+    "title": "Bare: leads and axis only",
+    "desc": "Caption, unit, scale and labels are off, leaving the leads on the offset axis."
+   },
+   {
+    "id": "shared-model-with-a-tile-and-a-plate",
+    "title": "Shared model with a tile and a plate",
+    "desc": "One useSyncModel clock drives a tile, a plate and a plot from the same reading."
+   }
+  ],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "model",
+      "SyncModel",
+      "—",
+      "A model from useSyncModel, shared with other parts. When set, channels and the model options below are ignored."
+     ],
+     [
+      "channels",
+      "SyncChannel[]",
+      "—",
+      "Without a model the part runs its own: { id, label, frequency?, amplitude?, phase?, noise?, target?, drift? }."
+     ],
+     [
+      "scenario / duration / offsets / threshold / range / frequency / history / paused / onStateChange",
+      "SyncModelOptions",
+      "—",
+      "Options for the part's own model; see useSyncModel under Sync Block."
+     ],
+     [
+      "caption / captionJp",
+      "string | null",
+      "\"PHASE CONVERGENCE\" / \"位相収束\"",
+      "Caption at the top left. null or an empty string hides it."
+     ],
+     [
+      "unit",
+      "string | null",
+      "\"OFFSET Δφ °\"",
+      "Unit at the top right. null hides it."
+     ],
+     [
+      "showLabels",
+      "boolean",
+      "true",
+      "Channel labels at the left of each lead."
+     ],
+     [
+      "showScale",
+      "boolean",
+      "true",
+      "Ticks and numbers under the axis."
+     ],
+     [
+      "showLimit",
+      "boolean",
+      "true",
+      "The limit band and its edges."
+     ],
+     [
+      "ariaLabel",
+      "string",
+      "—",
+      "Accessible name; defaults to a sentence from the caption and limit."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-phase-plot"
+ },
+ {
+  "kind": "components",
+  "slug": "scope",
+  "num": "34",
+  "title": "Scope",
+  "jp": "基準波形",
+  "description": "A reference scope, triggered on the reference: a channel that keeps phase stands still on top of it, a drifting one slides sideways, a lost one tangles. An alarm plate shows while any channel is past the limit.",
+  "usage": "import { EvaScope } from \"@/components/evangelion/sync/scope\"\n\n<EvaScope channels={channels} scenario=\"drifting\" threshold={30} />",
+  "examples": [
+   {
+    "id": "bare-traces-only",
+    "title": "Bare: traces only",
+    "desc": "Caption, unit, scale, grid and alarm are off, leaving the wave traces."
+   },
+   {
+    "id": "lost-with-the-alarm",
+    "title": "Lost, with the alarm",
+    "desc": "The lost scenario lets the channels slip and raises the alarm."
+   }
+  ],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "model",
+      "SyncModel",
+      "—",
+      "A model from useSyncModel, shared with other parts. When set, channels and the model options below are ignored."
+     ],
+     [
+      "channels",
+      "SyncChannel[]",
+      "—",
+      "Without a model the part runs its own: { id, label, frequency?, amplitude?, phase?, noise?, target?, drift? }."
+     ],
+     [
+      "scenario / duration / offsets / threshold / range / frequency / history / paused / onStateChange",
+      "SyncModelOptions",
+      "—",
+      "Options for the part's own model; see useSyncModel under Sync Block."
+     ],
+     [
+      "caption / captionJp",
+      "string | null",
+      "\"REFERENCE SCOPE\" / \"基準波形\"",
+      "Caption at the top left. null hides it."
+     ],
+     [
+      "unit",
+      "string | null",
+      "\"REF PHASE °\"",
+      "Unit at the top right. null hides it."
+     ],
+     [
+      "showReference",
+      "boolean",
+      "true",
+      "The still reference trace under the channels."
+     ],
+     [
+      "showGrid",
+      "boolean",
+      "true",
+      "The 8 × 4 division grid."
+     ],
+     [
+      "showScale",
+      "boolean",
+      "true",
+      "Reference phase numbers under the screen."
+     ],
+     [
+      "alarm / alarmJp",
+      "string | null",
+      "\"OUT OF PHASE\" / \"位相逸脱\"",
+      "Plate shown, blinking in steps, while any channel is past the limit. null hides it."
+     ],
+     [
+      "ariaLabel",
+      "string",
+      "—",
+      "Accessible name."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-scope"
+ },
+ {
+  "kind": "components",
+  "slug": "offset-strips",
+  "num": "35",
+  "title": "Offset Strips",
+  "jp": "偏差履歴",
+  "description": "Offset history: one strip per channel, its offset over the last seconds against the limit band, the current value and a stepped state tag. Ink past the limit turns to the alarm colour.",
+  "usage": "import { EvaOffsetStrips } from \"@/components/evangelion/sync/offset-strips\"\n\n<EvaOffsetStrips channels={channels} scenario=\"drifting\" threshold={30} history={12} />",
+  "examples": [
+   {
+    "id": "bare-sparkline-rows",
+    "title": "Bare: sparkline rows",
+    "desc": "Tags, values and the time axis are off, leaving one sparkline per channel."
+   },
+   {
+    "id": "controlled-custom-tags",
+    "title": "Controlled, custom tags",
+    "desc": "offsets sets exact lag per replica, and tags renames the lock, drift and out states."
+   }
+  ],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "model",
+      "SyncModel",
+      "—",
+      "A model from useSyncModel, shared with other parts. When set, channels and the model options below are ignored."
+     ],
+     [
+      "channels",
+      "SyncChannel[]",
+      "—",
+      "Without a model the part runs its own: { id, label, frequency?, amplitude?, phase?, noise?, target?, drift? }."
+     ],
+     [
+      "scenario / duration / offsets / threshold / range / frequency / history / paused / onStateChange",
+      "SyncModelOptions",
+      "—",
+      "Options for the part's own model; see useSyncModel under Sync Block."
+     ],
+     [
+      "caption / captionJp",
+      "string | null",
+      "\"OFFSET HISTORY\" / \"位相偏差履歴\"",
+      "Caption at the top left. null hides it."
+     ],
+     [
+      "unit",
+      "string | null",
+      "\"±{range}° · LAST {history} s\"",
+      "Scale note at the top right. null hides it."
+     ],
+     [
+      "showLabels",
+      "boolean",
+      "true",
+      "Channel labels at the left; off, the strips start at the left edge."
+     ],
+     [
+      "showValues",
+      "boolean",
+      "true",
+      "The current offset at the right of each strip."
+     ],
+     [
+      "showTags",
+      "boolean",
+      "true",
+      "The stepped state tag at the far right; off, the strips run to the edge."
+     ],
+     [
+      "showTimeAxis",
+      "boolean",
+      "true",
+      "Seconds under the last strip."
+     ],
+     [
+      "tags",
+      "Partial<Record<SyncState, { label: string; jp?: string }>>",
+      "LOCK 同期 / DRIFT 偏差 / OUT OF PHASE 位相逸脱",
+      "Tag wording per state."
+     ],
+     [
+      "ariaLabel",
+      "string",
+      "—",
+      "Accessible name."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-offset-strips"
+ },
+ {
+  "kind": "components",
+  "slug": "system-map",
+  "num": "36",
+  "title": "System Map",
+  "jp": "系統図",
+  "description": "Nodes, links and groups as slabs and bars, from the triad decision screen to a whole cluster or fleet.",
+  "usage": "import { EvaSystemMap, type EvaSystemMapData } from \"@/components/evangelion/system-map\"\n\n// Nodes, links, optional groups. A group is a cluster round its hub\n// (hub: true, else its first node); the groups sit round the centre plate.\nconst system: EvaSystemMapData = {\n  center: \"gw\",\n  nodes: [\n    { id: \"gw\", label: \"GATEWAY\" },\n    { id: \"db\", label: \"DB\", code: \"1\", group: \"data\", hub: true, value: \"PRIMARY\" },\n    { id: \"db2\", label: \"DB\", code: \"2\", group: \"data\", value: \"REPLICA\" },\n    { id: \"api\", label: \"API\", code: \"1\", group: \"app\", status: \"warn\", value: \"P99 480MS\" },\n    { id: \"api2\", label: \"API\", code: \"2\", group: \"app\", status: \"fail\" },\n  ],\n  links: [\n    { from: \"gw\", to: \"db\", weight: 3 },\n    { from: \"gw\", to: \"api\", weight: 3 },\n    { from: \"db\", to: \"db2\", label: \"REPL\" },\n    { from: \"api\", to: \"api2\" },\n  ],\n  groups: [{ id: \"data\", label: \"DATA\" }, { id: \"app\", label: \"APP\" }],\n  plate: { code: \"SYS-01\", lines: [\"ENV : PROD\"], title: \"系統図\" },\n}\n\n<EvaSystemMap {...system} onSelect={(node) => console.log(node?.id)} />",
+  "examples": [
+   {
+    "id": "triad-berserk-the-third-chamber-rejects",
+    "title": "Triad, berserk: the third chamber rejects",
+    "desc": "The triad preset at berserk fails the third node, and its verdict plate flips to reject."
+   },
+   {
+    "id": "kubernetes-a-worker-node-down",
+    "title": "Kubernetes: a worker node down",
+    "desc": "Passing a failed node id severs that worker's bars and takes its pods offline."
+   },
+   {
+    "id": "fleet-vehicles-by-region-a-relay-lost",
+    "title": "Fleet: vehicles by region, a relay lost",
+    "desc": "Vehicles cluster under regional relays, and failing one relay drops its radio links."
+   }
+  ],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "nodes",
+      "SystemMapNode[]",
+      "—",
+      "{ id, label, code?, kind?, status?, verdict?, group?, hub?, value?, meta? }. A slab reads label·code; value prints under it when the slab is tall enough; kind, value and meta read out in the file block when the node is selected."
+     ],
+     [
+      "links",
+      "SystemMapLink[]",
+      "[]",
+      "{ from, to, status?, label?, weight?: 1 | 2 | 3 }. Thick bars. A link with status \"fail\", or one that touches a failed node, snaps: two red stubs with slanted ends and a gap. \"offline\" (or an offline end) leaves only a dashed trace; \"warn\" turns the bar amber."
+     ],
+     [
+      "groups",
+      "SystemMapGroup[]",
+      "—",
+      "{ id, label, code? }. Clusters, regions, namespaces: a dashed frame with a tab label round each group. Undeclared group ids still cluster."
+     ],
+     [
+      "center",
+      "string",
+      "—",
+      "Id of the node drawn as the centre plate the bars run into."
+     ],
+     [
+      "layout",
+      "\"auto\" | \"triad\" | \"clusters\" | \"ring\"",
+      "\"auto\"",
+      "triad: three slabs round the centre plate, slots counter-clockwise from the lower right, each with a vertical verdict plate. clusters: each group round its own hub, the groups round the centre. ring: one ring. auto picks triad for three ungrouped nodes, clusters when any node has a group, else ring."
+     ],
+     [
+      "plate",
+      "{ code?, lines?, title?, result?: { label, tone? } }",
+      "—",
+      "The file block in the corner (CODE : …, then lines) and the kanji title with its boxed result in the opposite corner."
+     ],
+     [
+      "status",
+      "\"ok\" | \"warn\" | \"fail\" | \"offline\" | \"idle\"",
+      "\"ok\"",
+      "Per node and per link. ok is mint, warn amber, fail red with breach blocks, offline a dashed outline, idle blue. A change flickers between the old and new fill for a few steps."
+     ],
+     [
+      "verdict",
+      "\"approve\" | \"reject\" | \"pending\"",
+      "—",
+      "Per node: 可決 / 否決 / 審議. A vertical plate beside the slab in the triad, a small mark above it elsewhere."
+     ],
+     [
+      "selected / defaultSelected",
+      "string | null",
+      "—",
+      "Controlled or initial selected node id. The selected slab takes a light frame and the file block reads it out."
+     ],
+     [
+      "onSelect",
+      "(node: SystemMapNode | null) => void",
+      "—",
+      "Click, Enter or Space on a slab. Selecting the selected node again clears it (null)."
+     ],
+     [
+      "compact",
+      "boolean",
+      "false",
+      "Shorter frame and file block, for a dashboard card."
+     ],
+     [
+      "animate",
+      "boolean",
+      "true",
+      "Packets step along the live bars (from → to) and status changes flicker. Stepped, never eased; requestAnimationFrame + performance.now(); paused offscreen and in a hidden tab; off under prefers-reduced-motion."
+     ],
+     [
+      "minScale",
+      "number",
+      "0.62",
+      "Below this many CSS px per drawing unit the map scrolls sideways instead of shrinking, so large graphs stay legible on narrow screens."
+     ],
+     [
+      "systemMapTriad(alert, failed?)",
+      "(alert: \"standby\" | \"contact\" | \"critical\" | \"berserk\", failed?: string[]) => EvaSystemMapData",
+      "—",
+      "THALAMUS·1, CORTEX·2, MEDULLA·3 round the TRIAD plate. Critical runs CORTEX·2 amber; berserk fails MEDULLA·3, which rejects. The result plate counts the votes."
+     ],
+     [
+      "systemMapKubernetes(failed?)",
+      "(failed?: string[] = [\"node-c\"]) => EvaSystemMapData",
+      "—",
+      "Control plane, four worker nodes, 17 pods, one replication link. A failed worker severs its bars and its pods go offline."
+     ],
+     [
+      "systemMapFleet(failed?, size?)",
+      "(failed?: string[], size?: { regions?: number; units?: number }) => EvaSystemMapData",
+      "—",
+      "Ground hub, four regional relays, 20 vehicles; degraded and lost radio links. With size, a generated all-healthy fleet instead: regions 2 to 8 (default 6), units shared among them (default 40)."
+     ],
+     [
+      "useSystemMapCascade(data, opts)",
+      "{ origin?, duration = 2500, stage = 300 }",
+      "—",
+      "A failure that spreads link by link from origin (default: the first relay) until everything is down: each node goes amber as the wave arrives, red stage ms later, and its links sever. Returns { data, start, reset, running, done }; pass data to EvaSystemMap. Stepped; reduced motion jumps to the end."
+     ],
+     [
+      "systemMapFail(data, ids)",
+      "(data: EvaSystemMapData, ids: string[]) => EvaSystemMapData",
+      "—",
+      "Fails nodes: status \"fail\", a verdict turns \"reject\", and a failed group hub takes the rest of its group offline."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-system-map"
+ },
+ {
+  "kind": "components",
+  "slug": "tabs",
+  "num": "37",
+  "title": "Tabs",
+  "jp": "画面切替",
+  "description": "Tabbed view switcher.",
+  "usage": "import { Tabs, TabsList, TabsTab, TabsPanel } from \"@ui-sdk/react/tabs\"\n\n<Tabs defaultValue=\"tab-1\" className=\"eu-tabs\">\n  <TabsList className=\"eu-tablist\">\n    <TabsTab value=\"tab-1\" className=\"eu-tab\">01 FEED</TabsTab>\n  </TabsList>\n  <TabsPanel value=\"tab-1\" className=\"eu-tabpanel\">Panel</TabsPanel>\n</Tabs>",
+  "examples": [],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "value",
+      "string",
+      "—",
+      "Controlled active tab value."
+     ],
+     [
+      "defaultValue",
+      "string",
+      "—",
+      "Initial active tab."
+     ],
+     [
+      "onValueChange",
+      "(value: string) => void",
+      "—",
+      "Called when active tab changes."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-tabs"
+ },
+ {
+  "kind": "components",
+  "slug": "table",
+  "num": "38",
+  "title": "Table",
+  "jp": "戦術一覧",
+  "description": "Tabular telemetry data.",
+  "usage": "<div className=\"eu-table-wrap\">\n  <table className=\"eu-table\">\n    <thead>\n      <tr><th>CODE</th><th>SECTOR</th><th>STATUS</th></tr>\n    </thead>\n    <tbody>\n      <tr>\n        <td className=\"eu-td-mono\">K4-05</td>\n        <td>STERNAL BIO-CORE</td>\n        <td><span className=\"eu-badge\" data-variant=\"emergency\">CRITICAL</span></td>\n      </tr>\n    </tbody>\n  </table>\n</div>",
+  "examples": [],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "className",
+      "\"eu-table\"",
+      "—",
+      "Hairline grid with tabular monospace numbers."
+     ],
+     [
+      "eu-td-mono",
+      "class",
+      "—",
+      "Locks numeric cells to tabular-nums."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-table"
+ },
+ {
+  "kind": "components",
+  "slug": "toast",
+  "num": "39",
+  "title": "Toast",
+  "jp": "速報通知",
+  "description": "Dismissible notification banners.",
+  "usage": "<div className=\"eu-toast\" data-variant=\"emergency\" role=\"status\">\n  <span className=\"eu-toast-jp\">非常事態</span>\n  <span className=\"eu-toast-msg\">SYNC EXCEEDS 400%</span>\n</div>",
+  "examples": [],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "data-variant",
+      "\"amber\" | \"mint\" | \"emergency\"",
+      "\"amber\"",
+      "Border and kanji highlight tone."
+     ],
+     [
+      "role",
+      "\"status\" | \"alert\"",
+      "\"status\"",
+      "ARIA live announcement role."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-toast"
+ },
+ {
+  "kind": "components",
+  "slug": "toggle-group",
+  "num": "40",
+  "title": "Toggle Group",
+  "jp": "回路群",
+  "description": "Multi-select toggle buttons.",
+  "usage": "import { ToggleGroup, Toggle } from \"@ui-sdk/react/toggle\"\n\n<ToggleGroup multiple value={channels} onValueChange={setChannels} className=\"eu-toggle-group\">\n  <Toggle value=\"01\" className=\"eu-toggle\">01 AMYGDALA</Toggle>\n  <Toggle value=\"05\" className=\"eu-toggle\">05 A10 SYNAPSE</Toggle>\n</ToggleGroup>",
+  "examples": [],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "multiple",
+      "boolean",
+      "false",
+      "Allow multiple active toggles."
+     ],
+     [
+      "value",
+      "string[]",
+      "—",
+      "Controlled pressed values."
+     ],
+     [
+      "onValueChange",
+      "(value: string[]) => void",
+      "—",
+      "Called when pressed set changes."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-toggle-group"
+ },
+ {
+  "kind": "components",
+  "slug": "tooltip",
+  "num": "41",
+  "title": "Tooltip",
+  "jp": "注釈標",
+  "description": "Hover and focus label.",
+  "usage": "import { Tooltip, TooltipTrigger, TooltipContent } from \"@ui-sdk/react/tooltip\"\n\n<Tooltip>\n  <TooltipTrigger className=\"eu-btn\">A.T. FIELD</TooltipTrigger>\n  <TooltipContent className=\"eu-tooltip\" sideOffset={8}>\n    Octagonal phase barrier.\n  </TooltipContent>\n</Tooltip>",
+  "examples": [],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "sideOffset",
+      "number",
+      "8",
+      "Distance in px from trigger."
+     ],
+     [
+      "delay",
+      "number",
+      "300",
+      "Hover open delay in ms."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-tooltip"
+ },
+ {
+  "kind": "components",
+  "slug": "topo-map",
+  "num": "42",
+  "title": "Topographic Map",
+  "jp": "地形図",
+  "description": "Interactive 3D topographic contour map built with Three.js. Supports elevation tiles, procedural terrain, 2D matrices, markers, spikes, zones, and stacked layers.",
+  "usage": "import { EvaTopoMap } from \"@/components/evangelion/topo-map\"\n\n// Real-world elevation tiles\n<EvaTopoMap\n  surface={{ type: \"geo\", lat: 27.9881, lng: 86.925, radiusKm: 14 }}\n/>\n\n// Multi-tile grid\n<EvaTopoMap\n  surface={{\n    type: \"tiles\",\n    tiles: [\n      [{ z: 11, x: 1517, y: 856 }, { z: 11, x: 1518, y: 856 }],\n      [{ z: 11, x: 1517, y: 857 }, { z: 11, x: 1518, y: 857 }],\n    ],\n  }}\n/>\n\n// Procedural terrain\n<EvaTopoMap\n  surface={{\n    type: \"custom\",\n    seed: 3,\n    radiusKm: 10,\n    range: [0, 1850],\n    features: [\n      { kind: \"caldera\", x: 0, z: 0, height: 1180, radius: 0.46 },\n      { kind: \"peak\", x: 0.6, z: -0.2, height: 1460, radius: 0.38 },\n    ],\n  }}\n/>\n\n// 2D matrix or flat surface\n<EvaTopoMap surface={{ type: \"custom\", data: matrix2d, range: [0, 420] }} step={20} unit=\"MS\" />\n<EvaTopoMap surface=\"flat\" header={false} />",
+  "examples": [
+   {
+    "id": "stacked-layers",
+    "title": "Stacked layers",
+    "desc": "Stack a heatmap and tilted grid above a procedural terrain surface."
+   },
+   {
+    "id": "2d-matrix-and-spike",
+    "title": "2D matrix and spike",
+    "desc": "Render a 2D numeric matrix with a contour step interval and a signal spike."
+   },
+   {
+    "id": "flat-surface",
+    "title": "Flat surface",
+    "desc": "Use surface=\"flat\" with markers and header={false} to embed directly inside a card."
+   }
+  ],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "surface",
+      "TopoSurface",
+      "required",
+      "Elevation source: geo coordinates, a tile grid, procedural terrain, a heightmap URL, a 2D matrix, a sampler function, or \"flat\"."
+     ],
+     [
+      "contourLevels",
+      "number",
+      "22",
+      "Number of contour bands across the elevation range."
+     ],
+     [
+      "step",
+      "number",
+      "—",
+      "Physical elevation interval between contours in unit. Overrides contourLevels."
+     ],
+     [
+      "elevationRange",
+      "[number, number]",
+      "auto",
+      "Physical [min, max] elevation range. Derived from the surface when omitted."
+     ],
+     [
+      "unit",
+      "string",
+      "\"M\"",
+      "Unit suffix shown in tooltips and readouts."
+     ],
+     [
+      "relief",
+      "number",
+      "1",
+      "Vertical exaggeration multiplier."
+     ],
+     [
+      "waterLevel",
+      "number",
+      "—",
+      "Elevation cutoff in unit. Areas below it render black with a shoreline contour."
+     ],
+     [
+      "spikes",
+      "EvaTopoSpike[]",
+      "[]",
+      "Up to 6 signal spikes positioned by x/z or lat/lng, with an optional vertical scale gauge."
+     ],
+     [
+      "zones",
+      "EvaTopoZone[]",
+      "[]",
+      "Up to 8 polygon, circle, or radial regions draped onto the surface."
+     ],
+     [
+      "showZones",
+      "boolean",
+      "true",
+      "Show or hide zones without clearing them."
+     ],
+     [
+      "layers",
+      "EvaTopoLayer[]",
+      "[]",
+      "Stacked heatmap, contour, or grid layers floating above the base surface."
+     ],
+     [
+      "layerGap",
+      "number",
+      "1.45",
+      "Vertical spacing between stacked layers."
+     ],
+     [
+      "markers",
+      "EvaTopoMarker[]",
+      "[]",
+      "3D markers positioned by x/z or lat/lng."
+     ],
+     [
+      "showMarkers",
+      "boolean",
+      "true",
+      "Show or hide markers and their tooltips."
+     ],
+     [
+      "showLabels",
+      "boolean",
+      "true",
+      "Show or hide zone labels and the layer legend."
+     ],
+     [
+      "tooltip",
+      "\"hover\" | \"click\" | false",
+      "\"hover\"",
+      "Trigger mode for marker tooltips. Clicking pins the active marker."
+     ],
+     [
+      "view",
+      "\"3d\" | \"top\" | \"low\" | \"stack\"",
+      "—",
+      "Controlled camera preset. Use defaultView for uncontrolled state."
+     ],
+     [
+      "defaultView",
+      "\"3d\" | \"top\" | \"low\" | \"stack\"",
+      "\"3d\"",
+      "Initial camera preset."
+     ],
+     [
+      "onViewChange",
+      "(view: TopoViewPreset) => void",
+      "—",
+      "Called when the camera preset changes."
+     ],
+     [
+      "frame",
+      "boolean",
+      "false",
+      "Draw the perimeter frame and edge ticks around the map."
+     ],
+     [
+      "fullscreen",
+      "boolean",
+      "true",
+      "Show the fullscreen dialog toggle."
+     ],
+     [
+      "fullscreenFooter",
+      "ReactNode",
+      "—",
+      "Footer rendered inside the fullscreen dialog."
+     ],
+     [
+      "header",
+      "false | EvaTopoHeader",
+      "false",
+      "Header strip above the viewport."
+     ],
+     [
+      "controls",
+      "boolean",
+      "true",
+      "Show camera preset and zoom controls."
+     ],
+     [
+      "elevationRuler",
+      "boolean",
+      "false",
+      "Show the vertical elevation scale along the right edge."
+     ],
+     [
+      "telemetry",
+      "boolean",
+      "false",
+      "Show the camera azimuth and elevation readout."
+     ],
+     [
+      "height",
+      "number | string",
+      "520",
+      "Viewport height in pixels or CSS units."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-topo-map"
+ },
+ {
+  "kind": "blocks",
+  "slug": "sync-block",
+  "num": "43",
+  "title": "Sync Block",
+  "jp": "同期",
+  "description": "A synchronization dashboard: whether several repeating or streaming signals stay in step with a reference, and when one drifts past the limit. Replicas against a primary, clocks across a fleet, audio against video, workers in a training run. Built from the parts above on one clock.",
+  "usage": "import { EvaSyncBlock } from \"@/components/evangelion/sync/sync-block\"\nimport { syncPreset, useSyncModel, type SyncChannel } from \"@/components/evangelion/sync/model\"\n\n// what it is for: several signals that should move in step with a reference.\n// Each channel's offset is drawn three ways: where it lands on the ± scale\n// (EvaPhasePlot), how its wave sits on the reference (EvaScope), and its\n// history against the limit (EvaOffsetStrips), with EvaStatTile readouts and\n// an EvaStatusPlate, all on one useSyncModel clock.\nconst channels: SyncChannel[] = [\n  { id: \"a\", label: \"LINK 01\", target: 9, drift: 8 },\n  { id: \"b\", label: \"LINK 02\", target: -17, drift: -12, noise: 2 },\n  { id: \"c\", label: \"LINK 03\", target: 47, drift: 18 },\n]\n\n// scripted: every scenario change eases from where the channels are now\n<EvaSyncBlock channels={channels} scenario=\"drifting\" duration={6000} threshold={30} />\n\n// by alert level\n<EvaSyncBlock {...syncPreset(\"critical\")} />\n\n// controlled: exact offsets in degrees\n<EvaSyncBlock channels={channels} offsets={{ a: 2, b: -4, c: 36 }} />\n\n// your own layout from the parts: see the block's source in the code tab\nconst model = useSyncModel(channels, { scenario: \"drifting\" })",
+  "examples": [
+   {
+    "id": "minimal-plate-and-strips",
+    "title": "Minimal: plate and strips",
+    "desc": "With the header, readouts, plot and scope off, only the plate and strips remain."
+   },
+   {
+    "id": "controlled-replication-lag-as-phase",
+    "title": "Controlled: replication lag as phase",
+    "desc": "offsets reads replica lag as phase, where 360 degrees is one four-second checkpoint cycle."
+   },
+   {
+    "id": "lost-every-channel-slipping",
+    "title": "Lost: every channel slipping",
+    "desc": "The lost scenario over three seconds lets every channel drift off the reference."
+   }
+  ],
+  "api": [
+   {
+    "caption": "",
+    "rows": [
+     [
+      "channels",
+      "SyncChannel[]",
+      "—",
+      "One row per channel: { id, label, frequency?, amplitude?, phase?, noise?, target?, drift? }. frequency (Hz, defaults to the reference) shapes the scope trace and the ms readout; amplitude 0..1; phase is a fixed offset in degrees; noise is jitter in degrees (1.2); target is the offset the channel eases to when drifting or lost; drift is its slip rate in °/s once lost."
+     ],
+     [
+      "scenario",
+      "\"locked\" | \"drifting\" | \"lost\"",
+      "\"locked\"",
+      "Where the channels are heading. Locked: back to phase. Drifting: out to target. Lost: target, then slipping at drift °/s with 4× noise and a tangled scope. A change eases from the current state."
+     ],
+     [
+      "duration",
+      "number",
+      "6000",
+      "How long a scenario change takes, in ms. Under prefers-reduced-motion it is 0."
+     ],
+     [
+      "offsets",
+      "Record<string, number>",
+      "—",
+      "Controlled mode: the exact offset of each channel in degrees (wrapped to ±180). Overrides scenario and noise; the history still scrolls."
+     ],
+     [
+      "threshold",
+      "number",
+      "30",
+      "The limit in degrees. Past it a channel is out; past half of it, drifting. States change in steps with a small hysteresis so noise cannot make them chatter."
+     ],
+     [
+      "range",
+      "number",
+      "90",
+      "The ± scale of the plot axis and the strips, in degrees. Offsets beyond it pin to the edge."
+     ],
+     [
+      "frequency",
+      "number",
+      "1",
+      "Reference frequency in Hz, for converting degrees to ms."
+     ],
+     [
+      "history",
+      "number",
+      "12",
+      "Seconds of offset history in each strip (sampled every 50 ms)."
+     ],
+     [
+      "paused",
+      "boolean",
+      "false",
+      "Hold the current frame."
+     ],
+     [
+      "title / titleJp / source / meta",
+      "string | null",
+      "\"SYNCHRONIZATION\" / \"同期\" / \"KESTREL-04 · PHASE MONITOR\" / \"{n} CH · REF {f} Hz · LIMIT ±{t}°\"",
+      "The head. null hides each one."
+     ],
+     [
+      "showHeader / showReadouts / showPlot / showScope / showStrips",
+      "boolean",
+      "true",
+      "Drop whole sections. With only one of plot and scope, it takes the full width."
+     ],
+     [
+      "showStatus",
+      "boolean",
+      "true",
+      "The IN PHASE / PHASE DRIFT / OUT OF PHASE plate in the header. false keeps the title and source without it."
+     ],
+     [
+      "scopeAlarm / scopeAlarmJp",
+      "string | null",
+      "\"OUT OF PHASE\" / \"位相逸脱\"",
+      "The scope's alarm plate, drawn over its top left while a channel is past the limit. null hides it."
+     ],
+     [
+      "spread",
+      "number",
+      "1",
+      "Scales how far the channels fan apart when drifting or lost (their targets and slip). Around 2.5 the scope traces separate into distinct waves instead of a braid. Read live."
+     ],
+     [
+      "onStateChange",
+      "(reading: SyncReading) => void",
+      "—",
+      "Called when any channel's stepped state or the aggregate changes, with { ratio, worst: { id, label, offset, ms }, drift, fastest, out, state, states, offsets }."
+     ],
+     [
+      "useSyncModel(channels, options)",
+      "(SyncChannel[], SyncModelOptions) => SyncModel",
+      "—",
+      "The clock behind every part. Returns { channels, threshold, range, frequency, history, controlled, reading, subscribe, observe }. reading is React state, refreshed about 8 times a second and at once on a state change; subscribe(fn) gets every frame for drawing. Time comes from requestAnimationFrame and performance.now(); nothing runs offscreen or in a hidden tab."
+     ],
+     [
+      "syncPreset(level)",
+      "(level: \"standby\" | \"contact\" | \"critical\" | \"berserk\") => { channels, scenario, threshold, duration }",
+      "—",
+      "Six links and a scenario per level: locked; drifting, all inside the limit; drifting, two links past it; berserk, every link past it. Spread it into the block."
+     ],
+     [
+      "readouts",
+      "—",
+      "—",
+      "SYNC RATIO is the mean of max(0, cos offset): 100% in phase, 87% at the 30° limit, 0% at 90° or worse. WORST OFFSET is the channel furthest from the reference, in degrees and ms. DRIFT RATE is the fastest offset change over the last second."
+     ],
+     [
+      "EvaSyncChart",
+      "deprecated",
+      "—",
+      "The old name; an alias of EvaSyncBlock with the same props."
+     ]
+    ]
+   }
+  ],
+  "item": "eva-sync-block"
+ }
+]

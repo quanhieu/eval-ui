@@ -5,13 +5,15 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
     "lint": "eslint",
     "registry:build": "shadcn build",
     "upstream:check": "python3 -I scripts/check-upstream.py",
     "registry:generate": "python3 -I scripts/gen-registry-from-upstream.py .",
     "docs:components": "python3 -I scripts/gen-components-doc.py .",
-    "upstream:apply": "python3 -I scripts/apply-upstream.py"
+    "upstream:apply": "python3 -I scripts/apply-upstream.py",
+    "site:build": "shadcn build && python3 -I scripts/gen-demo-loaders.py . && next build",
+    "preview": "node scripts/serve-out.mjs 3000",
+    "demos:loaders": "python3 -I scripts/gen-demo-loaders.py ."
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -38,6 +40,7 @@
     "@vgpu/wgsl": "0.6.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "server-only": "^0.0.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },

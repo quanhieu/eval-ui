@@ -1,10 +1,18 @@
 import type { NextConfig } from "next";
 import { wgslTurbopackRule } from "@vgpu/wgsl/next";
 
+// Static export: `pnpm build` writes out/ (docs site + /r/*.json registry).
+// GitHub Pages serves a project site under /<repo>: set NEXT_PUBLIC_BASE_PATH=/<repo>.
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || undefined;
+
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "export",
+  basePath,
+  trailingSlash: true,
+  images: { unoptimized: true },
+  // Don't let `next dev` write AGENTS.md into the repo.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   turbopack: {
     rules: {
       "*.css": {

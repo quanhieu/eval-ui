@@ -51,13 +51,23 @@ curl -fsS -H "Authorization: token $GITHUB_TOKEN" \
 
 ## Cách 3: deploy app (Vercel hoặc server Node)
 
-Repo là một app Next.js, nên deploy bình thường (`pnpm build && pnpm start`, hoặc import repo vào Vercel). Registry nằm ở `https://<domain>/r/eva-{name}.json`, kèm trang chủ liệt kê lệnh cài, trang `/demo` và `/typeset`.
+Repo build ra site tĩnh (`pnpm site:build` → `out/`), nên host ở bất kỳ đâu phục vụ file tĩnh (Vercel, Netlify, Cloudflare Pages, S3, nginx). Registry nằm ở `https://<domain>/r/eva-{name}.json`, cùng với site docs/demo. Đặt `NEXT_PUBLIC_REGISTRY_URL=https://<domain>` khi build để lệnh cài trên site trỏ đúng host.
 
 Với Vercel, có thể bật Deployment Protection để chỉ người trong team truy cập; khi đó cần cấu hình header bypass trong `components.json` như cách 2.
 
-## Cách 4: GitHub Pages hoặc host tĩnh khác
+## Cách 4: GitHub Pages (site docs + registry)
 
-Chỉ cần phục vụ thư mục `public/` như file tĩnh. Ví dụ workflow GitHub Pages: deploy thư mục `public/` (không cần build Next.js), registry ở `https://OWNER.github.io/REPO/r/eva-{name}.json`.
+Repo có sẵn `.github/workflows/pages.yml`. Sau khi bạn tự push repo lên GitHub và chọn **Settings → Pages → Source: GitHub Actions**, mỗi lần push vào `main` workflow sẽ:
+
+1. `pnpm install --frozen-lockfile`
+2. `pnpm site:build` với `NEXT_PUBLIC_BASE_PATH=/<repo>` và `NEXT_PUBLIC_REGISTRY_URL=https://<owner>.github.io/<repo>`
+3. Deploy thư mục `out/`
+
+Kết quả: site ở `https://<owner>.github.io/<repo>/`, registry ở `https://<owner>.github.io/<repo>/r/eva-{name}.json`.
+
+Lưu ý: Pages của repo private chỉ có trên gói trả phí và site Pages thường **công khai** dù repo private. Nếu registry phải kín, dùng cách 2. Site có chữ "Evangelion" (nhãn hiệu của khara), cân nhắc trước khi công khai, xem [NOTICE.md](../NOTICE.md).
+
+Thử như Pages ở máy: `NEXT_PUBLIC_BASE_PATH=/eva-ui-registry pnpm site:build && NEXT_PUBLIC_BASE_PATH=/eva-ui-registry pnpm preview` rồi mở `http://localhost:3000/eva-ui-registry/`.
 
 ## Thử registry ở máy local
 

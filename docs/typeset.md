@@ -2,7 +2,7 @@
 
 Style cho văn bản dài (log, báo cáo, tài liệu) theo hệ chữ của EVA-UI.
 
-> **Lưu ý:** trang [Typeset](https://www.ff.bio/ui/evangelion/typeset) trên ff.bio là công cụ thử font của website. Stylesheet của nó (`eu-typeset-article`) **không có trong registry gốc**. Item `@eva/typeset` ở đây là file CSS viết riêng cho repo này (`registry/local/evangelion-typeset.css`), theo đúng thang chữ của trang đó. Xem trực tiếp ở trang `/typeset` khi chạy repo.
+> **Lưu ý:** trang [Typeset](https://www.ff.bio/ui/evangelion/typeset) trên ff.bio là công cụ thử font của website. Stylesheet của nó (`eu-typeset-article`) **không có trong registry gốc**. Item `@eva/typeset` ở đây là file CSS viết riêng cho repo này (`registry/local/evangelion-typeset.css`), theo đúng thang chữ của trang đó. Trang `/typeset` của site trong repo là bản dựng lại công cụ đó (đổi font, cỡ, giãn dòng, 5 bài mẫu, xuất CSS).
 
 ## Dùng trong 3 bước
 

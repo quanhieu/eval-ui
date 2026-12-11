@@ -15,7 +15,22 @@ Trang docs của EVA-UI ghi: *"Evangelion UI is released under the MIT License. 
 ## Phần do repo này thêm (không phải upstream)
 
 - `registry/local/` (item `eva-typeset`)
-- `app/`, `docs/`, `scripts/`, `review/` (ghi chú), `README.md`, `NOTICE.md`
+- `app/`, `site/`, `docs/`, `scripts/`, `review/` (ghi chú), `README.md`, `NOTICE.md`, `.github/`
+
+## Site docs/demo (`app/`, `site/`)
+
+Mã site (layout, CSS khung, playground, trang Overview/Typeset) viết riêng cho repo này, dựng lại bố cục và số đo của
+https://www.ff.bio/ui/evangelion. Một phần **nội dung** lấy từ chính trang docs đó (ngày 2026-12-11), lưu trong `site/content/`:
+
+- `docs.json`: chữ của các trang Introduction, Installation, Theming, Motion and Sound
+- `catalog.json`: tiêu đề, mô tả, tên ví dụ, bảng API của 43 trang component/block
+- `examples.json`: đoạn code hiển thị ở tab Code
+- `typeset-samples.json`: 5 bài mẫu của trang Typeset
+
+Một số quy tắc CSS của website gốc cũng được sao chép (không có trong registry): phần typeset article và dashboard Overview ở cuối `site/site.css`, và `site/demos/topo-map.css` (thanh điều khiển của demo Topo Map). Phần còn lại của `site/*.css` được viết tay dựa trên số đo computed style của trang gốc.
+
+Trang gốc ghi MIT cho **component**, nhưng không nêu giấy phép cho chữ và nội dung của website. Nếu site này được công khai ra ngoài
+tổ chức, nên hỏi tác giả (x.com/spaces_sc) hoặc viết lại phần chữ đó.
 - `registry.json` (sinh từ metadata upstream; liên kết ff.bio đổi thành `@eva/...`)
 
 ## Thương hiệu
