@@ -1,0 +1,235 @@
+diff -ru history/2026-12-11T1731Z/source/components/evangelion/post/post-engine.ts source/components/evangelion/post/post-engine.ts
+--- history/2026-12-11T1731Z/source/components/evangelion/post/post-engine.ts	2026-12-11 18:39:41.597320501 +0000
++++ source/components/evangelion/post/post-engine.ts	2026-12-11 18:39:11.765521004 +0000
+@@ -495,8 +495,10 @@
+   /** The open cover, if any: one that is laid out (a closed dialog keeps no box). */
+   let cover: HTMLElement | null = null;
+   const findCover = () => {
+-    const c = shell.querySelector<HTMLElement>(COVER);
+-    return c && c.getClientRects().length ? c : null;
++    // Check inside the shell first, then document-wide in case a dialog portals to document.body
++    const c =
++      shell.querySelector<HTMLElement>(COVER) ?? document.querySelector<HTMLElement>(COVER);
++    return c && c.isConnected && c.getClientRects().length ? c : null;
+   };
+ 
+   const capture = () => {
+@@ -579,9 +581,12 @@
+     // the canvases live in the layer, or in the open cover (see COVER)
+     const home = cover ?? layer;
+     if (lightCanvas.parentElement !== home) home.append(lightCanvas, shadeCanvas);
+-    // integer pixels, so grain and glow sit on the page's pixel grid
+-    const box = (cover ?? shell).getBoundingClientRect();
+-    const t = `translate3d(${Math.round(-box.left)}px, ${Math.round(-box.top - margin)}px, 0)`;
++    // integer pixels relative to the containing padding box, so grain and glow align sub-pixel exact
++    const target = cover ?? shell;
++    const box = target.getBoundingClientRect();
++    const ox = box.left + (cover ? cover.clientLeft : 0);
++    const oy = box.top + (cover ? cover.clientTop : 0);
++    const t = `translate3d(${Math.round(-ox)}px, ${Math.round(-oy - margin)}px, 0)`;
+     lightCanvas.style.transform = t;
+     shadeCanvas.style.transform = t;
+   };
+diff -ru history/2026-12-11T1731Z/source/components/evangelion/post/post-layer.tsx source/components/evangelion/post/post-layer.tsx
+--- history/2026-12-11T1731Z/source/components/evangelion/post/post-layer.tsx	2026-12-11 18:39:41.597276729 +0000
++++ source/components/evangelion/post/post-layer.tsx	2026-12-11 18:39:11.765501971 +0000
+@@ -1,9 +1,18 @@
+ "use client";
+ 
+ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+-import type { EvaTheme } from "../theme";
++import {
++  EvaPostProvider,
++  useEvaPost,
++  useOptionalEvaPost,
++  type EvaPostContextValue,
++  type EvaPostProviderProps,
++  type EvaTheme,
++} from "../theme";
+ import type { PostHandle, PostMode } from "./post-engine";
+ 
++export { EvaPostProvider, useEvaPost, type EvaPostContextValue, type EvaPostProviderProps };
++
+ const noSubscribe = () => () => {};
+ let warned = false;
+ const warnOnce = (msg: string, detail?: unknown) => {
+@@ -18,29 +27,38 @@
+ /**
+  * The vgpu post layer for the Modern and Mono themes: grain, a gentle
+  * vignette and bloom from the marked instruments, so the page reads as a
+- * photograph of a screen. Never drawn for Original. P switches it off and on
+- * (a clean frame for stills), `?post=0` starts with it off. Without WebGPU,
+- * or once the device is lost, nothing is mounted and the page is untouched.
++ * photograph of a screen. Never drawn for Original.
++ *
++ * Automatically consumes `EvaPostProvider` context when present (so any UI
++ * toggle and the `P` shortcut stay in sync globally), and falls back to local
++ * state (`?post=0` starts off) when used standalone. Without WebGPU, or once
++ * the device is lost, nothing is mounted and the page is untouched.
+  */
+ export function EvaPostLayer({ theme }: { theme: EvaTheme }) {
++  const postCtx = useOptionalEvaPost();
+   const fromQuery = useSyncExternalStore(
+     noSubscribe,
+     () => new URLSearchParams(window.location.search).get("post"),
+     () => null,
+   );
+-  const [toggled, setToggled] = useState<boolean | null>(null);
++  const [localToggled, setLocalToggled] = useState<boolean | null>(null);
+   const [failed, setFailed] = useState(false);
+-  const on = toggled ?? (fromQuery !== "0" && fromQuery !== "off");
++
++  const on = postCtx ? postCtx.enabled : (localToggled ?? (fromQuery !== "0" && fromQuery !== "off"));
+ 
+   useEffect(() => {
+     const onKey = (e: KeyboardEvent) => {
+       if (e.key !== "p" && e.key !== "P") return;
+       if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || isTyping(e.target)) return;
+-      setToggled((v) => !(v ?? on));
++      if (postCtx) {
++        postCtx.toggle();
++      } else {
++        setLocalToggled((v) => !(v ?? on));
++      }
+     };
+     window.addEventListener("keydown", onKey);
+     return () => window.removeEventListener("keydown", onKey);
+-  }, [on]);
++  }, [on, postCtx]);
+ 
+   if (theme === "original" || !on || failed) return null;
+   return <PostCanvases mode={theme} onFail={() => setFailed(true)} />;
+diff -ru history/2026-12-11T1731Z/source/components/evangelion/shell.tsx source/components/evangelion/shell.tsx
+--- history/2026-12-11T1731Z/source/components/evangelion/shell.tsx	2026-12-11 18:39:41.597408171 +0000
++++ source/components/evangelion/shell.tsx	2026-12-11 18:39:11.766517089 +0000
+@@ -1,6 +1,6 @@
+ import type { ReactNode } from "react";
+ import { evaFontVariables } from "./fonts";
+-import { EvaThemeProvider, type EvaTheme } from "./theme";
++import { EvaPostProvider, EvaThemeProvider, type EvaTheme } from "./theme";
+ import "./styles";
+ 
+ /**
+@@ -14,10 +14,12 @@
+  */
+ export function EvaShell({
+   theme = "original",
++  postProcessing = true,
+   className,
+   children,
+ }: {
+   theme?: EvaTheme;
++  postProcessing?: boolean;
+   className?: string;
+   children: ReactNode;
+ }) {
+@@ -27,9 +29,11 @@
+         className={className ? `eu-shell ${className}` : "eu-shell"}
+         data-theme={theme === "original" ? "amber" : theme}
+         data-fui={theme === "original" ? undefined : ""}
+-        data-halation={theme === "mono" ? "off" : "on"}
++        data-halation={!postProcessing || theme === "mono" ? "off" : "on"}
+       >
+-        <EvaThemeProvider value={theme}>{children}</EvaThemeProvider>
++        <EvaThemeProvider value={theme}>
++          <EvaPostProvider enabled={postProcessing}>{children}</EvaPostProvider>
++        </EvaThemeProvider>
+       </div>
+     </div>
+   );
+Only in source/components/evangelion/styles: evangelion-topo-map.css
+diff -ru history/2026-12-11T1731Z/source/components/evangelion/theme.tsx source/components/evangelion/theme.tsx
+--- history/2026-12-11T1731Z/source/components/evangelion/theme.tsx	2026-12-11 18:39:41.597417954 +0000
++++ source/components/evangelion/theme.tsx	2026-12-11 18:39:11.766535989 +0000
+@@ -1,6 +1,6 @@
+ "use client";
+ 
+-import { createContext, useContext } from "react";
++import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
+ 
+ /**
+  * Three looks for one set of components. The components, their markup and
+@@ -21,9 +21,9 @@
+ export type EvaTheme = "original" | "modern" | "mono";
+ 
+ export const EVA_THEMES: { id: EvaTheme; label: string }[] = [
+-  { id: "original", label: "ORIGINAL" },
+-  { id: "modern", label: "MODERN" },
+-  { id: "mono", label: "MONO" },
++  { id: "original", label: "Original" },
++  { id: "modern", label: "Modern" },
++  { id: "mono", label: "Mono" },
+ ];
+ 
+ /**
+@@ -169,3 +169,68 @@
+ const Ctx = createContext<EvaTheme>("original");
+ export const EvaThemeProvider = Ctx.Provider;
+ export const useEvaTheme = () => useContext(Ctx);
++
++// ---------------------------------------------------------------------------
++// Global Post-Processing Context (WebGPU bloom/grain/vignette + halation)
++// ---------------------------------------------------------------------------
++export const EVA_POST_COOKIE = "eva-post";
++
++export interface EvaPostContextValue {
++  /** Whether post-processing (WebGPU bloom/grain/vignette and halation) is enabled */
++  enabled: boolean;
++  setEnabled: (next: boolean) => void;
++  toggle: () => void;
++}
++
++const PostCtx = createContext<EvaPostContextValue | null>(null);
++
++export interface EvaPostProviderProps {
++  /** Controlled enabled state */
++  enabled?: boolean;
++  /** Initial state when uncontrolled (default true) */
++  defaultEnabled?: boolean;
++  /** Called whenever post-processing is toggled or changed */
++  onEnabledChange?: (next: boolean) => void;
++  children: ReactNode;
++}
++
++export function EvaPostProvider({
++  enabled: controlledEnabled,
++  defaultEnabled = true,
++  onEnabledChange,
++  children,
++}: EvaPostProviderProps) {
++  const [uncontrolledEnabled, setUncontrolledEnabled] = useState(defaultEnabled);
++  const enabled = controlledEnabled ?? uncontrolledEnabled;
++
++  const setEnabled = useCallback(
++    (next: boolean) => {
++      if (controlledEnabled === undefined) setUncontrolledEnabled(next);
++      onEnabledChange?.(next);
++    },
++    [controlledEnabled, onEnabledChange],
++  );
++
++  const toggle = useCallback(() => {
++    setEnabled(!enabled);
++  }, [enabled, setEnabled]);
++
++  const value = useMemo<EvaPostContextValue>(
++    () => ({ enabled, setEnabled, toggle }),
++    [enabled, setEnabled, toggle],
++  );
++
++  return <PostCtx.Provider value={value}>{children}</PostCtx.Provider>;
++}
++
++const FALLBACK_POST_CTX: EvaPostContextValue = {
++  enabled: true,
++  setEnabled: () => {},
++  toggle: () => {},
++};
++
++/** Read or toggle the global post-processing setting from anywhere inside an EvaPostProvider. */
++export const useEvaPost = (): EvaPostContextValue => useContext(PostCtx) ?? FALLBACK_POST_CTX;
++
++/** Internal hook that returns null when rendered outside any EvaPostProvider (for standalone EvaPostLayer fallback). */
++export const useOptionalEvaPost = (): EvaPostContextValue | null => useContext(PostCtx);
+Only in source/components/evangelion: topo-map.tsx
+Only in source: wgsl-env.d.ts

@@ -1,8 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import type { EvaTheme } from "../theme";
+import {
+  EvaPostProvider,
+  useEvaPost,
+  useOptionalEvaPost,
+  type EvaPostContextValue,
+  type EvaPostProviderProps,
+  type EvaTheme,
+} from "../theme";
 import type { PostHandle, PostMode } from "./post-engine";
+
+export { EvaPostProvider, useEvaPost, type EvaPostContextValue, type EvaPostProviderProps };
 
 const noSubscribe = () => () => {};
 let warned = false;
@@ -18,29 +27,38 @@ const isTyping = (t: EventTarget | null) =>
 /**
  * The vgpu post layer for the Modern and Mono themes: grain, a gentle
  * vignette and bloom from the marked instruments, so the page reads as a
- * photograph of a screen. Never drawn for Original. P switches it off and on
- * (a clean frame for stills), `?post=0` starts with it off. Without WebGPU,
- * or once the device is lost, nothing is mounted and the page is untouched.
+ * photograph of a screen. Never drawn for Original.
+ *
+ * Automatically consumes `EvaPostProvider` context when present (so any UI
+ * toggle and the `P` shortcut stay in sync globally), and falls back to local
+ * state (`?post=0` starts off) when used standalone. Without WebGPU, or once
+ * the device is lost, nothing is mounted and the page is untouched.
  */
 export function EvaPostLayer({ theme }: { theme: EvaTheme }) {
+  const postCtx = useOptionalEvaPost();
   const fromQuery = useSyncExternalStore(
     noSubscribe,
     () => new URLSearchParams(window.location.search).get("post"),
     () => null,
   );
-  const [toggled, setToggled] = useState<boolean | null>(null);
+  const [localToggled, setLocalToggled] = useState<boolean | null>(null);
   const [failed, setFailed] = useState(false);
-  const on = toggled ?? (fromQuery !== "0" && fromQuery !== "off");
+
+  const on = postCtx ? postCtx.enabled : (localToggled ?? (fromQuery !== "0" && fromQuery !== "off"));
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "p" && e.key !== "P") return;
       if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || isTyping(e.target)) return;
-      setToggled((v) => !(v ?? on));
+      if (postCtx) {
+        postCtx.toggle();
+      } else {
+        setLocalToggled((v) => !(v ?? on));
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [on]);
+  }, [on, postCtx]);
 
   if (theme === "original" || !on || failed) return null;
   return <PostCanvases mode={theme} onFail={() => setFailed(true)} />;

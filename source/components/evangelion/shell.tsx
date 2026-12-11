@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { evaFontVariables } from "./fonts";
-import { EvaThemeProvider, type EvaTheme } from "./theme";
+import { EvaPostProvider, EvaThemeProvider, type EvaTheme } from "./theme";
 import "./styles";
 
 /**
@@ -14,10 +14,12 @@ import "./styles";
  */
 export function EvaShell({
   theme = "original",
+  postProcessing = true,
   className,
   children,
 }: {
   theme?: EvaTheme;
+  postProcessing?: boolean;
   className?: string;
   children: ReactNode;
 }) {
@@ -27,9 +29,11 @@ export function EvaShell({
         className={className ? `eu-shell ${className}` : "eu-shell"}
         data-theme={theme === "original" ? "amber" : theme}
         data-fui={theme === "original" ? undefined : ""}
-        data-halation={theme === "mono" ? "off" : "on"}
+        data-halation={!postProcessing || theme === "mono" ? "off" : "on"}
       >
-        <EvaThemeProvider value={theme}>{children}</EvaThemeProvider>
+        <EvaThemeProvider value={theme}>
+          <EvaPostProvider enabled={postProcessing}>{children}</EvaPostProvider>
+        </EvaThemeProvider>
       </div>
     </div>
   );

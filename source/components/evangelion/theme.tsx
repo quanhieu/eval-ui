@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext } from "react";
+import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 
 /**
  * Three looks for one set of components. The components, their markup and
@@ -21,9 +21,9 @@ import { createContext, useContext } from "react";
 export type EvaTheme = "original" | "modern" | "mono";
 
 export const EVA_THEMES: { id: EvaTheme; label: string }[] = [
-  { id: "original", label: "ORIGINAL" },
-  { id: "modern", label: "MODERN" },
-  { id: "mono", label: "MONO" },
+  { id: "original", label: "Original" },
+  { id: "modern", label: "Modern" },
+  { id: "mono", label: "Mono" },
 ];
 
 /**
@@ -169,3 +169,68 @@ export const HARMONICS_SKIN: Record<EvaTheme, HarmonicsSkin> = {
 const Ctx = createContext<EvaTheme>("original");
 export const EvaThemeProvider = Ctx.Provider;
 export const useEvaTheme = () => useContext(Ctx);
+
+// ---------------------------------------------------------------------------
+// Global Post-Processing Context (WebGPU bloom/grain/vignette + halation)
+// ---------------------------------------------------------------------------
+export const EVA_POST_COOKIE = "eva-post";
+
+export interface EvaPostContextValue {
+  /** Whether post-processing (WebGPU bloom/grain/vignette and halation) is enabled */
+  enabled: boolean;
+  setEnabled: (next: boolean) => void;
+  toggle: () => void;
+}
+
+const PostCtx = createContext<EvaPostContextValue | null>(null);
+
+export interface EvaPostProviderProps {
+  /** Controlled enabled state */
+  enabled?: boolean;
+  /** Initial state when uncontrolled (default true) */
+  defaultEnabled?: boolean;
+  /** Called whenever post-processing is toggled or changed */
+  onEnabledChange?: (next: boolean) => void;
+  children: ReactNode;
+}
+
+export function EvaPostProvider({
+  enabled: controlledEnabled,
+  defaultEnabled = true,
+  onEnabledChange,
+  children,
+}: EvaPostProviderProps) {
+  const [uncontrolledEnabled, setUncontrolledEnabled] = useState(defaultEnabled);
+  const enabled = controlledEnabled ?? uncontrolledEnabled;
+
+  const setEnabled = useCallback(
+    (next: boolean) => {
+      if (controlledEnabled === undefined) setUncontrolledEnabled(next);
+      onEnabledChange?.(next);
+    },
+    [controlledEnabled, onEnabledChange],
+  );
+
+  const toggle = useCallback(() => {
+    setEnabled(!enabled);
+  }, [enabled, setEnabled]);
+
+  const value = useMemo<EvaPostContextValue>(
+    () => ({ enabled, setEnabled, toggle }),
+    [enabled, setEnabled, toggle],
+  );
+
+  return <PostCtx.Provider value={value}>{children}</PostCtx.Provider>;
+}
+
+const FALLBACK_POST_CTX: EvaPostContextValue = {
+  enabled: true,
+  setEnabled: () => {},
+  toggle: () => {},
+};
+
+/** Read or toggle the global post-processing setting from anywhere inside an EvaPostProvider. */
+export const useEvaPost = (): EvaPostContextValue => useContext(PostCtx) ?? FALLBACK_POST_CTX;
+
+/** Internal hook that returns null when rendered outside any EvaPostProvider (for standalone EvaPostLayer fallback). */
+export const useOptionalEvaPost = (): EvaPostContextValue | null => useContext(PostCtx);

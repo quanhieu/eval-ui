@@ -495,8 +495,10 @@ async function build(
   /** The open cover, if any: one that is laid out (a closed dialog keeps no box). */
   let cover: HTMLElement | null = null;
   const findCover = () => {
-    const c = shell.querySelector<HTMLElement>(COVER);
-    return c && c.getClientRects().length ? c : null;
+    // Check inside the shell first, then document-wide in case a dialog portals to document.body
+    const c =
+      shell.querySelector<HTMLElement>(COVER) ?? document.querySelector<HTMLElement>(COVER);
+    return c && c.isConnected && c.getClientRects().length ? c : null;
   };
 
   const capture = () => {
@@ -579,9 +581,12 @@ async function build(
     // the canvases live in the layer, or in the open cover (see COVER)
     const home = cover ?? layer;
     if (lightCanvas.parentElement !== home) home.append(lightCanvas, shadeCanvas);
-    // integer pixels, so grain and glow sit on the page's pixel grid
-    const box = (cover ?? shell).getBoundingClientRect();
-    const t = `translate3d(${Math.round(-box.left)}px, ${Math.round(-box.top - margin)}px, 0)`;
+    // integer pixels relative to the containing padding box, so grain and glow align sub-pixel exact
+    const target = cover ?? shell;
+    const box = target.getBoundingClientRect();
+    const ox = box.left + (cover ? cover.clientLeft : 0);
+    const oy = box.top + (cover ? cover.clientTop : 0);
+    const t = `translate3d(${Math.round(-ox)}px, ${Math.round(-oy - margin)}px, 0)`;
     lightCanvas.style.transform = t;
     shadeCanvas.style.transform = t;
   };
