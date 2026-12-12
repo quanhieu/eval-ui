@@ -275,8 +275,7 @@ body { min-height: 100vh; }
 .eu-site .eu-ts-switch-btn[aria-pressed="true"] { background: var(--eu-accent); color: var(--eu-accent-ink); }
 .eu-site .eu-ts-setup-body { display: flex; flex-direction: column; gap: 16px; padding: 12px; }
 .eu-site .eu-ts-step-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font: 700 12px/12px var(--eva-telop), sans-serif; letter-spacing: 1.2px; text-transform: uppercase; }
-.eu-site .eu-ts-code { margin: 0; padding: 10px 12px; border: 1px solid var(--eu-border-soft); background: var(--eu-surface-2); font: 400 12px/18px var(--eva-mono), monospace; white-space: pre; overflow-x: auto; }
-.eu-site .eu-ts-code code { font: inherit; }
+.eu-site .eu-ts-code { margin: 0; padding: 10px 12px; border: 1px solid var(--eu-border-soft); background: var(--eu-surface-2); font: 400 12px/1.5 var(--eva-mono), monospace; white-space: pre; overflow-x: auto; }
 
 /* the specimen article: the shipped .eu-typeset-article + .typeset-eva vars do the type */
 .eu-site .eu-ts-readout { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 9px 0; border-top: 1px solid var(--eu-border-soft); border-bottom: 1px solid var(--eu-border-soft); }
