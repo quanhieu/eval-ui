@@ -121,8 +121,8 @@ body { min-height: 100vh; }
 }
 .eu-site .eu-doc-tab:hover { color: var(--eu-ink); }
 .eu-site .eu-doc-tab[aria-selected="true"] { background: var(--eu-bg); color: var(--eu-accent); box-shadow: inset 0 -2px 0 var(--eu-accent); }
-.eu-site .eu-tab-cursor { font-size: 10px; line-height: 10px; visibility: hidden; color: var(--eu-accent); }
-.eu-site .eu-doc-tab[aria-selected="true"] .eu-tab-cursor { visibility: visible; }
+.eu-site .eu-tab-cursor { font-size: 10px; line-height: 10px; opacity: 0; color: var(--eu-accent); }
+.eu-site .eu-doc-tab[aria-selected="true"] .eu-tab-cursor { opacity: 1; }
 .eu-site .eu-copy-btn {
   padding: 5px 10px; border: 1px solid var(--eu-border); background: var(--eu-surface); color: var(--eu-accent);
   font: 400 11px/11px var(--eva-mono), monospace; cursor: pointer; white-space: nowrap;
@@ -134,7 +134,6 @@ body { min-height: 100vh; }
 .eu-site .eu-code-stage { padding: 20px 22px; overflow-x: auto; }
 .eu-site .eu-pre { margin: 0; color: var(--eu-ink); font: 400 12.5px/20px var(--eva-mono), monospace; white-space: pre; overflow-x: auto; }
 .eu-site .eu-pm-pre { flex: 1; min-width: 0; color: var(--eu-mint); overflow-x: auto; }
-.eu-site .eu-pre code { font: inherit; }
 .eu-site .eu-pm-tabs > .eu-doc-tabs-bar { padding-top: 4px; padding-bottom: 4px; }
 
 .eu-site .eu-doc-section { display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 80px; min-width: 0; }
@@ -169,11 +168,12 @@ body { min-height: 100vh; }
 .eu-site .eu-example { display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 80px; }
 .eu-site .eu-example .eu-doc-h3 { margin: 0; }
 .eu-site .eu-example-desc { margin: 0 0 6px !important; color: var(--eu-muted) !important; font: 400 12.5px/18.75px var(--eva-mono), monospace !important; }
-.eu-site .eu-props-table { width: 100%; border-collapse: collapse; font: 400 12.5px/17.5px var(--eva-mono), monospace; }
-.eu-site .eu-props-table th { padding: 9px 12px; background: var(--eu-surface-2); border-bottom: 1px solid var(--eu-border); color: var(--eu-accent); text-align: left; font: 700 12px/12px var(--eva-telop), sans-serif; letter-spacing: 0.96px; }
-.eu-site .eu-props-table td { padding: 9px 12px; border-bottom: 1px solid var(--eu-border-soft); color: var(--eu-ink); vertical-align: top; }
-.eu-site .eu-props-table td:first-child { color: var(--eu-accent); white-space: nowrap; }
-.eu-site .eu-props-table td:nth-child(2) { color: var(--eu-mint); }
+.eu-site .eu-props-table { width: 100%; border-collapse: collapse; font: 400 12.5px/1.4 var(--eva-mono), monospace; }
+.eu-site .eu-props-table th { padding: 9px 12px; background: var(--eu-surface-2); border-bottom: 1.5px solid var(--eu-border); color: var(--eu-accent); text-align: left; font: 700 12px/1 var(--eva-telop), sans-serif; letter-spacing: .08em; }
+.eu-site .eu-props-table td { padding: 9px 12px; border-bottom: 1px solid var(--eu-border-soft); }
+.eu-site .eu-props-table tr:last-child td { border-bottom: 0; }
+.eu-site .eu-props-table .eu-prop-name { color: var(--eu-accent); }
+.eu-site .eu-props-table .eu-prop-type { color: var(--eu-mint); }
 .eu-site .eu-pager { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; padding-top: 24px; border-top: 1px solid var(--eu-border-soft); }
 .eu-site .eu-pager-link {
   display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 0 14px; box-sizing: border-box;
@@ -469,5 +469,5 @@ body { min-height: 100vh; }
 @media (max-width: 640px) { .eu-site.eu-site .eu-brand-name, .eu-site.eu-site .eu-brand-jp { font-size: 17px; } }
 
 /* install note: reference renders it in the telop face, muted, 13/20 */
-.eu-site.eu-site .eu-install-note { margin: 0; color: var(--eu-muted); font-family: var(--eva-telop), sans-serif; font-size: 13px; font-weight: 460; line-height: 20px; }
-.eu-site.eu-site .eu-install-note .eu-inline-code { font-size: 0.92em; }
+.eu-site.eu-site.eu-site .eu-install-note { margin: 0; color: var(--eu-muted); font-family: var(--eva-telop), sans-serif; font-size: 13px; font-weight: 460; line-height: 20px; }
+.eu-site.eu-site.eu-site .eu-install-note .eu-inline-code { font-size: 0.92em; }

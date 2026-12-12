@@ -1,6 +1,18 @@
 // @ts-nocheck
 "use client";
 // Ported from the reference docs bundle (ff.bio/ui/evangelion): component demos and examples.
+import "@/registry/evangelion/styles/evangelion-alert-flash.css";
+import "@/registry/evangelion/styles/evangelion-area-chart.css";
+import "@/registry/evangelion/styles/evangelion-charts.css";
+import "@/registry/evangelion/styles/evangelion-connectors.css";
+import "@/registry/evangelion/styles/evangelion-emergency.css";
+import "@/registry/evangelion/styles/evangelion-flow.css";
+import "@/registry/evangelion/styles/evangelion-hex-field.css";
+import "@/registry/evangelion/styles/evangelion-meter.css";
+import "@/registry/evangelion/styles/evangelion-sync.css";
+import "@/registry/evangelion/styles/evangelion-system-map.css";
+import "@/registry/evangelion/styles/evangelion-topo-map.css";
+import "@/registry/evangelion/styles/evangelion-waveform.css";
 import * as G from "@ui-sdk/react/input";
 import * as K from "@ui-sdk/react/dialog";
 import * as L from "@ui-sdk/react/button";
@@ -1825,25 +1837,25 @@ const model = useSyncModel(channels, { scenario: "drifting" })`,
       }]
     }
   };
-  let nr = (0, ap.default)(() => import("./topo-map").then(m => m.FF.TopoMapDemo), {
+  let nr = (0, ap.default)(() => import("./topo-ff").then(m => m.TopoMapDemo), {
     ssr: false,
     loading: () => <div className="eu-tm" style={{
       minHeight: 540
     }} />
   });
-  let _Component21 = (0, ap.default)(() => import("./topo-map").then(m => m.FF.StackedLayersExample), {
+  let _Component21 = (0, ap.default)(() => import("./topo-ff").then(m => m.StackedLayersExample), {
     ssr: false,
     loading: () => <div className="eu-tm" style={{
       minHeight: 420
     }} />
   });
-  let _Component22 = (0, ap.default)(() => import("./topo-map").then(m => m.FF.LatencySurfaceExample), {
+  let _Component22 = (0, ap.default)(() => import("./topo-ff").then(m => m.LatencySurfaceExample), {
     ssr: false,
     loading: () => <div className="eu-tm" style={{
       minHeight: 420
     }} />
   });
-  let _Component23 = (0, ap.default)(() => import("./topo-map").then(m => m.FF.FlatDatumExample), {
+  let _Component23 = (0, ap.default)(() => import("./topo-ff").then(m => m.FlatDatumExample), {
     ssr: false,
     loading: () => <div className="eu-tm" style={{
       minHeight: 350
