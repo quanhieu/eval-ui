@@ -1,115 +1,165 @@
-# EVA-UI registry (self-hosted)
+# eval-ui
 
-Bản **EVA-UI đã review, đóng băng** trong một repo của team, phát hành dưới dạng **shadcn registry** tự host.
-Team cài component bằng shadcn CLI từ registry này thay vì từ ff.bio, nên mã nhận về luôn đúng bản đã kiểm tra.
+An unofficial, readable rebuild of **EVA-UI (Evangelion UI)**, based on
+**https://www.ff.bio/ui/evangelion**.
 
-- Upstream: https://www.ff.bio/ui/evangelion (MIT, xem [NOTICE.md](NOTICE.md))
-- 49 item upstream (41 component + block, nền, styles) + 1 item riêng của repo (`eva-typeset`)
-- Snapshot: 2026-12-11, khớp 100% với ff.bio lúc đóng băng (kiểm tra bằng `pnpm upstream:check`)
+The original is installed straight from ff.bio, where the files can change at any time and carry no version number.
+This repo puts the code on GitHub, so **you can read it, diff it and pin it before you install anything**.
+It contains the component source, a [shadcn](https://ui.shadcn.com) registry built from that source, and a rebuilt docs/demo site.
 
-## Dùng (cho người cài component)
+- **Docs and demos:** https://quanhieu.github.io/eval-ui/
+- **Original project:** https://www.ff.bio/ui/evangelion
+- **Original registry:** https://www.ff.bio/r/eva-all.json (an index of the components; `post` is separate, at https://www.ff.bio/r/eva-post.json)
+- **Snapshot date:** 2026-12-11. The original has changed since then, and this repo does not follow it automatically.
 
-1. Khai báo registry trong `components.json` của dự án (đổi `HOST`, xem [docs/hosting.md](docs/hosting.md)):
+> This project is not affiliated with or endorsed by the authors of EVA-UI, or by khara, Inc., the owner of the Evangelion trademark.
+> See [License and credits](#license-and-credits).
+
+## Check the code before you install
+
+`shadcn add` copies source files into your project, so it is worth reading them first.
+
+**1. Read the source.** Everything the registry can install comes from [`registry/`](registry/).
+The built JSON that the CLI downloads is committed in [`public/r/`](public/r/), and [`registry.json`](registry.json) lists the files and npm packages of each item.
+
+**2. Preview an install.** Once the registry is [configured](#install), these commands write nothing to your project:
+
+```bash
+pnpm dlx shadcn@latest view @eva/progress            # print the item, including its source
+pnpm dlx shadcn@latest add @eva/progress --dry-run   # list the files it would write
+```
+
+**3. Compare with the original.** Commit `6d639aa` holds the files exactly as downloaded from ff.bio. To see everything changed since:
+
+```bash
+git diff 6d639aa -- registry
+```
+
+To compare with what ff.bio serves today, run `pnpm upstream:check`. It only reads.
+
+**4. Pin a commit.** Point the registry at a commit you have reviewed, and the code cannot change under you:
+
+```json
+{
+  "registries": {
+    "@eva": "https://raw.githubusercontent.com/quanhieu/eval-ui/COMMIT_SHA/public/r/eva-{name}.json"
+  }
+}
+```
+
+### What to look for
+
+- **Network:** `topo-map.tsx` loads elevation tiles from a public AWS dataset (`elevation-tiles-prod.s3.amazonaws.com`). Use the `tileUrl` prop to change the source. `fonts.ts` uses `next/font/google`, which downloads fonts at build time.
+- **Browser storage and dynamic code:** a text search of `registry/` finds no `eval`, `new Function`, `fetch`, `XMLHttpRequest`, `WebSocket`, `localStorage` or `document.cookie`.
+- **npm packages:** `@ui-sdk/core` and `@ui-sdk/react` for many components, `@xyflow/react` for `flow`, `three` for `topo-map`, and `vgpu` for `post`.
+
+These notes are a starting point, not a security audit.
+
+## Install
+
+You need React 19, Tailwind CSS v4 and a project where `shadcn init` has been run. The components target the Next.js App Router. For Vite, Remix or Astro, see [docs/installation.md](docs/installation.md).
+
+1. Add the registry to your `components.json`, or use the pinned URL above:
 
    ```json
-   { "registries": { "@eva": "https://HOST/r/eva-{name}.json" } }
+   {
+     "registries": {
+       "@eva": "https://raw.githubusercontent.com/quanhieu/eval-ui/main/public/r/eva-{name}.json"
+     }
+   }
    ```
 
-2. Cài:
+2. Add a component:
 
    ```bash
-   pnpm dlx shadcn@latest add @eva/progress   # một component
-   pnpm dlx shadcn@latest add @eva/all        # tất cả
+   pnpm dlx shadcn@latest add @eva/progress   # one component
+   pnpm dlx shadcn@latest add @eva/all        # every component that ships source files
    ```
 
-3. Bọc giao diện trong `EvaShell`:
+3. Wrap your UI in `EvaShell`:
 
    ```tsx
    import { EvaShell } from "@/components/evangelion/shell";
    import { EvaProgress } from "@/components/evangelion/progress";
 
-   <EvaShell theme="original">
-     <EvaProgress label="UPLOAD KESTREL-04" value={62} showValue tone="amber" box />
-   </EvaShell>
+   export default function Page() {
+     return (
+       <EvaShell theme="original">{/* "original" | "modern" | "mono" */}
+         <EvaProgress label="UPLOAD KESTREL-04" value={62} showValue tone="amber" box />
+       </EvaShell>
+     );
+   }
    ```
 
-## Trang docs và demo (trong cùng repo)
+### Known issues
 
-Repo có sẵn một site docs dựng lại theo bố cục của ff.bio/ui/evangelion, chạy hoàn toàn từ mã trong `registry/`:
+- **`@eva/post` currently breaks `next build`** with TypeScript errors. It is optional and not part of `@eva/all`. For the original version, see https://www.ff.bio/r/eva-post.json.
+- **21 items install only the shared base.** Items such as `accordion`, `badge`, `button` and `dialog` are styled markup with no component file of their own. Copy the markup from the docs site.
 
-- **Overview** (`/`): dashboard tổng hợp nhiều component, đổi mức cảnh báo, đồng hồ, nút EMERGENCY.
-- **Docs** (`/docs/introduction`, `installation`, `theming`, `motion-and-sound`).
-- **Components** (`/components`, `/components/<slug>`, 42 trang): Preview/Code, playground, Installation CLI (pnpm/npm/bun) hoặc Manual, Usage, Examples, API Reference, mục lục "On this page", nút trước/sau.
-- **Blocks** (`/blocks/sync-block`), **Typeset** (`/typeset`): playground chữ, xuất CSS và code nạp font.
-- Thanh trên: tìm kiếm (⌘K / Ctrl+K), FX (phím P), theme Original/Modern/Mono (lưu cookie `eva-theme`, `eva-post`).
+## What differs from the original
 
-Site **không** nằm trong thứ shadcn phát hành: `shadcn add` chỉ lấy các item trong `registry.json` (thư mục `registry/`). `app/` và `site/` chỉ là website.
+The registry started as an exact copy of the ff.bio files. These 8 files have been changed since, all under `registry/evangelion/`:
 
-Nội dung chữ của các trang docs, code ví dụ trong tab Code và dữ liệu bảng API được lấy từ trang docs gốc (xem [NOTICE.md](NOTICE.md)); lệnh cài trỏ về host của bạn (`NEXT_PUBLIC_REGISTRY_URL`).
-
-## Tài liệu
-
-| Trang | Nội dung |
+| File | Change |
 |---|---|
-| [docs/installation.md](docs/installation.md) | Cài đặt, cấu hình `next.config.ts`, Vite/Remix/Astro, cài tay, gỡ lỗi |
-| [docs/theming.md](docs/theming.md) | 3 theme, token màu, lưu theme, post-processing, thêm theme mới |
-| [docs/motion-and-sound.md](docs/motion-and-sound.md) | Nhịp nháy, easing, giảm chuyển động, âm thanh `sfx` |
-| [docs/typeset.md](docs/typeset.md) | Style văn bản dài (`@eva/typeset`) |
-| [docs/components.md](docs/components.md) | Từng item: lệnh cài, npm dependency, file ghi vào dự án, ví dụ |
-| [docs/hosting.md](docs/hosting.md) | Host registry: GitHub raw ghim tag, repo private, Vercel, Pages |
-| [docs/updating.md](docs/updating.md) | Kiểm tra và lấy cập nhật từ ff.bio một cách có kiểm soát |
-| [review/README.md](review/README.md) | Kết quả rà soát bảo mật, snapshot gốc |
+| `post/post-engine.ts` | Replaced with code ported from the ff.bio site's built JavaScript. It is long and hard to read, so review it with extra care. |
+| `post/post-layer.tsx` | Adapted to that engine |
+| `styles/evangelion.css` | Countdown colors |
+| `styles/evangelion-themes.css` | Theme rules adjusted |
+| `styles/evangelion-alert-flash.css` | Reduced-motion rule added |
+| `styles/evangelion-sync.css` | Rules added to match the original site |
+| `styles/evangelion-system-map.css` | Rules added to match the original site |
+| `styles/evangelion-topo-map.css` | Rules added to match the original site |
 
-## Phát triển (cho người bảo trì repo)
+Two things were added:
+
+- `registry/evangelion/post/bloom-canvas.ts`, a small helper used by the replaced post engine.
+- `@eva/typeset`, a stylesheet for long-form text, in `registry/local/`.
+
+The docs site in `app/` and `site/` is a rebuild of the original's layout. Some of its demos, CSS and text come from the ff.bio site itself.
+`shadcn add` never installs anything from these two folders.
+
+## Develop
 
 ```bash
 pnpm install
-pnpm dev                  # http://localhost:3000: site docs + registry tại /r/
-pnpm site:build           # shadcn build → public/r, rồi xuất site tĩnh ra out/
-pnpm preview              # xem out/ ở http://localhost:3000
+pnpm dev          # docs site at http://localhost:3000, registry at /r/
+pnpm site:build   # build public/r/, then export the static site to out/
+pnpm preview      # serve out/ at http://localhost:3000
 ```
 
-Biến khi build (không bắt buộc):
-
-| Biến | Mặc định | Dùng cho |
-|---|---|---|
-| `NEXT_PUBLIC_REGISTRY_URL` | `http://localhost:3000` | URL hiện trong lệnh `shadcn add` trên site |
-| `NEXT_PUBLIC_BASE_PATH` | (trống) | Site nằm dưới đường dẫn con, ví dụ `/eva-ui-registry` trên GitHub Pages |
-
-| Lệnh | Việc |
+| Command | What it does |
 |---|---|
-| `pnpm registry:build` | Build `registry.json` → `public/r/*.json` (`shadcn build`) |
-| `pnpm registry:generate` | Sinh lại `registry.json` từ `review/registry-raw/` + `registry/local/items.json` |
-| `pnpm docs:components` | Sinh lại `docs/components.md` |
-| `pnpm upstream:check` | So với ff.bio (chỉ đọc) |
-| `pnpm upstream:apply DIR` | Áp dụng bản upstream đã lưu và đã review |
-| `pnpm build` | Xuất site tĩnh ra `out/` (gồm cả `/r/*.json` từ `public/`) |
-| `pnpm site:build` | `registry:build` + sinh `site/demos/loaders.ts` + `build` |
-| `pnpm preview` | Phục vụ `out/` để kiểm tra |
-| `pnpm demos:loaders` | Sinh lại `site/demos/loaders.ts` sau khi thêm demo |
+| `pnpm registry:build` | Build `registry.json` into `public/r/*.json` |
+| `pnpm upstream:check` | Compare with the live ff.bio registry (read-only) |
 
-Các script Python chỉ dùng thư viện chuẩn (Python 3.9+).
+| Build variable | Default | Purpose |
+|---|---|---|
+| `NEXT_PUBLIC_REGISTRY_URL` | `http://localhost:3000` | Registry host shown in the site's install commands |
+| `NEXT_PUBLIC_BASE_PATH` | empty | Subpath the site is served from, such as `/eval-ui` |
 
-## Cấu trúc
+The GitHub Pages workflow in `.github/workflows/pages.yml` sets both variables from the repo name.
+
+### Layout
 
 ```
-registry/
-  evangelion/            mã EVA-UI (upstream, nguyên vẹn)
-  wgsl-env.d.ts          (upstream)
-  local/                 item riêng của repo (eva-typeset)
-registry.json            khai báo 50 item cho shadcn build
-public/r/                registry đã build (commit vào git, đây là thứ được host)
-app/                     route của site docs (Overview, docs, components, blocks, typeset)
-site/                    mã site: shell (topbar/sidebar/search), trang docs, demo từng component,
-                         content/ (catalog, docs, code ví dụ, bài mẫu typeset), site.css
-.github/workflows/       pages.yml: build tĩnh và deploy GitHub Pages (chỉ chạy khi bạn push lên GitHub)
-docs/                    hướng dẫn
-scripts/                 sinh registry, so sánh và áp dụng upstream, sinh docs
-review/                  snapshot JSON gốc, hash, lịch sử, ví dụ từ docs gốc, ghi chú rà soát
+registry/evangelion/   component source, from EVA-UI
+registry/local/        items added by this repo
+registry.json          registry manifest
+public/r/              built registry JSON that the shadcn CLI downloads
+app/, site/            docs and demo site
+scripts/               maintenance scripts, such as the upstream comparison
+docs/                  guides
 ```
 
-## Đã kiểm tra
+Guides: [installation](docs/installation.md), [theming](docs/theming.md), [motion and sound](docs/motion-and-sound.md), [typeset](docs/typeset.md), [components](docs/components.md), [hosting](docs/hosting.md) and [updating](docs/updating.md).
 
-- 51 file trong `public/r/` giống từng byte với bản gốc trên ff.bio.
-- Cài vào một app Next.js mới qua `@eva/progress`, `@eva/all`, `@eva/post`: file nhận được trùng với `registry/`. Ngoại lệ là shadcn CLI tự bỏ comment đầu file ở `fonts.ts`, `sfx.ts`, `styles/index.ts`, cài từ ff.bio cũng vậy. App build thành công, không còn tham chiếu nào tới ff.bio.
-- Rà soát bảo mật: xem [review/README.md](review/README.md).
+## License and credits
+
+All credit for the design and the components goes to the authors of [EVA-UI](https://www.ff.bio/ui/evangelion).
+
+- **Components:** the original docs state that Evangelion UI is released under the MIT License. See [LICENSE](LICENSE).
+- **Docs site:** ff.bio does not state a license for its website text and code, parts of which are reused here. Do not assume the MIT License covers them. See [NOTICE.md](NOTICE.md).
+- **Trademark:** "Evangelion" is a trademark of its owner. The name is used here only to identify the original library.
+
+If you are an author of EVA-UI and want something credited differently or removed, please open an issue.

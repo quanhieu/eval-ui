@@ -1,6 +1,8 @@
 // @ts-nocheck
 /* Post-processing engine ported from the reference site build. */
 import * as bloomCanvas from "./bloom-canvas";
+
+/* Original: https://www.ff.bio */
 const __x: Record<string, any> = {};
 const __e = { i: () => bloomCanvas, s: (a: any[]) => { for (let i = 0; i < a.length; i += 3) __x[a[i]] = a[i + 2]; } };
 (function (e: any) {

@@ -1,16 +1,16 @@
 # Motion and Sound
 
-Một nhịp cho mọi lần nháy, ease-out cho mọi chuyển động, và âm thanh ngắn, không gây phiền.
+One beat for every blink, ease-out for every movement, and short, unobtrusive sounds.
 
-> Tương đương trang [Motion and Sound](https://www.ff.bio/ui/evangelion/docs/motion-and-sound) của bản gốc, đã đối chiếu với mã trong `registry/evangelion/`.
+> This matches the original [Motion and Sound](https://www.ff.bio/ui/evangelion/docs/motion-and-sound) page and was checked against the code in `registry/evangelion/`.
 
-## Nhịp (beat)
+## Beat
 
-Mọi hiệu ứng nháy, chớp, flash đều chạy theo `--eu-beat` (500 ms) hoặc gấp đôi. Các cảnh báo hiện cùng lúc vì vậy luôn đồng bộ, và không bao giờ vượt quá 3 lần chớp mỗi giây (ngưỡng an toàn cho người nhạy cảm với ánh sáng nhấp nháy).
+Every blink and flash runs on `--eu-beat` (500 ms) or twice that. Alerts shown together therefore stay in sync and never flash more than 3 times per second, the safety limit for people sensitive to flashing light.
 
-Giới hạn này được ép trong code chứ không chỉ là quy ước: `EvaAlertFlash` kẹp tần số ở `ALERT_FLASH_MAX_RATE` (3 Hz, trong `alert-flash.tsx`).
+The limit is enforced in code, not only by convention: `EvaAlertFlash` clamps its rate to `ALERT_FLASH_MAX_RATE` (3 Hz, in `alert-flash.tsx`).
 
-Khi tự viết hiệu ứng nháy, dùng cùng nhịp:
+Use the same beat for your own blinking effects:
 
 ```css
 .my-alarm {
@@ -22,13 +22,13 @@ Khi tự viết hiệu ứng nháy, dùng cùng nhịp:
 }
 ```
 
-## Easing và thời lượng
+## Easing and duration
 
-Mọi thứ xuất hiện hoặc phản hồi thao tác dùng `--eu-ease-out` (`cubic-bezier(0.23, 1, 0.32, 1)`): nhanh lúc đầu, dừng êm. Chuyển động giao diện ngắn, khoảng 100–200 ms. Chuỗi lớn hơn như lượt quét của Connectors hay đợt xâm nhập của Logic Flow chạy theo từng bước của nhịp, không dùng easing.
+Anything that appears or responds to input uses `--eu-ease-out` (`cubic-bezier(0.23, 1, 0.32, 1)`): fast at first, with a soft stop. Interface motion is short, about 100–200 ms. Larger sequences, such as the Connectors sweep or the Logic Flow intrusion, move in steps on the beat without easing.
 
-## Nhấn và hover
+## Press and hover
 
-Nút thu nhỏ còn 0.97 khi nhấn (cùng ease-out) để người dùng cảm nhận được thao tác; hàng và trigger rộng thu còn 0.99. Style hover đặt trong `(hover: hover) and (pointer: fine)`, để màn hình cảm ứng không bị kẹt trạng thái hover.
+Buttons shrink to 0.97 when pressed, with the same ease-out, so the press can be felt. Rows and wide triggers shrink to 0.99. Hover styles sit inside `(hover: hover) and (pointer: fine)`, so touch screens do not get stuck in a hover state.
 
 ```css
 .my-control {
@@ -45,30 +45,30 @@ Nút thu nhỏ còn 0.97 khi nhấn (cùng ease-out) để người dùng cảm 
 }
 ```
 
-## Giảm chuyển động
+## Reduced motion
 
-Mọi hiệu ứng đều có nhánh `prefers-reduced-motion: reduce`: bỏ chuyển động khi nhấn, bỏ transform lúc xuất hiện, giữ hiệu ứng đổi màu để vẫn thấy thay đổi trạng thái. Vòng lặp nháy bị tắt ở những chỗ stylesheet có nhánh giảm chuyển động. Các file CSS có nhánh này: `evangelion.css`, `evangelion-alert-flash.css`, `-charts`, `-connectors`, `-emergency`, `-flow`, `-meter`, `-sync`, `-topo-map`.
+Every effect has a `prefers-reduced-motion: reduce` branch. It removes press motion and entrance transforms, and keeps color changes so state changes stay visible. Blink loops stop wherever the stylesheet has a reduced-motion branch. The CSS files with this branch are `evangelion.css`, `evangelion-alert-flash.css`, `-charts`, `-connectors`, `-emergency`, `-flow`, `-meter`, `-sync` and `-topo-map`.
 
-## Âm thanh
+## Sound
 
-Âm thanh được tổng hợp bằng Web Audio API (`sfx.ts`), không có file âm thanh nào. **Mặc định tắt**: gọi `setSfxEnabled(true)` để bật. Trình duyệt có thể giữ audio context cho tới lần thao tác đầu tiên của người dùng. Mỗi âm dưới 200 ms và nhỏ.
+Sounds are synthesized with the Web Audio API (`sfx.ts`). There are no audio files. Sound is **off by default**: call `setSfxEnabled(true)` to turn it on. Browsers may hold the audio context until the user's first interaction. Each sound is quiet and shorter than 200 ms.
 
 ```tsx
 import { playSfx, setSfxEnabled } from "@/components/evangelion/sfx";
 
-setSfxEnabled(true); // âm thanh tắt cho tới khi gọi hàm này
+setSfxEnabled(true); // sound stays off until this is called
 playSfx("confirm");
 ```
 
-| Âm | Mô tả |
+| Sound | Description |
 |---|---|
-| `click` | Tiếng chirp đi xuống 40 ms khi nhấn. |
-| `select` | Hai âm ngắn đi lên khi đổi lựa chọn. |
-| `confirm` | Âm hai bậc đi lên khi một thao tác hoàn tất. |
-| `alert` | Tiếng buzz đi xuống khi bật cảnh báo, ví dụ khi Emergency mở với prop `sound`. |
-| `cut` | Tiếng tick 30 ms cho thay đổi trạng thái dứt khoát, như bật/tắt công tắc. |
+| `click` | A 40 ms falling chirp on press. |
+| `select` | Two short rising notes when a selection changes. |
+| `confirm` | A two-step rising tone when an action completes. |
+| `alert` | A falling buzz when an alert starts, for example when Emergency opens with the `sound` prop. |
+| `cut` | A 30 ms tick for a hard state change, such as flipping a switch. |
 
-Ví dụ một công tắc bật âm thanh cho người dùng:
+A sound toggle for your users:
 
 ```tsx
 "use client";

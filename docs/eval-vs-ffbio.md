@@ -1,25 +1,25 @@
-# Eval: site demo so với ff.bio/ui/evangelion
+# Eval: demo site compared with ff.bio/ui/evangelion
 
-Ngày đo: 2026-12-11. Viewport 1440×900, Chromium (Playwright). Ở mỗi phép đo, trang gốc và trang local được mở cùng lúc, với cùng cookie theme.
+Measured on 2026-12-11 at 1440×900 in Chromium (Playwright). For each measurement, the original and local pages were open at the same time with the same theme cookie.
 
-## 1. Khung preview của từng component (43 trang, 114 khung)
+## 1. Component preview frames (43 pages, 114 frames)
 
-Mỗi khung `.eu-preview-stage` (playground cùng các example) được chụp ở cả hai bên sau khi demo đã render xong.
+Each `.eu-preview-stage` frame (the playground and the examples) was captured on both sides after the demo had rendered.
 
-| Chỉ số | Kết quả |
+| Metric | Result |
 |---|---|
-| Khung có mặt ở cả hai bên | 114 / 114 |
-| Kích thước khung khớp (lệch ≤ 2×4 px) | 114 / 114 |
-| Tập class `eu-*` trong khung giống hệt | 113 / 114 (khung còn lại giống ≥ 0.9) |
-| Text tab Code giống hệt bản gốc | 114 / 114 |
-| Pixel diff (trung vị, p75, p90) | 0.7%, 2.7%, 7.5% |
-| Lỗi console | 0 |
+| Frames present on both sides | 114 / 114 |
+| Frame sizes match (within 2×4 px) | 114 / 114 |
+| Identical set of `eu-*` classes in the frame | 113 / 114 (the other is ≥ 0.9 similar) |
+| Code tab text identical to the original | 114 / 114 |
+| Pixel diff (median, p75, p90) | 0.7%, 2.7%, 7.5% |
+| Console errors | 0 |
 
-Các khung có pixel diff lớn nhất là topo-map (3D), waveform, connectors, hex-field và sync-block. Phần chênh lệch đến từ animation đang chạy ở pha khác nhau (sóng, sweep, nhấp nháy); bố cục, dữ liệu và nhãn vẫn giống nhau.
+The largest pixel diffs are in topo-map (3D), waveform, connectors, hex-field and sync-block. They come from animations caught in different phases (waves, sweeps, blinking). Layout, data and labels are the same.
 
-## 2. Trang tổng thể (pixel diff toàn trang và so computed style của từng phần tử)
+## 2. Whole pages (full-page pixel diff and per-element computed style comparison)
 
-| Trang | Original | Modern | Mono |
+| Page | Original | Modern | Mono |
 |---|---|---|---|
 | / (Overview) | 1.1% | 4.0% | ~4% |
 | /docs/introduction | 1.4% | 3.0% | 3.0% |
@@ -32,25 +32,25 @@ Các khung có pixel diff lớn nhất là topo-map (3D), waveform, connectors, 
 | /components/progress | 5.9% | 4.2% | 3.9% |
 | /blocks/sync-block | 8.2% | 5.4% | 5.2% |
 
-Những khác biệt còn lại đã biết:
+Known remaining differences:
 
-- Font chữ Nhật: bản gốc dùng một font tên `mincho` (bản subset riêng), còn ở đây là Shippori Mincho B1. Hình chữ gần như giống nhau.
-- Trang có demo động (progress, sync-block, overview) lệch chủ yếu do animation.
+- Japanese font: the original uses a font named `mincho` (a custom subset), while this site uses Shippori Mincho B1. The glyphs look almost the same.
+- Pages with moving demos (progress, sync-block, overview) differ mainly because of animation.
 - Topo Map:
-  - Polygon zone và địa hình Tokyo-3 được vẽ lại theo ảnh chụp.
-  - Ở example "flat", demo đi theo hình đang hiển thị trên trang gốc (SECTOR NE x=0.44, hình kim cương), trong khi tab Code của trang gốc ghi 0.34.
+  - The zone polygons and the Tokyo-3 terrain were redrawn from screenshots.
+  - In the "flat" example, the demo follows what the original page shows (SECTOR NE x=0.44, a diamond), while the original Code tab says 0.34.
 
-## 3. Flow đã test (bản build tĩnh, cả bản có basePath `/eva-ui`)
+## 3. Tested flows (static build, also with basePath `/eva-ui`)
 
-51 route đều trả về 200, không có lỗi console và không có request lỗi.
+All 51 routes returned 200, with no console errors and no failed requests.
 
-Các flow sau đều PASS:
-- Tìm kiếm: ⌘K/Ctrl+K mở hộp tìm kiếm, Enter điều hướng đến kết quả.
-- Tab Preview/Code; nút COPY đổi thành COPIED.
-- Tab pnpm/npm/bun; tab CLI/Manual.
-- Chuyển theme, theme được lưu vào cookie và giữ sau khi reload.
-- Bật/tắt FX bằng nút và bằng phím P, kèm cookie.
-- Điều hướng prev/next.
-- Typeset: các nút xoay vòng giá trị, chuyển giữa 5 bài mẫu.
-- Overview: đổi mức báo động; nút EMERGENCY mở overlay `EvaEmergency`.
-- Menu mobile.
+These flows all passed:
+- Search: ⌘K/Ctrl+K opens the search box, Enter goes to the result.
+- Preview/Code tabs; the COPY button changes to COPIED.
+- pnpm/npm/bun tabs; CLI/Manual tabs.
+- Theme switching: the theme is saved in a cookie and kept after a reload.
+- FX on/off with the button and the P key, saved in a cookie.
+- Previous/next navigation.
+- Typeset: the cycling value buttons and switching between the 5 samples.
+- Overview: changing the alert level; the EMERGENCY button opens the `EvaEmergency` overlay.
+- Mobile menu.

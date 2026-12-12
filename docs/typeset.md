@@ -1,26 +1,26 @@
 # Typeset
 
-Style cho văn bản dài (log, báo cáo, tài liệu) theo hệ chữ của EVA-UI.
+Styles for long-form text (logs, reports, documents) in the EVA-UI type system.
 
-> **Lưu ý:** trang [Typeset](https://www.ff.bio/ui/evangelion/typeset) trên ff.bio là công cụ thử font của website. Stylesheet của nó (`eu-typeset-article`) **không có trong registry gốc**. Item `@eva/typeset` ở đây là file CSS viết riêng cho repo này (`registry/local/evangelion-typeset.css`), theo đúng thang chữ của trang đó. Trang `/typeset` của site trong repo là bản dựng lại công cụ đó (đổi font, cỡ, giãn dòng, 5 bài mẫu, xuất CSS).
+> **Note:** the [Typeset](https://www.ff.bio/ui/evangelion/typeset) page on ff.bio is a font testing tool on the website. Its stylesheet (`eu-typeset-article`) is **not in the original registry**. The `@eva/typeset` item here is a CSS file written for this repo (`registry/local/evangelion-typeset.css`) that follows the type scale of that page. The `/typeset` page of this repo's site is a rebuild of the tool, with font, size and line-height controls, 5 sample texts and CSS export.
 
-## Dùng trong 3 bước
+## Use it in 3 steps
 
-**1. Cài**
+**1. Install**
 
 ```bash
 pnpm dlx shadcn@latest add @eva/typeset
 ```
 
-File được ghi vào `components/evangelion/styles/evangelion-typeset.css`.
+The file is written to `components/evangelion/styles/evangelion-typeset.css`.
 
-**2. Import CSS một lần** (layout hoặc trang)
+**2. Import the CSS once**, in a layout or page
 
 ```tsx
 import "@/components/evangelion/styles/evangelion-typeset.css";
 ```
 
-**3. Bọc nội dung** bên trong `EvaShell` (để có font và token màu):
+**3. Wrap your content** inside `EvaShell`, which provides the fonts and color tokens:
 
 ```tsx
 <EvaShell theme="original">
@@ -36,31 +36,31 @@ import "@/components/evangelion/styles/evangelion-typeset.css";
 </EvaShell>
 ```
 
-Font do `EvaShell` nạp sẵn (`fonts.ts`), không cần nạp thêm. Ngoài Next.js, đặt các biến `--eva-*` như trong [installation.md](installation.md#vite-remix-astro-và-setup-react-khác).
+`EvaShell` already loads the fonts (`fonts.ts`). Outside Next.js, set the `--eva-*` variables as shown in [installation.md](installation.md#vite-remix-astro-and-other-react-setups).
 
-## Tuỳ chỉnh
+## Customize
 
-Preset `.typeset-eva` là một bộ biến; ghi đè trên chính phần tử hoặc lớp cha:
+The `.typeset-eva` preset is a set of variables. Override them on the element itself or on a parent:
 
 ```css
 .typeset-eva {
-  --ts-heading: var(--eva-telop), sans-serif;    /* tiêu đề */
-  --ts-title: var(--eva-mincho), serif;          /* dòng kanji */
-  --ts-display: var(--eva-display), sans-serif;  /* số lớn */
-  --ts-body: var(--eva-serif), Georgia, serif;   /* thân bài */
-  --ts-mono: var(--eva-mono), monospace;         /* code, bảng */
+  --ts-heading: var(--eva-telop), sans-serif;    /* headings */
+  --ts-title: var(--eva-mincho), serif;          /* kanji line */
+  --ts-display: var(--eva-display), sans-serif;  /* large figures */
+  --ts-body: var(--eva-serif), Georgia, serif;   /* body text */
+  --ts-mono: var(--eva-mono), monospace;         /* code, tables */
   --ts-size: 15px;
   --ts-leading: 1.65;
-  --ts-flow: 1.25em;    /* khoảng cách giữa các khối */
-  --ts-measure: 70ch;   /* độ rộng dòng tối đa */
+  --ts-flow: 1.25em;    /* space between blocks */
+  --ts-measure: 70ch;   /* maximum line length */
 }
 ```
 
-Trong Modern và Mono, preset tự chuyển mọi font sang Geist / Geist Mono.
+In Modern and Mono, the preset switches every font to Geist or Geist Mono.
 
-## Thang chữ
+## Type scale
 
-| Vai trò | Class / thẻ | Font | Cỡ / độ đậm | Giãn chữ |
+| Role | Class / tag | Font | Size / weight | Letter spacing |
 |---|---|---|---|---|
 | Display | `.eu-ts-display` | League Gothic | 44 / 400 | 0.06em |
 | Title | `h1` | Barlow Condensed | 34 / 700 | 0.02em |
@@ -71,4 +71,4 @@ Trong Modern và Mono, preset tự chuyển mọi font sang Geist / Geist Mono.
 | Mono | `code`, `pre`, `table` | Share Tech Mono | 13 / 400 | 0 |
 | Numerals | `.eu-ts-figure b` | League Gothic | 64 / 400 | 0.04em |
 
-`fonts.ts` chỉ nạp Newsreader ở độ đậm 600 và 700, nên thân bài 400 sẽ dùng độ đậm gần nhất. Muốn đúng 400, thêm `"400"` vào `weight` của Newsreader trong `components/evangelion/fonts.ts`.
+`fonts.ts` loads Newsreader only in weights 600 and 700, so body text at 400 uses the nearest weight. For a true 400, add `"400"` to the Newsreader `weight` list in `components/evangelion/fonts.ts`.

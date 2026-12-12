@@ -1,12 +1,12 @@
 # Hosting
 
-Registry chỉ là các file JSON tĩnh trong `public/r/` (sinh bởi `pnpm registry:build`). Host ở đâu cũng được, miễn shadcn CLI tải được `https://HOST/r/eva-{name}.json`.
+The registry is a set of static JSON files in `public/r/`, built by `pnpm registry:build`. You can host it anywhere the shadcn CLI can download `https://HOST/r/eva-{name}.json`.
 
-`public/r/` **được commit vào git**, nên repo luôn có sẵn bản registry đã build.
+`public/r/` is **committed to git**, so the repo always contains a built registry.
 
-## Cách 1: GitHub raw, ghim theo tag (đơn giản và an toàn nhất)
+## Option 1: GitHub raw, pinned to a tag (simplest and safest)
 
-Sau khi push repo lên GitHub và tạo tag (ví dụ `v2026.12.11`), mọi người trỏ `components.json` vào đúng tag đó:
+Push the repo to GitHub and create a tag, such as `v2026.12.11`. Then point `components.json` at that tag:
 
 ```json
 {
@@ -16,11 +16,11 @@ Sau khi push repo lên GitHub và tạo tag (ví dụ `v2026.12.11`), mọi ngư
 }
 ```
 
-Ghim theo **tag** (thay vì `main`) nghĩa là nội dung không bao giờ đổi ngầm. Muốn lên bản mới thì đổi tag một cách có chủ đích. Đây chính là điều ff.bio không đảm bảo.
+Pinning to a **tag** instead of `main` means new commits do not change what you install. To move to a newer version, change the tag on purpose. ff.bio does not offer this. A commit SHA is stricter still, because a tag can be moved.
 
-## Cách 2: repo private trên GitHub
+## Option 2: private GitHub repo
 
-Dùng URL raw như cách 1, kèm token có quyền đọc repo (fine-grained token, quyền *Contents: Read-only* cho đúng repo này). shadcn CLI hỗ trợ khai báo registry dạng object có header, đọc biến môi trường từ `.env`:
+Use the raw URL from option 1 with a token that can read the repo (a fine-grained token with *Contents: Read-only* for this repo only). The shadcn CLI accepts a registry as an object with headers, and reads environment variables from `.env`:
 
 ```json
 {
@@ -36,47 +36,47 @@ Dùng URL raw như cách 1, kèm token có quyền đọc repo (fine-grained tok
 ```
 
 ```bash
-# .env.local (không commit)
+# .env.local (do not commit)
 GITHUB_TOKEN=github_pat_xxx
 ```
 
-Kiểm tra token hoạt động:
+Check that the token works:
 
 ```bash
 curl -fsS -H "Authorization: token $GITHUB_TOKEN" \
   https://raw.githubusercontent.com/OWNER/REPO/v2026.12.11/public/r/eva-ui.json | head -c 200
 ```
 
-> Tôi chưa chạy thử cách này với một repo private thật; hãy kiểm tra bằng lệnh `curl` trên trước khi phổ biến cho team.
+> This option has not been tested with a real private repo. Run the `curl` command above before rolling it out to a team.
 
-## Cách 3: deploy app (Vercel hoặc server Node)
+## Option 3: any static host (Vercel and others)
 
-Repo build ra site tĩnh (`pnpm site:build` → `out/`), nên host ở bất kỳ đâu phục vụ file tĩnh (Vercel, Netlify, Cloudflare Pages, S3, nginx). Registry nằm ở `https://<domain>/r/eva-{name}.json`, cùng với site docs/demo. Đặt `NEXT_PUBLIC_REGISTRY_URL=https://<domain>` khi build để lệnh cài trên site trỏ đúng host.
+The repo builds to a static site (`pnpm site:build` → `out/`), so any static file host works: Vercel, Netlify, Cloudflare Pages, S3 or nginx. The registry is served at `https://<domain>/r/eva-{name}.json`, next to the docs site. Set `NEXT_PUBLIC_REGISTRY_URL=https://<domain>` at build time so the install commands on the site use the right host.
 
-Với Vercel, có thể bật Deployment Protection để chỉ người trong team truy cập; khi đó cần cấu hình header bypass trong `components.json` như cách 2.
+On Vercel, Deployment Protection can limit access to your team. In that case, add the bypass header to `components.json` as in option 2.
 
-## Cách 4: GitHub Pages (site docs + registry)
+## Option 4: GitHub Pages (docs site and registry)
 
-Repo có sẵn `.github/workflows/pages.yml`. Sau khi bạn tự push repo lên GitHub và chọn **Settings → Pages → Source: GitHub Actions**, mỗi lần push vào `main` workflow sẽ:
+The repo includes `.github/workflows/pages.yml`. Push the repo to GitHub and choose **Settings → Pages → Source: GitHub Actions**. Each push to `main` then:
 
-1. `pnpm install --frozen-lockfile`
-2. `pnpm site:build` với `NEXT_PUBLIC_BASE_PATH=/<repo>` và `NEXT_PUBLIC_REGISTRY_URL=https://<owner>.github.io/<repo>`
-3. Deploy thư mục `out/`
+1. runs `pnpm install --frozen-lockfile`
+2. runs `pnpm site:build` with `NEXT_PUBLIC_BASE_PATH=/<repo>` and `NEXT_PUBLIC_REGISTRY_URL=https://raw.githubusercontent.com/<owner>/<repo>/main/public`, so the install commands on the site keep working if Pages is turned off
+3. deploys the `out/` folder
 
-Kết quả: site ở `https://<owner>.github.io/<repo>/`, registry ở `https://<owner>.github.io/<repo>/r/eva-{name}.json`.
+The site is then at `https://<owner>.github.io/<repo>/`, and the registry at `https://<owner>.github.io/<repo>/r/eva-{name}.json`.
 
-Lưu ý: Pages của repo private chỉ có trên gói trả phí và site Pages thường **công khai** dù repo private. Nếu registry phải kín, dùng cách 2. Site có chữ "Evangelion" (nhãn hiệu của khara), cân nhắc trước khi công khai, xem [NOTICE.md](../NOTICE.md).
+Pages for a private repo needs a paid plan, and the site is usually **public** even when the repo is private. If the registry must stay private, use option 2. The site shows the name "Evangelion", a trademark of khara, so read [NOTICE.md](../NOTICE.md) before you publish it.
 
-Thử như Pages ở máy: `NEXT_PUBLIC_BASE_PATH=/eva-ui-registry pnpm site:build && NEXT_PUBLIC_BASE_PATH=/eva-ui-registry pnpm preview` rồi mở `http://localhost:3000/eva-ui-registry/`.
+To try a Pages-style build locally, run `NEXT_PUBLIC_BASE_PATH=/eval-ui pnpm site:build && NEXT_PUBLIC_BASE_PATH=/eval-ui pnpm preview`, then open `http://localhost:3000/eval-ui/`.
 
-## Thử registry ở máy local
+## Try the registry locally
 
 ```bash
 pnpm registry:build
-pnpm dev                       # registry tại http://localhost:3000/r/
+pnpm dev                       # registry at http://localhost:3000/r/
 ```
 
-Trong dự án khác:
+In another project:
 
 ```json
 { "registries": { "@eva": "http://localhost:3000/r/eva-{name}.json" } }

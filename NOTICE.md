@@ -1,38 +1,73 @@
 # Notice
 
-## Nguồn gốc
+## Origin
 
-Mã trong `registry/evangelion/` và `registry/wgsl-env.d.ts` là **EVA-UI (Evangelion UI)**, tải nguyên vẹn từ registry công khai
-`https://www.ff.bio/r/eva-*.json` (trang chủ https://www.ff.bio/ui/evangelion) ngày 2026-12-11.
-Bản JSON gốc và hash nằm trong `review/registry-raw/` và `review/SHA256SUMS`.
+The code in `registry/evangelion/` and `registry/wgsl-env.d.ts` comes from **EVA-UI (Evangelion UI)**. It was downloaded from the public registry at
+`https://www.ff.bio/r/eva-*.json` (home page: https://www.ff.bio/ui/evangelion) on 2026-12-11.
+Commit `6d639aa` holds the files exactly as downloaded.
 
-## Giấy phép
+Since then, 8 files have been changed and `post/bloom-canvas.ts` has been added. See "What differs from the original" in [README.md](README.md).
+`registry/evangelion/post/post-engine.ts` is now code ported from the built JavaScript of the ff.bio website, not the file from the original registry.
 
-Trang docs của EVA-UI ghi: *"Evangelion UI is released under the MIT License. You can copy, modify, and use these components freely in personal, open-source, and commercial projects."* Đầu `shell.tsx` cũng ghi `License: MIT`.
+`registry.json` is generated from the original registry's metadata, with ff.bio links changed to `@eva/...`.
 
-> **Cần xác nhận:** trang gốc **không nêu tên người giữ bản quyền** và không có file LICENSE. Liên hệ công khai duy nhất trên trang là https://x.com/spaces_sc. Dòng `Copyright` trong `LICENSE` của repo này đang ghi chung là "Evangelion UI authors". Nên xác nhận tên chính xác với tác giả trước khi phân phối ra ngoài tổ chức.
+## License
 
-## Phần do repo này thêm (không phải upstream)
+The EVA-UI docs state: *"Evangelion UI is released under the MIT License. You can copy, modify, and use these components freely in personal, open-source, and commercial projects."* The header of `shell.tsx` also says `License: MIT`.
 
-- `registry/local/` (item `eva-typeset`)
-- `app/`, `site/`, `docs/`, `scripts/`, `review/` (ghi chú), `README.md`, `NOTICE.md`, `.github/`
+The original site does not name a copyright holder and has no LICENSE file, so the copyright line in this repo's [LICENSE](LICENSE) says "Evangelion UI authors".
 
-## Site docs/demo (`app/`, `site/`)
+## Third-party code: vgpu
 
-Mã site (layout, CSS khung, playground, trang Overview/Typeset) viết riêng cho repo này, dựng lại bố cục và số đo của
-https://www.ff.bio/ui/evangelion. Một phần **nội dung** lấy từ chính trang docs đó (ngày 2026-12-11), lưu trong `site/content/`:
+`registry/evangelion/post/post-engine.ts` and its built copy `public/r/eva-post.json` contain code from [vgpu](https://github.com/vercel-labs/vgpu), released under the MIT License:
 
-- `docs.json`: chữ của các trang Introduction, Installation, Theming, Motion and Sound
-- `catalog.json`: tiêu đề, mô tả, tên ví dụ, bảng API của 43 trang component/block
-- `examples.json`: đoạn code hiển thị ở tab Code
-- `typeset-samples.json`: 5 bài mẫu của trang Typeset
+```
+MIT License
 
-Một số quy tắc CSS của website gốc cũng được sao chép (không có trong registry): phần typeset article và dashboard Overview ở cuối `site/site.css`, và `site/demos/topo-map.css` (thanh điều khiển của demo Topo Map). Phần còn lại của `site/*.css` được viết tay dựa trên số đo computed style của trang gốc.
+Copyright (c) 2025 Vercel, Inc.
 
-Trang gốc ghi MIT cho **component**, nhưng không nêu giấy phép cho chữ và nội dung của website. Nếu site này được công khai ra ngoài
-tổ chức, nên hỏi tác giả (x.com/spaces_sc) hoặc viết lại phần chữ đó.
-- `registry.json` (sinh từ metadata upstream; liên kết ff.bio đổi thành `@eva/...`)
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-## Thương hiệu
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-"Evangelion" là thương hiệu của chủ sở hữu bộ anime (khara, Inc.). Repo này chỉ dùng tên như tên gọi của thư viện upstream. Nếu phát hành công khai (npm, GitHub public), nên đặt tên gói và repo không chứa "Evangelion".
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## Added by this repo
+
+- `registry/local/` (the `eva-typeset` item)
+- `app/`, `site/`, `docs/`, `scripts/`, `README.md`, `NOTICE.md` and `.github/`, except for the website code and text listed below
+
+## Docs and demo site (`app/`, `site/`)
+
+The site rebuilds the layout and measurements of https://www.ff.bio/ui/evangelion. Part of its code was written for this repo, and part was **ported from the built JavaScript of that website**:
+
+- `site/demos/ff.tsx`: component demos and examples
+- `site/demos/topo-ff.tsx`: the Topo Map and its demo
+
+Some of the **content** comes from the original docs pages (2026-12-11) and is stored in `site/content/`:
+
+- `docs.json`: text of the Introduction, Installation, Theming, and Motion and Sound pages
+- `catalog.json`: titles, descriptions, example names and API tables of the 43 component and block pages
+- `examples.json`: the code shown in the Code tabs
+- `typeset-samples.json`: the 5 sample texts of the Typeset page
+
+Some CSS rules were also copied from the original website: the typeset article, Overview dashboard and responsive rules at the end of `site/site.css`, and `site/demos/topo-map.css` (the controls of the Topo Map demo). The rest of `site/*.css` was written by hand from the original's computed styles.
+
+The original docs state the MIT License for the **components**. They do not state a license for the website's own code, text and content.
+
+## Trademark
+
+"Evangelion" is a trademark of its owner, khara, Inc. This repo uses the name only to identify the original library.

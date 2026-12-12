@@ -11,6 +11,8 @@ import {
 } from "../theme";
 import type { PostHandle, PostMode } from "./post-engine";
 
+/* Original: https://www.ff.bio */
+
 export { EvaPostProvider, useEvaPost, type EvaPostContextValue, type EvaPostProviderProps };
 
 const noSubscribe = () => () => {};

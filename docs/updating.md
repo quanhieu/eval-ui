@@ -1,54 +1,58 @@
-# Cập nhật từ upstream (ff.bio)
+# Updating from the original (ff.bio)
 
-Registry này là bản **đóng băng** của EVA-UI. ff.bio có thể đổi mã bất cứ lúc nào, không có số phiên bản: ngay trong ngày tạo repo đã thấy `eva-all` thêm `eva-topo-map`, còn `shell.tsx`, `theme.tsx`, `post/*` bị sửa. Quy trình dưới đây giúp bạn **quyết định** khi nào lấy thay đổi về, thay vì nhận ngầm.
+This registry is a **frozen** copy of EVA-UI. ff.bio can change its code at any time and has no version numbers. On the day this repo was created, `eva-all` gained `eva-topo-map`, and `shell.tsx`, `theme.tsx` and `post/*` were edited. The steps below let you **decide** when to take changes instead of receiving them silently.
 
-## 1. Kiểm tra (chỉ đọc)
+> The `review/` folder (original snapshot and hashes) exists only on the maintainer's machine and is not in git. Steps 1 and 2 work right after cloning. `pnpm registry:generate` and `pnpm docs:components` in step 3 need that folder.
+
+## 1. Check (read-only)
 
 ```bash
 pnpm upstream:check
 ```
 
-Script tải registry hiện tại trên ff.bio vào thư mục tạm, so với `registry/` và in ra:
-- item mới
-- file mới, file bị sửa, file bị xoá
-- dependency hoặc registry dependency đổi
+The script downloads the current ff.bio registry to a temporary folder, compares it with `registry/` and prints:
+- new items
+- new, changed and removed files
+- changed npm or registry dependencies
 
-Script **không ghi** gì vào repo. Mã thoát: `0` = giống hệt, `1` = có khác, `2` = lỗi tải.
+It **never writes** to the repo. Exit codes: `0` = identical, `1` = different, `2` = download error.
 
-## 2. Lưu bản upstream để review
+## 2. Save the upstream copy for review
 
 ```bash
 python3 -I scripts/check-upstream.py --save /tmp/eva-upstream
 ```
 
-Đọc các file JSON trong `/tmp/eva-upstream/`, đặc biệt:
-- npm dependency mới: ai phát hành? có script cài đặt không?
-- mã gọi mạng (`fetch`, `XMLHttpRequest`, `WebSocket`, `new Image().src`, URL `http`)
-- `eval`, `new Function`, đọc cookie hay `localStorage`, đoạn mã bị làm rối
+Read the JSON files in `/tmp/eva-upstream/`, and look closely at:
+- new npm dependencies: who publishes them, and do they have install scripts?
+- network calls (`fetch`, `XMLHttpRequest`, `WebSocket`, `new Image().src`, `http` URLs)
+- `eval`, `new Function`, cookie or `localStorage` access, and obfuscated code
 
-## 3. Áp dụng (sau khi đã review)
+## 3. Apply (after review)
 
 ```bash
-pnpm upstream:apply /tmp/eva-upstream    # ghi review/registry-raw/, registry/, review/SHA256SUMS
-pnpm registry:generate                   # sinh lại registry.json (gộp cả registry/local/items.json)
-pnpm registry:build                      # sinh lại public/r/
-pnpm docs:components                     # sinh lại docs/components.md
-git diff                                 # xem lại toàn bộ thay đổi
+pnpm upstream:apply /tmp/eva-upstream    # writes review/registry-raw/, registry/, review/SHA256SUMS
+pnpm registry:generate                   # regenerate registry.json (includes registry/local/items.json)
+pnpm registry:build                      # rebuild public/r/
+pnpm docs:components                     # regenerate docs/components.md
+git diff                                 # review every change
 ```
 
-Nếu đã tự sửa file nào trong `registry/evangelion/`, bước apply sẽ ghi đè. Dùng `git diff` hoặc `git add -p` để giữ lại phần sửa của bạn.
+The apply step overwrites any file you changed in `registry/evangelion/`. Use `git diff` or `git add -p` to keep your edits.
 
-## 4. Kiểm tra và phát hành
+`pnpm registry:generate` drops the `post/bloom-canvas.ts` entry from `eva-post`, because the original registry does not have that file. Put it back while this repo's post engine is in use.
+
+## 4. Verify and release
 
 ```bash
-pnpm build                # app vẫn build được (trang /demo dùng trực tiếp registry/evangelion)
+pnpm site:build           # the docs site must still build
 pnpm audit
 git commit -am "Update EVA-UI from upstream YYYY-MM-DD"
 git tag vYYYY.MM.DD
 ```
 
-Các dự án đang ghim tag cũ không bị ảnh hưởng cho tới khi chủ động đổi tag trong `components.json` (xem [hosting.md](hosting.md)).
+Projects pinned to an older tag are not affected until they change the tag in `components.json` (see [hosting.md](hosting.md)).
 
-## Sửa mã EVA-UI cho riêng team
+## Changing EVA-UI code in this repo
 
-Sửa trực tiếp trong `registry/evangelion/`, rồi `pnpm registry:build`. Thêm item mới của riêng team vào `registry/local/items.json` (xem `eva-typeset` làm mẫu), file đặt trong `registry/local/`. Lần sau `upstream:check` sẽ báo các file bạn đã sửa là "CHANGED", đó là bình thường.
+Edit the files in `registry/evangelion/`, then run `pnpm registry:build`. Add your own items to `registry/local/items.json`, using `eva-typeset` as an example, and put their files in `registry/local/`. The next `upstream:check` reports the files you edited as "CHANGED", which is expected.

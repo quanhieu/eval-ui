@@ -2,9 +2,9 @@
 # Nothing runs until this repo is pushed to GitHub and Pages is set to "GitHub Actions"
 # (Settings → Pages → Build and deployment → Source).
 #
-# The site is served at https://<owner>.github.io/<repo>/ and the registry at
-# https://<owner>.github.io/<repo>/r/<item>.json, so components.json in a consumer app uses:
-#   "registries": { "@eva": "https://<owner>.github.io/<repo>/r/eva-{name}.json" }
+# The site is served at https://<owner>.github.io/<repo>/. Its install commands use the registry
+# files committed in public/r/, so installs keep working if Pages is turned off:
+#   "registries": { "@eva": "https://raw.githubusercontent.com/<owner>/<repo>/main/public/r/eva-{name}.json" }
 name: Pages
 
 on:
@@ -35,7 +35,7 @@ jobs:
       - name: Build registry JSON and static site
         env:
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
-          NEXT_PUBLIC_REGISTRY_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          NEXT_PUBLIC_REGISTRY_URL: https://raw.githubusercontent.com/${{ github.repository }}/main/public
         run: pnpm site:build
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
