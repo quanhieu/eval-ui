@@ -335,3 +335,6 @@
   --af-field-alert: var(--af-ground);
   --af-ink: var(--af-word);
 }
+
+/* ---- ported from the reference stylesheet (eu-af*) ---- */
+@media (prefers-reduced-motion:reduce) { .eu-af *,.eu-af :before,.eu-af :after { animation:none!important } }

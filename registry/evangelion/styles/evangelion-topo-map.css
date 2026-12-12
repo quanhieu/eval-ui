@@ -766,3 +766,39 @@
     max-width: 196px;
   }
 }
+
+/* ---- ported from the reference stylesheet (eu-tm-*) ---- */
+.eu-tm-deck { border-top:1px solid var(--eu-border-soft);background:var(--eu-surface);flex-direction:column;width:100%;display:flex }
+.eu-tm-deck-row { border-bottom:1px solid var(--eu-border-soft);flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px;padding:8px 12px;display:flex }
+.eu-tm-deck-row:last-child { border-bottom:0 }
+.eu-tm-deck-group { flex-wrap:wrap;align-items:center;gap:8px;min-width:0;display:flex }
+.eu-tm-deck-label { width:62px;font:700 10px/1 var(--eva-mono), monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--eu-muted);flex-shrink:0 }
+.eu-tm-deck-group--right .eu-tm-deck-label { width:auto;margin-right:2px }
+.eu-tm-deck-toggles { flex-wrap:wrap;align-items:center;gap:6px;display:inline-flex }
+.eu-tm-deck .eu-seg { border-width:1px }
+.eu-tm-deck .eu-seg-item { letter-spacing:.06em;white-space:nowrap;align-items:center;height:28px;padding:0 10px;font-size:11px;display:inline-flex }
+.eu-tm-deck .eu-toggle { letter-spacing:.06em;white-space:nowrap;border-width:1px;align-items:center;height:28px;padding:0 10px;font-size:11px;display:inline-flex }
+.eu-tm-deck .eu-toggle[data-tone=red][data-pressed],.eu-tm-deck .eu-toggle[data-tone=red][aria-pressed=true] { border-color:var(--eu-alert);background:var(--eu-alert);color:#060405 }
+.eu-tm-deck-step { flex-wrap:nowrap;flex:240px;max-width:340px }
+.eu-tm-deck-step .eu-slider { min-width:120px }
+.eu-tm-deck-val { text-align:right;min-width:52px;font:600 11px/1 var(--eva-mono), monospace;font-variant-numeric:tabular-nums;letter-spacing:.04em;color:var(--eu-ink);white-space:nowrap }
+.eu-tm-deck-coords { flex-wrap:wrap;align-items:center;gap:8px;display:flex }
+.eu-tm-deck-field { font:600 10px/1 var(--eva-mono), monospace;letter-spacing:.08em;color:var(--eu-muted);align-items:center;gap:5px;display:inline-flex }
+.eu-tm-deck-field .eu-input { font-variant-numeric:tabular-nums;appearance:textfield;border-width:1px;height:28px;padding:0 7px;font-size:11px }
+.eu-tm-deck-field .eu-input::-webkit-outer-spin-button { -webkit-appearance:none;margin:0 }
+.eu-tm-deck-field .eu-input::-webkit-inner-spin-button { -webkit-appearance:none;margin:0 }
+.eu-tm-deck-coords .eu-btn { letter-spacing:.07em;white-space:nowrap;align-items:center;height:28px;padding:0 12px;font-size:11px;display:inline-flex }
+@media (max-width:720px) { .eu-tm-deck-row { gap:8px 12px;padding:9px 10px } }
+@media (max-width:720px) { .eu-tm-deck-label { width:auto } }
+@media (max-width:720px) { .eu-tm-deck-step { max-width:none } }
+.eu-shell[data-fui] .eu-tm-deck { border-top-color:var(--fx-line);background:#121216e6 }
+.eu-shell[data-fui] .eu-tm-deck-row { border-bottom-color:var(--fx-line) }
+.eu-shell[data-fui] .eu-tm-deck-label { font-family:var(--eva-geist-mono,var(--eva-mono)), monospace;font-size:9.5px;font-weight:500 }
+.eu-shell[data-fui] .eu-tm-deck-val { font-family:var(--eva-geist-mono,var(--eva-mono)), monospace;color:var(--fx-white);font-weight:500 }
+.eu-shell[data-fui] .eu-tm-deck .eu-seg { padding:2px }
+.eu-shell[data-fui] .eu-tm-deck .eu-seg-item { height:24px;font-family:var(--eva-geist-mono,var(--eva-mono)), monospace;letter-spacing:.04em;padding:0 8px;font-size:10px;font-weight:500 }
+.eu-shell[data-fui] .eu-tm-deck .eu-toggle { height:28px;font-family:var(--eva-geist-mono,var(--eva-mono)), monospace;letter-spacing:.04em;padding:0 8px;font-size:10px;font-weight:500 }
+.eu-shell[data-fui] .eu-tm-deck .eu-tm-deck-coords .eu-btn { height:28px;font-family:var(--eva-geist-mono,var(--eva-mono)), monospace;letter-spacing:.05em;padding:0 10px;font-size:10px;font-weight:500 }
+.eu-shell[data-fui] .eu-tm-deck .eu-tm-deck-field .eu-input { height:28px;font-family:var(--eva-geist-mono,var(--eva-mono)), monospace;padding:0 6px;font-size:10.5px }
+.eu-shell[data-fui] .eu-tm-deck .eu-toggle[data-tone=red][data-pressed],.eu-shell[data-fui] .eu-tm-deck .eu-toggle[data-tone=red][aria-pressed=true] { color:#ff6a52;background:#e8412538;border-color:#e84125 }
+.eu-shell[data-theme=mono] .eu-tm-deck .eu-toggle[data-tone=red][data-pressed],.eu-shell[data-theme=mono] .eu-tm-deck .eu-toggle[data-tone=red][aria-pressed=true] { color:#121212;background:#fff;border-color:#fff }

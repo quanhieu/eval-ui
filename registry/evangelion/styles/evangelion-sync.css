@@ -349,3 +349,8 @@
   .eu-shell :is(.eu-sync-phase, .eu-sync-scope) .eu-sync-num { font-size: 14px !important; }
   .eu-shell :is(.eu-sync-phase, .eu-sync-scope) .eu-sync-cap-jp { font-size: 13px !important; }
 }
+
+/* ---- ported from the reference stylesheet (eu-sync*) ---- */
+.eu-sync-row[data-state=out] .eu-sync-val,.eu-sync-row[data-state=out] .eu-sync-lbl { fill:var(--sy-out)!important }
+.eu-shell[data-fui] .eu-sync-axis,.eu-shell[data-fui] .eu-sync-tick { stroke:var(--fx-grey-mid);stroke-width:1px }
+.eu-shell[data-fui] .eu-sync-scope-frame,.eu-shell[data-fui] .eu-sync-grid[data-zero] { stroke:var(--fx-line-2);stroke-width:1px }

@@ -448,3 +448,8 @@
 .eu-shell[data-theme="mono"] .eu-sm-verdict[data-verdict="reject"] rect,
 .eu-shell[data-theme="mono"] .eu-sm-result[data-tone="fail"] rect { fill: #cfcfcf; stroke: #ffffff; }
 .eu-shell[data-theme="mono"] :is(.eu-sm-verdict[data-verdict="reject"] text, .eu-sm-result[data-tone="fail"] text) { fill: #0a0a0a; }
+
+/* ---- ported from the reference stylesheet (eu-sm-*) ---- */
+@media (hover:hover) { .eu-sm-slab:hover .eu-sm-slab-shape,.eu-sm-core:hover .eu-sm-core-shape { stroke:var(--sm-select) } }
+.eu-shell[data-fui] .eu-sm-slab[data-status=fail] .eu-sm-slab-label,.eu-shell[data-fui] .eu-sm-slab[data-status=fail] .eu-sm-slab-value { fill:var(--fx-white) }
+.eu-shell[data-theme=mono] .eu-sm-bar[data-state=severed] polygon,.eu-shell[data-theme=mono] .eu-sm-verdict[data-verdict=reject] rect,.eu-shell[data-theme=mono] .eu-sm-result[data-tone=fail] rect { fill:#cfcfcf;stroke:#fff }
