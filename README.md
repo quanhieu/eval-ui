@@ -29,10 +29,10 @@ pnpm dlx shadcn@latest view @eva/progress            # print the item, including
 pnpm dlx shadcn@latest add @eva/progress --dry-run   # list the files it would write
 ```
 
-**3. Compare with the original.** Commit `6d639aa` holds the files exactly as downloaded from ff.bio. To see everything changed since:
+**3. Compare with the original.** Commit `0194fcb` holds the files exactly as downloaded from ff.bio. To see everything changed since:
 
 ```bash
-git diff 6d639aa -- registry
+git diff 0194fcb -- registry
 ```
 
 To compare with what ff.bio serves today, run `pnpm upstream:check`. It only reads.

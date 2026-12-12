@@ -4,7 +4,7 @@
 
 The code in `registry/evangelion/` and `registry/wgsl-env.d.ts` comes from **EVA-UI (Evangelion UI)**. It was downloaded from the public registry at
 `https://www.ff.bio/r/eva-*.json` (home page: https://www.ff.bio/ui/evangelion) on 2026-12-11.
-Commit `6d639aa` holds the files exactly as downloaded.
+Commit `0194fcb` holds the files exactly as downloaded.
 
 Since then, 8 files have been changed and `post/bloom-canvas.ts` has been added. See "What differs from the original" in [README.md](README.md).
 `registry/evangelion/post/post-engine.ts` is now code ported from the built JavaScript of the ff.bio website, not the file from the original registry.

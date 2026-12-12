@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { BLOCKS, COMPONENTS, GUIDES, SECTIONS, entryHref } from "../lib/nav";
-import { PostToggle, ThemeSeg } from "./site-shell";
+import { PostToggle, SoundToggle, ThemeSeg } from "./site-shell";
 
 function Item({ href, active, num, name, jp }: { href: string; active: boolean; num?: string; name: string; jp?: string }) {
   return (
@@ -32,6 +32,7 @@ export function Sidebar({ pathname }: { pathname: string }) {
       <div className="eu-side-theme">
         <ThemeSeg />
         <PostToggle side />
+        <SoundToggle side />
       </div>
       <div className="eu-side-mobile">
         <div className="eu-side-section">SECTIONS</div>

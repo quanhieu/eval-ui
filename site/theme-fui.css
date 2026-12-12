@@ -20,3 +20,5 @@
 .eu-site.eu-site.eu-site[data-theme="mono"] .eu-post-toggle { border-color: rgba(255, 255, 255, 0.16); }
 .eu-site.eu-site.eu-site[data-fui] .eu-post-toggle--side { display: inline-flex; }
 .eu-site.eu-site.eu-site[data-fui][data-fui] .eu-doc-section .eu-inline-code { font-size: 0.92em; line-height: 1; }
+.eu-site.eu-site.eu-site[data-fui] .eu-post-toggle[aria-pressed="false"] .eu-post-dot { background: rgba(255, 255, 255, 0.2); }
+.eu-site.eu-site.eu-site[data-fui] .eu-post-toggle[aria-pressed="false"] { border-radius: 6px; }

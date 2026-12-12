@@ -5,13 +5,14 @@ import { usePathname } from "next/navigation";
 import { EvaShell } from "@/registry/evangelion/shell";
 import type { EvaTheme } from "@/registry/evangelion/theme";
 import { EvaPostLayer } from "@/registry/evangelion/post/post-layer";
+import { playSfx, setSfxEnabled } from "@/registry/evangelion/sfx";
 import { SECTIONS } from "../lib/nav";
 import { Sidebar } from "./sidebar";
 import { SearchDialog } from "./search";
 import { Icon } from "./icons";
 
-type SiteCtx = { theme: EvaTheme; setTheme: (t: EvaTheme) => void; post: boolean; setPost: (v: boolean) => void };
-const Ctx = createContext<SiteCtx>({ theme: "original", setTheme: () => {}, post: true, setPost: () => {} });
+type SiteCtx = { theme: EvaTheme; setTheme: (t: EvaTheme) => void; post: boolean; setPost: (v: boolean) => void; sound: boolean; setSound: (v: boolean) => void };
+const Ctx = createContext<SiteCtx>({ theme: "original", setTheme: () => {}, post: true, setPost: () => {}, sound: false, setSound: () => {} });
 export const useSite = () => useContext(Ctx);
 
 const THEMES: { id: EvaTheme; label: string }[] = [
@@ -61,6 +62,24 @@ export function PostToggle({ side = false }: { side?: boolean }) {
   );
 }
 
+export function SoundToggle({ side = false }: { side?: boolean }) {
+  const { sound, setSound } = useSite();
+  return (
+    <button
+      type="button"
+      className={side ? "eu-post-toggle eu-post-toggle--side" : "eu-post-toggle eu-sound-toggle"}
+      aria-pressed={sound}
+      aria-label={side ? undefined : "Sound"}
+      title={`Sound: ${sound ? "On" : "Off"}`}
+      onClick={() => setSound(!sound)}
+    >
+      <Icon name={sound ? "soundOn" : "soundOff"} size={13} />
+      <span className={side ? undefined : "eu-post-toggle-label"}>Sound</span>
+      <span className="eu-post-dot" aria-hidden="true" />
+    </button>
+  );
+}
+
 function layoutFor(path: string) {
   if (path === "/" || path === "") return "overview";
   if (path.startsWith("/typeset")) return "typeset";
@@ -71,6 +90,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const pathname = usePathname() || "/";
   const [theme, setThemeState] = useState<EvaTheme>("original");
   const [post, setPostState] = useState(true);
+  const [sound, setSoundState] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -82,6 +102,10 @@ export function SiteShell({ children }: { children: ReactNode }) {
     const t = q ?? parse(readCookie("eva-theme"));
     if (t) setThemeState(t);
     if (readCookie("eva-post") === "0") setPostState(false);
+    if (readCookie("eva-sound") === "1") {
+      setSfxEnabled(true);
+      setSoundState(true);
+    }
   }, []);
 
   const setTheme = useCallback((t: EvaTheme) => {
@@ -91,6 +115,12 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const setPost = useCallback((v: boolean) => {
     setPostState(v);
     writeCookie("eva-post", v ? "1" : "0");
+  }, []);
+  const setSound = useCallback((v: boolean) => {
+    setSfxEnabled(v);
+    setSoundState(v);
+    writeCookie("eva-sound", v ? "1" : "0");
+    playSfx("confirm"); // silent when turning off
   }, []);
 
   useEffect(() => {
@@ -117,7 +147,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const active = (match: string) => (match === "/" ? pathname === "/" : pathname.startsWith(match));
 
   return (
-    <Ctx.Provider value={{ theme, setTheme, post, setPost }}>
+    <Ctx.Provider value={{ theme, setTheme, post, setPost, sound, setSound }}>
       <EvaShell theme={theme} postProcessing={post} className="eu-site">
         <div className="eu-site-frame" data-layout={layout} data-menu={menuOpen ? "open" : undefined}>
           <EvaPostLayer theme={theme} />
@@ -158,6 +188,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
                 </button>
                 <span className="eu-top-sep" aria-hidden="true" />
                 <PostToggle />
+                <SoundToggle />
                 <div className="eu-top-theme">
                   <ThemeSeg />
                 </div>
