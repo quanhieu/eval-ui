@@ -1,6 +1,9 @@
 /* Hand-tuned Modern/Mono (FUI) chrome overrides, measured against ff.bio's computed styles. */
-.eu-site.eu-site[data-fui] .eu-main { padding: 24px 32px 80px; gap: 0; }
-.eu-site.eu-site[data-fui] .eu-site-frame[data-layout="docs"] .eu-main { padding: 40px 48px 80px; }
+.eu-site.eu-site[data-fui] .eu-main { gap: 0; }
+@media (min-width: 1024px) {
+  .eu-site.eu-site[data-fui] .eu-main { padding: 24px 32px 80px; }
+  .eu-site.eu-site[data-fui] .eu-site-frame[data-layout="docs"] .eu-main { padding: 40px 48px 80px; }
+}
 .eu-site.eu-site[data-fui] .eu-doc-section :is(p, ul, ol):not(.eu-preview-stage *) {
   font: 400 15px/25.5px var(--eva-geist), ui-sans-serif, system-ui, sans-serif;
   color: color-mix(in srgb, var(--eu-ink) 82%, transparent);

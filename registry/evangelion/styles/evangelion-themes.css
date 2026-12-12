@@ -897,41 +897,16 @@ body:has(.eu-shell[data-fui]) ::selection {
    The layer spans the whole shell and clips; its two canvases cover the
    viewport plus a margin and are moved to the scroll position each frame.
    No z-index on the layer itself, so the screen blend reaches the page. */
-.eu-shell:has(> .eu-post) {
-  position: relative;
-}
-.eu-post {
-  position: absolute;
-  inset: 0;
-  overflow: clip;
-  pointer-events: none;
-}
-.eu-post-light,
-.eu-post-shade {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 60;
-  display: block;
-  pointer-events: none;
-  visibility: hidden;
-}
-.eu-post[data-ready] > canvas {
-  visibility: visible;
-}
+.eu-shell:has(> .eu-post) { position: relative; }
+.eu-post { pointer-events: none; position: absolute; inset: 0; overflow: clip; }
+.eu-post-light { z-index: 60; pointer-events: none; mix-blend-mode: screen; visibility: hidden; display: block; position: absolute; top: 0; left: 0; }
+.eu-post-vignette, .eu-post-grain { z-index: 60; pointer-events: none; visibility: hidden; position: fixed; }
+.eu-post-vignette { background: radial-gradient(circle, #0000 35%, #00000007 50%, #00000017 65%, #0000002c 80%, #00000039 92%, #0000003d 100%); inset: 0; }
+.eu-post-grain { will-change: transform; background-repeat: repeat; background-size: 256px 256px; inset: -128px; }
+.eu-post[data-ready] > :is(.eu-post-light, .eu-post-vignette, .eu-post-grain) { visibility: visible; }
 /* moved into an open fullscreen overlay (data-bloom-cover), above its contents */
-[data-bloom-cover] > :is(.eu-post-light, .eu-post-shade) {
-  z-index: 2147483600;
-  visibility: visible;
-}
-.eu-post-light {
-  mix-blend-mode: screen;
-}
-@media print {
-  .eu-post {
-    display: none;
-  }
-}
+[data-bloom-cover] > :is(.eu-post-light, .eu-post-vignette, .eu-post-grain) { z-index: 2147483600; visibility: visible; }
+@media print { .eu-post, .eu-post-vignette, .eu-post-grain { display: none; } }
 
 /* mono: the card's warm paper whites go neutral */
 .eu-shell[data-theme="mono"] .eu-ep-sub {

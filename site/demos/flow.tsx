@@ -83,3 +83,6 @@ export const examples = {
     </div>
   ),
 };
+
+/** named parts the reference docs module loads lazily */
+export const FF = { FlowDemo: Playground };

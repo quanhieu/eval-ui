@@ -86,14 +86,16 @@ function PostCanvases({ mode, onFail }: { mode: PostMode; onFail: () => void }) 
     // fresh canvases per run: a canvas keeps the WebGPU context of the
     // device that configured it, so a remount never shares one
     const a = document.createElement("canvas");
-    const b = document.createElement("canvas");
+    const b = document.createElement("div");
+    const g = document.createElement("div");
     a.className = "eu-post-light";
-    b.className = "eu-post-shade";
-    l.append(a, b);
+    b.className = "eu-post-vignette";
+    g.className = "eu-post-grain";
+    l.append(a, b, g);
     let cancelled = false;
     void import("./post-engine")
       .then(({ startPost }) =>
-        startPost(l, a, b, modeRef.current, (reason) => {
+        startPost(l, a, b, g, modeRef.current, (reason) => {
           warnOnce(`GPU device lost (${reason})`);
           failRef.current();
         }),
@@ -113,6 +115,7 @@ function PostCanvases({ mode, onFail }: { mode: PostMode; onFail: () => void }) 
       handle.current = null;
       a.remove();
       b.remove();
+      g.remove();
     };
   }, []);
 

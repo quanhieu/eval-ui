@@ -1,140 +1,404 @@
 "use client";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+// Overview dashboard: same state model as the reference page (ff.bio/ui/evangelion).
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { EvaCountdownDigits } from "@/registry/evangelion/seven-seg";
-import { EvaConnectors, connectorsPreset } from "@/registry/evangelion/connectors";
-import { EvaAtFieldMonitor } from "@/registry/evangelion/hex-field";
+import { EvaConnectors, connectorsPreset, useConnectorsAutoplay, CONNECTORS_TOTAL } from "@/registry/evangelion/connectors";
+import { EvaHexField } from "@/registry/evangelion/hex-field";
 import { EvaSyncBlock, syncPreset } from "@/registry/evangelion/sync";
-import { EvaBarChart } from "@/registry/evangelion/bar-chart";
+import { EvaBarChart, BAR_SHIFT } from "@/registry/evangelion/bar-chart";
 import { EvaAreaChart, areaDays } from "@/registry/evangelion/area-chart";
 import { EvaWaveform } from "@/registry/evangelion/waveform";
 import { EvaLevelBars } from "@/registry/evangelion/level-bars";
 import { EvaProgress } from "@/registry/evangelion/progress";
+import { EvaMeter } from "@/registry/evangelion/meter";
 import { EvaSystemMap, systemMapTriad } from "@/registry/evangelion/system-map";
-import { EvaEmergency } from "@/registry/evangelion/emergency";
+import { EvaEmergencyTrigger } from "@/registry/evangelion/emergency";
+import { playSfx } from "@/registry/evangelion/sfx";
 import { SegmentedControl, SegmentedControlItem } from "@ui-sdk/react/segmented-control";
 import { Checkbox, CheckboxGroup, CheckboxIndicator } from "@ui-sdk/react/checkbox";
-import { Button } from "@ui-sdk/react/button";
 import { COMPONENTS } from "../lib/nav";
 
 type Alert = "standby" | "contact" | "critical" | "berserk";
-const ALERTS: { id: Alert; label: string; tone?: string }[] = [
-  { id: "standby", label: "STANDBY", tone: "mint" },
-  { id: "contact", label: "PATTERN BLUE" },
-  { id: "critical", label: "CRITICAL", tone: "alert" },
-  { id: "berserk", label: "BERSERK 400%", tone: "alert" },
-];
-const LEVEL = { standby: 0, contact: 1, critical: 2, berserk: 3 } as const;
-const TEMPOS = ["stop", "slow", "normal", "racing", "danger"] as const;
-type Tempo = (typeof TEMPOS)[number];
+type Power = "internal" | "external";
+type Tempo = "stop" | "slow" | "normal" | "racing" | "danger";
+type Tone = "mint" | "red" | "amber";
 
-const hours = Array.from({ length: 24 }, (_, i) => ({
-  hour: String(i).padStart(2, "0"),
-  core: Math.round(40 + 30 * Math.sin(i / 3) + (i % 5) * 6 + (i > 17 ? 40 : 0)),
-}));
-const days = areaDays(30, 11).map((d, i) => ({
-  day: `D-${String(30 - i).padStart(2, "0")}`,
-  external: Math.round(Number(Object.values(d)[1]) * 1.4),
-  internal: Math.round(Number(Object.values(d)[2] ?? Object.values(d)[1]) * 0.9),
-}));
-const SECTORS = [
-  ["K4-01", "CRANIAL / A10 LINK", 57.4, 90],
-  ["K4-03", "PORT RESTRAINT PYLON", 111.3, 49],
-  ["K4-05", "STERNAL BIO-CORE", 126.7, 55],
-  ["K4-06", "THORACIC LCL DUCT", 67.7, 75],
-  ["K4-08", "PELVIC GIMBAL SERVO", 41.8, 91],
-] as const;
+const TRIM: Record<Alert, number> = { standby: 4, contact: 9, critical: 12, berserk: 31 };
+const COUNTER: Record<Alert, number> = { standby: 38, contact: 61, critical: 74, berserk: 96 };
+const DAYS = areaDays(30);
+const STATUS: Record<Alert, { label: string; value: string; tone?: Tone }[]> = {
+  standby: [{ label: "SOURCE", value: "UMBILICAL", tone: "mint" }, { label: "HEAT", value: "NOMINAL" }],
+  contact: [{ label: "SOURCE", value: "UMBILICAL" }, { label: "HEAT", value: "RISING" }],
+  critical: [{ label: "SOURCE", value: "INTERNAL" }, { label: "HEAT", value: "CRITICAL", tone: "red" }],
+  berserk: [{ label: "SOURCE", value: "SURGE", tone: "red" }, { label: "LIMITER", value: "RELEASED", tone: "red" }],
+};
+const PRESET: Record<Alert, [Power, Tempo]> = {
+  standby: ["external", "slow"],
+  contact: ["external", "normal"],
+  critical: ["internal", "racing"],
+  berserk: ["internal", "danger"],
+};
 const CHECKS = [
-  ["lcl", "LCL Entry Plug Pressurized", "LCL注水"],
-  ["a10", "A10 Synapse Bridge Online", "神経接続"],
-  ["armor", "GeoFront Armor Plates Raised", "隔壁封鎖"],
-  ["bolts", "Release Restraint Bolts", "制限解除"],
+  { id: "lcl", jp: "LCL注水", label: "LCL Entry Plug Pressurized" },
+  { id: "a10", jp: "神経接続", label: "A10 Synapse Bridge Online" },
+  { id: "barrier", jp: "隔壁封鎖", label: "GeoFront Armor Plates Raised" },
+  { id: "limiter", jp: "制限解除", label: "Release Restraint Bolts" },
 ];
 
-function DocsCrumb({ slug }: { slug: string }) {
-  const router = useRouter();
-  if (!COMPONENTS.some((c) => c.slug === slug)) return null;
+function useVisible<T extends Element>() {
+  const ref = useRef<T>(null);
+  const [vis, setVis] = useState(true);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver((e) => setVis(e[0]?.isIntersecting ?? true), { threshold: 0.02 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return [ref, vis] as const;
+}
+
+function Countdown({ alert, power, tempo, onPower, onTempo }: { alert: Alert; power: Power; tempo: Tempo; onPower: (p: Power) => void; onTempo: (t: Tempo) => void }) {
+  const [left, setLeft] = useState(292.44);
+  const [ref, vis] = useVisible<HTMLDivElement>();
+  const visRef = useRef(vis);
+  visRef.current = vis;
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      if (document.hidden || !visRef.current) return;
+      setLeft((v) => {
+        if (alert === "berserk") return 0;
+        if (power === "external") return Math.min(340, v + 0.3);
+        const rate = tempo === "stop" ? 0 : tempo === "slow" ? 0.45 : tempo === "normal" ? 1 : tempo === "racing" ? 1.35 : 2.6;
+        const n = v - 0.05 * rate;
+        return n <= 0 ? 299.99 : n;
+      });
+    }, 50);
+    return () => window.clearInterval(id);
+  }, [alert, power, tempo]);
+  const mins = String(Math.floor(left / 60));
+  const rest = left - 60 * Math.floor(left / 60);
+  const secs = String(Math.floor(rest)).padStart(2, "0");
+  const centis = String(Math.floor((rest - Math.floor(rest)) * 100)).padStart(2, "0");
   return (
-    <button type="button" className="eu-crumb-btn" onClick={() => router.push(`/components/${slug}`)}>
-      DOCS ↗
-    </button>
+    <div ref={ref} className="eu-countdown-chassis eu-dash-cd" data-span="6" data-power={power}>
+      <div className="eu-cd-beam-top" aria-hidden="true" />
+      <div className="eu-cd-grid">
+        <div className="eu-cd-left">
+          <div className="eu-cd-head">
+            <span className="eu-cd-jp">活動限界まで</span>
+            <span className="eu-cd-en">ACTIVE TIME REMAINING</span>
+          </div>
+          <EvaCountdownDigits mins={mins} secs={secs} centis={centis} className="eu-cd-svg" />
+          <SegmentedControl
+            value={tempo}
+            onValueChange={(v) => {
+              if (v) {
+                playSfx("click");
+                onTempo(v as Tempo);
+              }
+            }}
+            aria-label="Power draw tempo"
+            className="eu-cd-lamps"
+          >
+            {(["stop", "slow", "normal", "racing", "danger"] as const).map((t) => (
+              <SegmentedControlItem key={t} value={t} className="eu-cd-lamp">
+                <span>{t.toUpperCase()}</span>
+                <i className="eu-cd-lamp-bar" aria-hidden="true" />
+              </SegmentedControlItem>
+            ))}
+          </SegmentedControl>
+        </div>
+        <div className="eu-cd-right">
+          <button type="button" className="eu-cd-power-box" data-lit={power === "internal" ? "true" : "false"} onClick={() => { playSfx("alert"); onPower("internal"); }}>
+            <span>
+              <strong>内部</strong>
+              <small>INTERNAL</small>
+            </span>
+            <i className="eu-cd-stripes" aria-hidden="true" />
+          </button>
+          <div className="eu-cd-mid-plate">
+            <strong>主電源供給システム</strong>
+            <small>MAIN ENERGY SUPPLY SYSTEM</small>
+          </div>
+          <button type="button" className="eu-cd-power-box" data-lit={power === "external" ? "true" : "false"} onClick={() => { playSfx("select"); onPower("external"); }}>
+            <span>
+              <strong>外部</strong>
+              <small>EXTERNAL</small>
+            </span>
+            <i className="eu-cd-stripes" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }
 
-function Card({ title, docs, children, className = "", bodyClass = "eu-dash-card-body", wrapTitle = false }: { title: ReactNode; docs?: string; children: ReactNode; className?: string; bodyClass?: string | null; wrapTitle?: boolean }) {
+function ConnectorsCard({ alert, onDocs }: { alert: Alert; onDocs: (slug: string) => void }) {
+  const [ref, vis] = useVisible<HTMLDivElement>();
+  const preset = useMemo(() => connectorsPreset(alert), [alert]);
+  const value = useConnectorsAutoplay(preset, { running: vis });
   return (
-    <div className={`eu-dash-card ${className}`.trim()} data-span="6">
+    <div ref={ref} className="eu-dash-card" data-span="6">
       <div className="eu-dash-card-head">
-        {wrapTitle ? <div><span className="eu-dash-card-title">{title}</span></div> : <span className="eu-dash-card-title">{title}</span>}
-        {docs && <DocsCrumb slug={docs} />}
+        <span className="eu-dash-card-title">
+          SYNAPSE CONNECTORS // 神経接続 · {value.length}/{CONNECTORS_TOTAL}
+        </span>
+        <button type="button" className="eu-crumb-btn" onClick={() => onDocs("connectors")}>DOCS ↗</button>
       </div>
-      {bodyClass === null ? children : <div className={bodyClass}>{children}</div>}
+      <div className="eu-dash-card-body eu-dash-cb-body">
+        <EvaConnectors value={value} interactive={false} />
+      </div>
     </div>
   );
 }
 
-function Kpi({ label, jp, badge, value, unit, sub, tone }: { label: string; jp?: string; badge?: string; value: string; unit?: string; sub: string; tone?: string }) {
+function Head({ title, docs, onDocs, wrap = false }: { title: string; docs?: string; onDocs: (s: string) => void; wrap?: boolean }) {
+  const t = <span className="eu-dash-card-title">{title}</span>;
   return (
-    <div className="eu-kpi-card">
-      <div className="eu-kpi-top">
-        <span>{label}</span>
-        {badge ? (
-          <span className="eu-badge" data-variant="blue">
-            {badge}
-          </span>
-        ) : (
-          <span className="eu-kpi-jp">{jp}</span>
-        )}
-      </div>
-      <div className="eu-kpi-val" data-tone={tone}>
-        {value}
-        {unit}
-      </div>
-      <div className="eu-kpi-sub">{sub}</div>
+    <div className="eu-dash-card-head">
+      {wrap ? <div>{t}</div> : t}
+      {docs && (
+        <button type="button" className="eu-crumb-btn" onClick={() => onDocs(docs)}>DOCS ↗</button>
+      )}
     </div>
+  );
+}
+
+function Dashboard({ onDocs }: { onDocs: (slug: string) => void }) {
+  const [alert, setAlert] = useState<Alert>("critical");
+  const [power, setPower] = useState<Power>("internal");
+  const [tempo, setTempo] = useState<Tempo>("racing");
+  const [checked, setChecked] = useState<string[]>(["lcl", "a10", "barrier"]);
+  const trim = TRIM[alert];
+  const counter = COUNTER[alert];
+  const berserk = alert === "berserk";
+  const synchro = berserk ? 400 : Math.max(24, Math.min(99.4, 88 - 0.72 * Math.abs(trim) - 6 * Number(alert === "critical")));
+  const neutral = Math.min(100, Math.round(0.88 * counter + 22 * Number(berserk) - 0.18 * Math.abs(trim)));
+  const breached = neutral >= 84;
+  const toxicity = Math.min(98, Math.max(8, Math.round((berserk ? 92 : alert === "critical" ? 64 : alert === "contact" ? 36 : 12) + 0.35 * Math.abs(trim) - (neutral - 60) * 0.25)));
+  const depth = berserk ? -52.4 : alert === "critical" ? -14.6 - 0.25 * Math.abs(trim) : alert === "contact" ? -3.2 : 14.8;
+  const hostile = berserk ? 118 : alert === "critical" ? 364 : alert === "contact" ? 690 : 1420;
+  const sectors = [
+    { code: "K4-01", name: "CRANIAL / A10 LINK", short: "CRAN", integrity: Math.min(98, Math.round(86 - 22 * Number(berserk) + 3.68)), temp: (44 + 0.2 * toxicity).toFixed(1) },
+    { code: "K4-03", name: "PORT RESTRAINT PYLON", short: "PYL-L", integrity: Math.max(16, Math.min(96, Math.round(48.56 - 14 * Number(berserk)))), temp: "111.3" },
+    { code: "K4-05", name: "STERNAL BIO-CORE", short: "CORE", integrity: Math.max(18, Math.min(96, Math.round(38 + 17.48))), temp: "126.7" },
+    { code: "K4-06", name: "THORACIC LCL DUCT", short: "THOR", integrity: Math.min(98, Math.round(75.36)), temp: "67.7" },
+    { code: "K4-08", name: "PELVIC GIMBAL SERVO", short: "PELV", integrity: 91, temp: "41.8" },
+  ];
+  const triad = useMemo(() => systemMapTriad(alert), [alert]);
+  const sync = useMemo(() => syncPreset(alert), [alert]);
+
+  return (
+    <section className="eu-dash" aria-label="Live Evangelion Component Dashboard Showcase">
+      <div className="eu-dash-bar">
+        <div className="eu-dash-bar-left">
+          <span className="eu-dash-jp">統合戦術盤</span>
+          <span className="eu-dash-unit">UNIT KESTREL-04 · ACTIVE</span>
+        </div>
+        <div className="eu-dash-bar-right">
+          <SegmentedControl
+            value={alert}
+            onValueChange={(v) => {
+              if (!v) return;
+              const a = v as Alert;
+              playSfx(a === "berserk" ? "alert" : "cut");
+              setAlert(a);
+              setPower(PRESET[a][0]);
+              setTempo(PRESET[a][1]);
+            }}
+            aria-label="Combat alert level"
+            className="eu-seg"
+          >
+            <SegmentedControlItem value="standby" className="eu-seg-item" data-tone="mint">STANDBY</SegmentedControlItem>
+            <SegmentedControlItem value="contact" className="eu-seg-item">PATTERN BLUE</SegmentedControlItem>
+            <SegmentedControlItem value="critical" className="eu-seg-item" data-tone="alert">CRITICAL</SegmentedControlItem>
+            <SegmentedControlItem value="berserk" className="eu-seg-item" data-tone="alert">BERSERK 400%</SegmentedControlItem>
+          </SegmentedControl>
+          <EvaEmergencyTrigger
+            className="eu-btn eu-dash-emg"
+            data-variant="emergency"
+            emergency={{ code: "K4-ALM-0712 · SECTOR 9", message: "Containment pressure lost in the lower cage. KESTREL-04 restraint bolts are holding on reserve power." }}
+          >
+            EMERGENCY
+          </EvaEmergencyTrigger>
+        </div>
+      </div>
+
+      <Countdown alert={alert} power={power} tempo={tempo} onPower={setPower} onTempo={setTempo} />
+
+      <div className="eu-kpi-grid" data-span="6">
+        <div className="eu-kpi-card">
+          <div className="eu-kpi-top"><span>SYNCHRO RATIO</span><span className="eu-kpi-jp">同調率</span></div>
+          <div className="eu-kpi-val" data-tone={berserk ? "alert" : "mint"}>{synchro.toFixed(1)}%</div>
+          <div className="eu-kpi-sub">{`A10 TRIM ${trim >= 0 ? `+${trim}` : trim}`}</div>
+        </div>
+        <div className="eu-kpi-card">
+          <div className="eu-kpi-top"><span>A.T. NEUTRALIZATION</span><span className="eu-kpi-jp">中和率</span></div>
+          <div className="eu-kpi-val" data-tone={breached ? "mint" : "amber"}>{neutral}%</div>
+          <div className="eu-kpi-sub">{breached ? "SHIELD BREACHED" : `COUNTER ${counter} KU`}</div>
+        </div>
+        <div className="eu-kpi-card">
+          <div className="eu-kpi-top">
+            <span>HOSTILE TARGET</span>
+            {alert === "standby" ? (
+              <span className="eu-badge">NO CONTACT</span>
+            ) : (
+              <span className="eu-badge" data-variant={berserk ? "emergency" : "blue"}>PATTERN: BLUE</span>
+            )}
+          </div>
+          <div className="eu-kpi-val">{hostile}M</div>
+          <div className="eu-kpi-sub">ENTITY-IX // SERAPHIM-TYPE</div>
+        </div>
+        <div className="eu-kpi-card">
+          <div className="eu-kpi-top"><span>PLUG DEPTH</span><span className="eu-kpi-jp">深度</span></div>
+          <div className="eu-kpi-val" data-tone={depth < -20 ? "alert" : "blue"}>{depth >= 0 ? `+${depth.toFixed(1)}` : depth.toFixed(1)}</div>
+          <div className="eu-kpi-sub">TOXICITY {toxicity}% · LCL 99.98%</div>
+        </div>
+      </div>
+
+      <ConnectorsCard alert={alert} onDocs={onDocs} />
+
+      <div className="eu-dash-card" data-span="6">
+        <Head title="A.T. FIELD MONITOR // 絶対領域" docs="hex-field" onDocs={onDocs} />
+        <div className="eu-dash-atf-wrap">
+          <EvaHexField
+            mode={berserk ? "spread" : "operation"}
+            intensity={neutral}
+            nameplate="差し迫った脅威"
+            spreadDuration={6}
+            spreadCurve="exponential"
+            {...(berserk
+              ? {
+                  title: null,
+                  tags: [
+                    { code: "SECTOR K4-17", label: "OUTER HULL PLATING" },
+                    { code: "SECTOR K4-18", label: "PRIMARY COOLANT LOOP" },
+                  ],
+                  alarm: { line: "CONTAMINATED AREA", word: "ALERT" },
+                }
+              : { eyebrow: "KESTREL-04", title: "FIELD IN OPERATION", subtitle: breached ? "PHASE BARRIER NEUTRALIZED" : "FIELD STRENGTH AT ABSOLUTE LIMIT" })}
+          />
+        </div>
+      </div>
+
+      <EvaSyncBlock {...sync} showScope={false} className="eu-dash-sync" />
+
+      <div className="eu-dash-chart" data-span="6">
+        <EvaBarChart
+          spike={berserk}
+          spikeScale={1.7}
+          warn={150}
+          alert={190}
+          title="Core output"
+          titleJp="出力観測"
+          description="Shift 3 · core draw by hour"
+          data={BAR_SHIFT}
+          xKey="hour"
+          series={[{ key: "core", label: "CORE", tone: "mint" }]}
+          highlight={alert === "standby" ? [] : [10, 13]}
+          status={STATUS[alert]}
+          tags={["SECTOR 9", "KESTREL-04"]}
+          height={240}
+        />
+      </div>
+      <div className="eu-dash-chart" data-span="6">
+        <EvaAreaChart
+          title="Power draw"
+          titleJp="電力消費"
+          description="Internal battery against the umbilical, last 30 days"
+          data={DAYS}
+          xKey="day"
+          series={[
+            { key: "external", label: "EXTERNAL", tone: "blue" },
+            { key: "internal", label: "INTERNAL", tone: "amber" },
+          ]}
+          stacked
+          axes
+          legend
+          height={240}
+        />
+      </div>
+
+      <div className="eu-dash-card eu-dash-harmonics-card" data-span="6">
+        <Head title="PHASE HARMONICS // 同調波形" docs="waveform" onDocs={onDocs} wrap />
+        <div className="eu-dash-harmonics">
+          <EvaWaveform phase={trim} />
+        </div>
+      </div>
+      <div className="eu-stack-md eu-dash-stack" data-span="6">
+        <div className="eu-dash-card">
+          <Head title="LIFE & SHIELD METERS // 計器棒" docs="level-bars" onDocs={onDocs} />
+          <div className="eu-dash-card-body eu-stack-md">
+            <EvaLevelBars segments={7} threshold={55} aria-label="Sector integrity" columns={sectors.map((s) => ({ key: s.code, label: s.short, value: s.integrity }))} />
+            <EvaProgress value={neutral} label="FIELD NEUTRALIZATION" showValue />
+            <EvaMeter value={toxicity} label="CONTAMINATION" showValue tone="red" />
+          </div>
+        </div>
+        <div className="eu-dash-card">
+          <Head title="TRIAD CONSENSUS // 三層決議" onDocs={onDocs} />
+          <div className="eu-dash-sysmap">
+            <EvaSystemMap {...triad} compact />
+          </div>
+        </div>
+      </div>
+
+      <div className="eu-dash-card" data-span="6">
+        <Head title="SECTOR TELEMETRY // 機体各部監視" docs="table" onDocs={onDocs} />
+        <div className="eu-table-wrap" style={{ border: 0 }}>
+          <table className="eu-table">
+            <thead>
+              <tr><th>CODE</th><th>SECTOR</th><th>TEMP</th><th>INT</th><th>STATUS</th></tr>
+            </thead>
+            <tbody>
+              {sectors.map((s) => {
+                const st = s.integrity < 55 ? "CRITICAL" : s.integrity < 75 ? "ALERT" : "NOMINAL";
+                return (
+                  <tr key={s.code}>
+                    <td className="eu-td-mono">{s.code}</td>
+                    <td>{s.name}</td>
+                    <td className="eu-td-mono">{s.temp}°C</td>
+                    <td className="eu-td-mono">{s.integrity}%</td>
+                    <td>
+                      <span className="eu-badge" data-variant={st === "CRITICAL" ? "emergency" : st === "ALERT" ? "amber" : "mint"}>{st}</span>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div className="eu-dash-card" data-span="6">
+        <Head title="COMBAT CHECKLIST // 確認項目" docs="checkbox" onDocs={onDocs} />
+        <div className="eu-dash-card-body">
+          <CheckboxGroup value={checked} onValueChange={(v) => { playSfx("click"); setChecked(v); }} className="eu-check-group" aria-label="Combat readiness checklist">
+            {CHECKS.map((c) => (
+              <label key={c.id} className="eu-check-row">
+                <Checkbox value={c.id} className="eu-check-box">
+                  <CheckboxIndicator className="eu-check-ind">■</CheckboxIndicator>
+                </Checkbox>
+                <span className="eu-check-label">{c.label}</span>
+                <span className="eu-check-jp">{c.jp}</span>
+              </label>
+            ))}
+          </CheckboxGroup>
+          <div className="eu-inline-meta" style={{ marginTop: 12, paddingTop: 10, borderTop: "1px solid var(--eu-border-soft)", display: "flex", justifyContent: "space-between" }}>
+            <span>CHECKS ARMED: <strong>{checked.length}/4</strong></span>
+            <span>PYLONS: <strong>LOCKED</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
 export function Overview() {
-  const [alert, setAlert] = useState<Alert>("critical");
-  const [power, setPower] = useState<"internal" | "external">("internal");
-  const [tempo, setTempo] = useState<Tempo>("racing");
-  const [left, setLeft] = useState(29_731);
-  const [flash, setFlash] = useState(false);
-  const [checked, setChecked] = useState<string[]>(["lcl", "a10", "armor"]);
-  const [seated, setSeated] = useState(() => connectorsPreset("critical"));
-  const [sweep, setSweep] = useState(0);
-  const lvl = LEVEL[alert];
-
-  useEffect(() => {
-    setSeated(connectorsPreset(alert));
-    setSweep((s) => s + 1);
-  }, [alert]);
-  useEffect(() => {
-    if (power === "external" || tempo === "stop") return;
-    const step = { stop: 0, slow: 0.5, normal: 1, racing: 1.6, danger: 3 }[tempo];
-    const t = setInterval(() => setLeft((v) => (v <= 0 ? 29_999 : Math.max(0, v - Math.round(3 * step)))), 30);
-    return () => clearInterval(t);
-  }, [power, tempo]);
-
-  const total = Math.floor(left / 100);
-  const mins = String(Math.floor(total / 60));
-  const secs = String(total % 60).padStart(2, "0");
-  const centis = String(left % 100).padStart(2, "0");
-  const sync = useMemo(() => syncPreset(alert), [alert]);
-  const triad = useMemo(() => systemMapTriad(alert), [alert]);
-  const synchro = [41.2, 58.9, 73.4, 400][lvl];
-  const total95 = 95;
-
+  const router = useRouter();
   return (
     <div className="eu-overview">
-      <EvaEmergency
-        open={flash}
-        onOpenChange={setFlash}
-        code="K4-ALM-0712 · SECTOR 9"
-        message="Containment pressure lost in the lower cage. KESTREL-04 restraint bolts are holding on reserve power."
-      />
       <section className="eu-home-hero">
         <h1 className="eu-home-title">
           <span className="eu-hero-jp">新世紀部品体系</span>
@@ -144,208 +408,15 @@ export function Overview() {
           {COMPONENTS.length} accessible React components for alarms, telemetry and control rooms, in three themes. Copy them in and make them yours. MIT licensed.
         </p>
         <div className="eu-home-actions">
-          <Link className="eu-btn" data-variant="primary" href="/components">
-            COMPONENTS →
-          </Link>
-          <Link className="eu-btn" href="/docs/installation">
-            INSTALL
-          </Link>
+          <Link className="eu-btn" data-variant="primary" href="/components" prefetch={false}>COMPONENTS →</Link>
+          <Link className="eu-btn" data-variant="secondary" href="/docs/installation" prefetch={false}>INSTALL</Link>
         </div>
       </section>
-
-      <section className="eu-dash" aria-label="Overview dashboard">
-        <div className="eu-dash-bar">
-          <div className="eu-dash-bar-left">
-            <span className="eu-dash-jp">統合戦術盤</span>
-            <span className="eu-dash-unit">UNIT KESTREL-04 · ACTIVE</span>
-          </div>
-          <div className="eu-dash-bar-right">
-            <SegmentedControl value={alert} onValueChange={(v) => v && setAlert(v as Alert)} className="eu-seg" aria-label="Combat alert level">
-              {ALERTS.map((a) => (
-                <SegmentedControlItem key={a.id} value={a.id} className="eu-seg-item" data-tone={a.tone}>
-                  {a.label}
-                </SegmentedControlItem>
-              ))}
-            </SegmentedControl>
-            <Button className="eu-btn eu-dash-emg" data-variant="emergency" onClick={() => setFlash(true)}>
-              EMERGENCY
-            </Button>
-          </div>
-        </div>
-
-        <div className="eu-countdown-chassis eu-dash-cd" data-span="6" data-power={power}>
-          <div className="eu-cd-beam-top" aria-hidden="true" />
-          <div className="eu-cd-grid">
-            <div className="eu-cd-left">
-              <div className="eu-cd-head">
-                <span className="eu-cd-jp">活動限界まで</span>
-                <span className="eu-cd-en">ACTIVE TIME REMAINING</span>
-              </div>
-              <EvaCountdownDigits mins={mins} secs={secs} centis={centis} className="eu-cd-svg" />
-              <SegmentedControl value={tempo} onValueChange={(v) => v && setTempo(v as Tempo)} className="eu-cd-lamps" aria-label="Power draw tempo">
-                {TEMPOS.map((t) => (
-                  <SegmentedControlItem key={t} value={t} className="eu-cd-lamp">
-                    <span>{t.toUpperCase()}</span>
-                    <i className="eu-cd-lamp-bar" aria-hidden="true" />
-                  </SegmentedControlItem>
-                ))}
-              </SegmentedControl>
-            </div>
-            <div className="eu-cd-right">
-              <button type="button" className="eu-cd-power-box" data-lit={power === "internal"} onClick={() => setPower("internal")}>
-                <span>
-                  <strong>内部</strong>
-                  <small>INTERNAL</small>
-                </span>
-                <i className="eu-cd-stripes" aria-hidden="true" />
-              </button>
-              <div className="eu-cd-mid-plate">
-                <strong>主電源供給システム</strong>
-                <small>MAIN ENERGY SUPPLY SYSTEM</small>
-              </div>
-              <button type="button" className="eu-cd-power-box" data-lit={power === "external"} onClick={() => setPower("external")}>
-                <span>
-                  <strong>外部</strong>
-                  <small>EXTERNAL</small>
-                </span>
-                <i className="eu-cd-stripes" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div className="eu-kpi-grid" data-span="6">
-          <Kpi label="SYNCHRO RATIO" jp="同調率" value={synchro.toFixed(1)} unit="%" sub="A10 TRIM +12" tone={lvl === 3 ? "alert" : "mint"} />
-          <Kpi label="A.T. NEUTRALIZATION" jp="中和率" value={String([12, 38, 63, 97][lvl])} unit="%" sub="COUNTER 74 KU" tone="amber" />
-          <Kpi label="HOSTILE TARGET" badge="PATTERN: BLUE" value={["—", "1.2K", "364", "88"][lvl]} unit={lvl ? "M" : ""} sub="ENTITY-IX // SERAPHIM-TYPE" />
-          <Kpi label="PLUG DEPTH" jp="深度" value={["-4.1", "-9.8", "-17.6", "-31.0"][lvl]} sub="TOXICITY 67% · LCL 99.98%" tone="blue" />
-        </div>
-
-        <Card title={`SYNAPSE CONNECTORS // 神経接続 · ${seated.length}/${total95}`} docs="connectors" bodyClass="eu-dash-card-body eu-dash-cb-body">
-          <EvaConnectors value={seated} onValueChange={setSeated} sweepKey={sweep} />
-        </Card>
-        <Card title="A.T. FIELD MONITOR // 絶対領域" docs="hex-field" bodyClass="eu-dash-atf-wrap">
-          <EvaAtFieldMonitor
-            mode={lvl >= 3 ? "breach" : "operation"}
-            intensity={[30, 55, 63, 100][lvl]}
-            headerJp="差し迫った脅威"
-            unitLabel="KESTREL-04"
-            headline={lvl >= 3 ? "FIELD BREACHED" : "FIELD IN OPERATION"}
-            subline="FIELD STRENGTH AT ABSOLUTE LIMIT"
-          />
-        </Card>
-
-        <EvaSyncBlock key={alert} {...sync} showScope={false} className="eu-dash-sync" title="SYNCHRONIZATION" titleJp="同期" source="KESTREL-04 · PHASE MONITOR" />
-
-        <div className="eu-dash-chart" data-span="6">
-          <EvaBarChart
-            data={hours}
-            xKey="hour"
-            title="Core output"
-            titleJp="出力観測"
-            description="Shift 3 · core draw by hour"
-            series={[{ key: "core", label: "CORE", tone: "mint" }]}
-            highlight={lvl >= 2 ? [18, 21] : []}
-            status={[
-              { label: "SOURCE", value: power.toUpperCase(), tone: "amber" },
-              { label: "HEAT", value: lvl >= 2 ? "CRITICAL" : "NOMINAL", tone: lvl >= 2 ? "red" : "mint" },
-            ]}
-            tags={["SECTOR 9", "KESTREL-04"]}
-            height={240}
-          />
-        </div>
-        <div className="eu-dash-chart" data-span="6">
-          <EvaAreaChart
-            data={days}
-            xKey="day"
-            title="Power draw"
-            titleJp="電力消費"
-            description="Internal battery against the umbilical, last 30 days"
-            series={[
-              { key: "external", label: "EXTERNAL", tone: "blue" },
-              { key: "internal", label: "INTERNAL", tone: "amber" },
-            ]}
-            axes
-            legend
-            height={240}
-          />
-        </div>
-
-        <Card title="PHASE HARMONICS // 同調波形" docs="waveform" className="eu-dash-harmonics-card" bodyClass="eu-dash-harmonics" wrapTitle>
-          <EvaWaveform phase={[4, 12, 22, 40][lvl]} />
-        </Card>
-        <div className="eu-stack-md eu-dash-stack" data-span="6">
-          <Card title="LIFE & SHIELD METERS // 計器棒" docs="level-bars" bodyClass="eu-dash-card-body eu-stack-md">
-            <EvaLevelBars
-              aria-label="Sector integrity"
-              segments={7}
-              threshold={55}
-              columns={["CRAN", "PYL-L", "CORE", "THOR", "PELV"].map((k, i) => ({ key: k, label: k, value: [90, lvl >= 2 ? 30 : 70, 70, 75, 90][i] }))}
-            />
-            <EvaProgress label="FIELD NEUTRALIZATION" value={[12, 38, 63, 97][lvl]} showValue tone="mint" />
-            <EvaProgress label="CONTAMINATION" value={[8, 30, 67, 95][lvl]} showValue tone="red" />
-          </Card>
-          <Card title="TRIAD CONSENSUS // 三層決議" bodyClass="eu-dash-sysmap">
-            <EvaSystemMap {...triad} compact />
-          </Card>
-        </div>
-
-        <Card title="SECTOR TELEMETRY // 機体各部監視" docs="table" bodyClass={null}>
-          <div className="eu-table-wrap" style={{ border: 0 }}>
-            <table className="eu-table">
-              <thead>
-                <tr>
-                  <th>CODE</th>
-                  <th>SECTOR</th>
-                  <th>TEMP</th>
-                  <th>INT</th>
-                  <th>STATUS</th>
-                </tr>
-              </thead>
-              <tbody>
-                {SECTORS.map(([code, name, temp, int]) => {
-                  const t = temp + (lvl - 2) * 9;
-                  const st = t > 120 ? ["emergency", "CRITICAL"] : t > 100 ? ["warn", "ALERT"] : ["mint", "NOMINAL"];
-                  return (
-                    <tr key={code}>
-                      <td className="eu-td-mono">{code}</td>
-                      <td>{name}</td>
-                      <td className="eu-td-mono">{t.toFixed(1)}°C</td>
-                      <td className="eu-td-mono">{int}%</td>
-                      <td>
-                        <span className="eu-badge" data-variant={st[0]}>
-                          {st[1]}
-                        </span>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </Card>
-        <Card title="COMBAT CHECKLIST // 確認項目" docs="checkbox">
-          <CheckboxGroup value={checked} onValueChange={setChecked} className="eu-check-group" aria-label="Combat readiness checklist">
-            {CHECKS.map(([id, label, jp]) => (
-              <label key={id} className="eu-check-row">
-                <Checkbox value={id} className="eu-check-box">
-                  <CheckboxIndicator className="eu-check-ind">■</CheckboxIndicator>
-                </Checkbox>
-                <span className="eu-check-label">{label}</span>
-                <span className="eu-check-jp">{jp}</span>
-              </label>
-            ))}
-          </CheckboxGroup>
-          <div className="eu-inline-meta" style={{ marginTop: 12, paddingTop: 10, borderTop: "1px solid var(--eu-border-soft)", display: "flex", justifyContent: "space-between" }}>
-            <span>
-              CHECKS ARMED: <strong>{checked.length}/4</strong>
-            </span>
-            <span>
-              PYLONS: <strong>{checked.includes("bolts") ? "RELEASED" : "LOCKED"}</strong>
-            </span>
-          </div>
-        </Card>
-      </section>
+      <Dashboard
+        onDocs={(slug) => {
+          if (COMPONENTS.some((c) => c.slug === slug)) router.push(`/components/${slug}`);
+        }}
+      />
     </div>
   );
 }

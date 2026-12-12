@@ -11,8 +11,9 @@ function get(slug: string, id: string) {
   if (!C) {
     const load = LOADERS[slug];
     C = lazy(async () => {
-      if (!load) return { default: () => <div className="eu-demo-missing">NO DEMO · {slug}</div> };
-      const m = (await load()) as DemoModule;
+      const ff = (await import("./ff-adapter")).ffModule(slug);
+      if (!ff && !load) return { default: () => <div className="eu-demo-missing">NO DEMO · {slug}</div> };
+      const m = (ff ?? (await load!())) as DemoModule;
       const Found = id === "__main" ? m.Playground : m.examples?.[id];
       return { default: Found ?? (() => <div className="eu-demo-missing">NO DEMO · {slug}/{id}</div>) };
     });

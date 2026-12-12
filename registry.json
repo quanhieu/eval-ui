@@ -519,6 +519,11 @@
           "target": "@components/evangelion/post/post-engine.ts"
         },
         {
+          "path": "registry/evangelion/post/bloom-canvas.ts",
+          "type": "registry:component",
+          "target": "@components/evangelion/post/bloom-canvas.ts"
+        },
+        {
           "path": "registry/evangelion/post/shaders/combine.wgsl",
           "type": "registry:file",
           "target": "@components/evangelion/post/shaders/combine.wgsl"

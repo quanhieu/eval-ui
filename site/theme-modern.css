@@ -35,9 +35,6 @@
   letter-spacing: -0.0625px;
   text-transform: none;
 }
-.eu-site.eu-site.eu-site[data-theme="modern"] .eu-topbar .eu-top-right:not([aria-selected="true"],[aria-checked="true"],[data-active="true"],[aria-pressed="true"],[aria-current]) {
-  margin-left: 364.312px;
-}
 .eu-site.eu-site.eu-site[data-theme="modern"] .eu-topbar .eu-search-trigger:not([aria-selected="true"],[aria-checked="true"],[data-active="true"],[aria-pressed="true"],[aria-current]) {
   font-size: 12.5px;
   font-weight: 500;
@@ -57,7 +54,6 @@
 .eu-site.eu-site.eu-site[data-theme="modern"] .eu-topbar .eu-kbd:not([aria-selected="true"],[aria-checked="true"],[data-active="true"],[aria-pressed="true"],[aria-current]) {
   background-color: color(srgb 0.980392 0.980392 0.980392 / 0.04);
   border-radius: 4px;
-  margin-left: 97.0625px;
 }
 .eu-site.eu-site.eu-site[data-theme="modern"] .eu-topbar .eu-post-toggle:is([aria-selected="true"],[aria-checked="true"],[data-active="true"],[aria-pressed="true"],[aria-current]) {
   font-size: 12.5px;
@@ -192,18 +188,12 @@
 .eu-site.eu-site.eu-site[data-theme="modern"] .eu-sidebar .eu-side-cursor:not([aria-selected="true"],[aria-checked="true"],[data-active="true"],[aria-pressed="true"],[aria-current]) {
   opacity: 0;
 }
-.eu-site.eu-site.eu-site[data-theme="modern"] .eu-sidebar .eu-side-item:is([aria-selected="true"],[aria-checked="true"],[data-active="true"],[aria-pressed="true"],[aria-current]) {
-  grid-template-columns: 12px 22px 147px 33px;
-}
 .eu-site.eu-site.eu-site[data-theme="modern"] .eu-sidebar .eu-side-num:not([aria-selected="true"],[aria-checked="true"],[data-active="true"],[aria-pressed="true"],[aria-current]) {
   letter-spacing: normal;
 }
 .eu-site.eu-site.eu-site[data-theme="modern"] .eu-sidebar .eu-side-jp:not([aria-selected="true"],[aria-checked="true"],[data-active="true"],[aria-pressed="true"],[aria-current]) {
   font-family: var(--eva-mincho), serif;
   letter-spacing: normal;
-}
-.eu-site.eu-site.eu-site[data-theme="modern"] .eu-doc-frame:not([aria-selected="true"],[aria-checked="true"],[data-active="true"],[aria-pressed="true"],[aria-current]) {
-  grid-template-columns: 784px 240px;
 }
 .eu-site.eu-site.eu-site[data-theme="modern"] .eu-doc-frame .eu-doc-header:not([aria-selected="true"],[aria-checked="true"],[data-active="true"],[aria-pressed="true"],[aria-current]) {
   background-color: rgba(0, 0, 0, 0);
@@ -285,9 +275,6 @@
 .eu-site.eu-site.eu-site[data-theme="modern"] .eu-doc-frame .eu-dir-jp:not([aria-selected="true"],[aria-checked="true"],[data-active="true"],[aria-pressed="true"],[aria-current]) {
   font-family: var(--eva-mincho), serif;
 }
-.eu-site.eu-site.eu-site[data-theme="modern"] .eu-typeset:not([aria-selected="true"],[aria-checked="true"],[data-active="true"],[aria-pressed="true"],[aria-current]) {
-  grid-template-columns: 288px 704px 352px;
-}
 .eu-site.eu-site.eu-site[data-theme="modern"] .eu-typeset .eu-ts-controls.eu-ts-panel:not([aria-selected="true"],[aria-checked="true"],[data-active="true"],[aria-pressed="true"],[aria-current]) {
   border-radius: 6px;
 }
@@ -346,7 +333,6 @@
   gap: 24px;
   row-gap: 24px;
   column-gap: 24px;
-  grid-template-columns: 92.6562px 92.6562px 92.6562px 92.6562px 92.6562px 92.6562px 92.6562px 92.6562px 92.6562px 92.6562px 92.6562px 92.6562px;
 }
 .eu-site.eu-site.eu-site[data-theme="modern"] .eu-dash-bar .eu-dash-jp:not([aria-selected="true"],[aria-checked="true"],[data-active="true"],[aria-pressed="true"],[aria-current]) {
   font-family: var(--eva-mincho), serif;

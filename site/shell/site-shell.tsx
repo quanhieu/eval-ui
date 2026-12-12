@@ -75,8 +75,12 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const t = readCookie("eva-theme");
-    if (t === "original" || t === "modern" || t === "mono") setThemeState(t);
+    const parse = (v: string | null): EvaTheme | null =>
+      v === "fleming" || v === "modern" ? "modern" : v === "mono" || v === "original" ? v : null;
+    const q = parse(new URLSearchParams(window.location.search).get("theme"));
+    if (q) writeCookie("eva-theme", q);
+    const t = q ?? parse(readCookie("eva-theme"));
+    if (t) setThemeState(t);
     if (readCookie("eva-post") === "0") setPostState(false);
   }, []);
 

@@ -453,3 +453,11 @@ export const examples = {
     <EvaTopoMap surface="flat" elevationRange={[0, 40]} markers={flatMarkers} header={false} height={380} />
   ),
 };
+
+/** named parts the reference docs module loads lazily */
+export const FF = {
+  TopoMapDemo: Playground,
+  StackedLayersExample: examples["stacked-layers"],
+  LatencySurfaceExample: examples["2d-matrix-and-spike"],
+  FlatDatumExample: examples["flat-surface"],
+};
