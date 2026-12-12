@@ -158,11 +158,12 @@ body { min-height: 100vh; }
 .eu-site .eu-pm-panel { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; background: var(--eu-bg); }
 .eu-site .eu-install-term { border: 1px solid var(--eu-border-soft); background: var(--eu-bg); min-width: 0; }
 .eu-site .eu-install-top { display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; border-bottom: 1px solid var(--eu-border-soft); color: var(--eu-muted); font: 400 11px/1 var(--eva-mono), monospace; }
-.eu-site .eu-install-term .eu-pre { padding: 20px 22px; max-height: 560px; overflow: auto; }
+.eu-site .eu-install-term .eu-pre { padding: 20px 22px; overflow-x: auto; }
 .eu-site .eu-file-tabs > .eu-doc-tabs-bar { padding: 6px 10px; }
 .eu-site .eu-file-tabs .eu-doc-tablist { flex-wrap: wrap; gap: 4px; }
 .eu-site .eu-file-panel { padding: 12px; }
-.eu-site .eu-install-file .eu-pre { max-height: 416px; }
+.eu-site .eu-install-file .eu-pre { max-height: 24rem; overflow: auto; }
+.eu-site .eu-file-panel .eu-install-file .eu-pre { max-height: 26rem; }
 
 .eu-site .eu-examples { gap: 36px; }
 .eu-site .eu-example { display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 80px; }
@@ -273,7 +274,7 @@ body { min-height: 100vh; }
 .eu-site .eu-ts-switch-btn { display: flex; align-items: center; justify-content: center; width: 36px; height: 28px; border: 0; background: transparent; color: var(--eu-muted); font: 400 12px/12px var(--eva-mono), monospace; cursor: pointer; }
 .eu-site .eu-ts-switch-btn[aria-pressed="true"] { background: var(--eu-accent); color: var(--eu-accent-ink); }
 .eu-site .eu-ts-setup-body { display: flex; flex-direction: column; gap: 16px; padding: 12px; }
-.eu-site .eu-ts-step-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font: 700 12px/12px var(--eva-telop), sans-serif; letter-spacing: 1.2px; text-transform: uppercase; min-height: 23px; }
+.eu-site .eu-ts-step-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font: 700 12px/12px var(--eva-telop), sans-serif; letter-spacing: 1.2px; text-transform: uppercase; }
 .eu-site .eu-ts-code { margin: 0; padding: 10px 12px; border: 1px solid var(--eu-border-soft); background: var(--eu-surface-2); font: 400 12px/18px var(--eva-mono), monospace; white-space: pre; overflow-x: auto; }
 .eu-site .eu-ts-code code { font: inherit; }
 
